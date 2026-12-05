@@ -68,11 +68,10 @@ Model IDs, dates, temperatures, prompts, and tool versions are recorded in the m
 
 ## AI declaration
 
-The full declaration is in [AI_Declaration.md](AI_Declaration.md) and report Appendix D. In short: DeepSeek Flash
-and DeepSeek V4 Pro generated the corpus and performed the LLM audits as the object of study; Claude Code
-(DeepSeek V4 Flash backend) implemented the pipeline, executed the runs, and drafted the report and slides; labels
-are AI-assisted with adjudication and author review. All quantitative results are generated from the included
-manifest and scripts.
+The full declaration is in [AI_Declaration.md](AI_Declaration.md). In short: DeepSeek Flash and DeepSeek V4 Pro
+generated the corpus and performed the LLM audits as the object of study; Claude Code (DeepSeek V4 Flash backend)
+implemented the pipeline, orchestrated the runs, and computed the metrics and figures; labels are AI-assisted with
+adjudication and author review. All quantitative results are generated from the included manifest and scripts.
 
 ## Report
 
