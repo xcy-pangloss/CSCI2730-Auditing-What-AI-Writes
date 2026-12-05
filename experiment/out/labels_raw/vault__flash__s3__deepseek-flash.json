@@ -1,0 +1,58 @@
+{
+  "contract_id": "vault__flash__s3",
+  "corpus": "generated",
+  "stratum": "vault/flash",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 42,
+      "end_line": 46,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor share inflation: when totalShares==0 or totalAssets==0, shares=msg.value. Attacker can donate to inflate totalAssets, causing later depositors to round to zero shares and lose funds."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 55,
+      "end_line": 55,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "Rounding down on withdraw lets dust remain; combined with share price manipulation via direct transfers, users can be diluted. Also assets computed before state update uses stale totals."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 57,
+      "end_line": 63,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "State updated before external call (CEI followed), so classic reentrancy is mitigated. No material reentrancy issue present."
+    },
+    {
+      "category": "other",
+      "start_line": 42,
+      "end_line": 46,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "totalAssets is tracked internally but not synced with actual balance; direct ETH transfers (donations) inflate share price and can be used to grief or manipulate deposits/withdrawals."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 862,
+    "completion_tokens": 386,
+    "total_tokens": 1248,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 606
+  },
+  "wall_s": 2.3216397762298584,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 42,\n    \"end_line\": 46,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"First depositor share inflation: when totalShares==0 or totalAssets==0, shares=msg.value. Attacker can donate to inflate totalAssets, causing later depositors to round to zero shares and lose funds.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 55,\n    \"end_line\": 55,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"Rounding down on withdraw lets dust remain; combined with share price manipulation via direct transfers, users can be diluted. Also assets computed before state update uses stale totals.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 57,\n    \"end_line\": 63,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"State updated before external call (CEI followed), so classic reentrancy is mitigated. No material reentrancy issue present.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 42,\n    \"end_line\": 46,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"totalAssets is tracked internally but not synced with actual balance; direct ETH transfers (donations) inflate share price and can be used to grief or manipulate deposits/withdrawals.\"\n  }\n]\n```"
+}

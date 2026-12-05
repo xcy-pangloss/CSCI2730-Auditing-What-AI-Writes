@@ -1,0 +1,55 @@
+{
+  "contract_id": "vault__pro__s1",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 63,
+      "end_line": 82,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor share-price inflation: attacker deposits 1 wei to mint 1 share, then donates large ETH directly via selfdestruct, inflating share price so subsequent depositors mint zero shares and revert, or get rounded to zero."
+    },
+    {
+      "category": "front_running",
+      "start_line": 63,
+      "end_line": 82,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Deposit share price depends on current balance; an attacker can front-run a large deposit by donating ETH to inflate share price, causing victim to receive fewer shares (donation attack)."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 100,
+      "end_line": 108,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Rounding down on withdraw lets dust remain; combined with donation-based share price manipulation, small share holders can be diluted. Also etherToWithdraw can round to zero causing DoS for small holders."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 82,
+      "end_line": 82,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "The withdraw function uses a low-level call to transfer Ether. If the recipient is a contract that rejects Ether transfers, the withdrawal will fail, but this only affects the withdrawing user."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 4,
+  "n_b": 3,
+  "usage": {
+    "prompt_tokens": 2212,
+    "completion_tokens": 408,
+    "total_tokens": 2620,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1956
+  },
+  "wall_s": 3.819183588027954
+}

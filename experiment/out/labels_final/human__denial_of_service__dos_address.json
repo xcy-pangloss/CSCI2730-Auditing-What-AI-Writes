@@ -1,0 +1,14 @@
+{
+  "contract_id": "human__denial_of_service__dos_address",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 12,
+      "end_line": 17,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The emptyCreditors function resets a large array, which can exceed block gas limits if creditorAddresses is sufficiently large, making the function uncallable and locking the win state."
+    }
+  ]
+}

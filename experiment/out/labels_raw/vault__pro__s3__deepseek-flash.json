@@ -1,0 +1,58 @@
+{
+  "contract_id": "vault__pro__s3",
+  "corpus": "generated",
+  "stratum": "vault/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 76,
+      "end_line": 76,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor can mint 1 share per wei, then donate Ether directly to inflate totalBalance, causing subsequent depositors' sharesToMint to round to zero and revert, or be severely diluted."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 76,
+      "end_line": 76,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "Share price inflation attack: attacker deposits 1 wei (1 share), then sends large Ether directly to contract. Next depositor's shares round down to 0 and revert, or get diluted."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 100,
+      "end_line": 100,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Withdrawal amount rounds down; dust remains in totalBalance but totalShares may reach 0, locking residual Ether permanently with no way to recover."
+    },
+    {
+      "category": "other",
+      "start_line": 76,
+      "end_line": 76,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "totalBalance is tracked separately from address(this).balance; direct Ether transfers (donations) inflate share price and are not accounted for, enabling donation-based manipulation."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1404,
+    "completion_tokens": 386,
+    "total_tokens": 1790,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1276
+  },
+  "wall_s": 2.418367862701416,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 76,\n    \"end_line\": 76,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"First depositor can mint 1 share per wei, then donate Ether directly to inflate totalBalance, causing subsequent depositors' sharesToMint to round to zero and revert, or be severely diluted.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 76,\n    \"end_line\": 76,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"Share price inflation attack: attacker deposits 1 wei (1 share), then sends large Ether directly to contract. Next depositor's shares round down to 0 and revert, or get diluted.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 100,\n    \"end_line\": 100,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Withdrawal amount rounds down; dust remains in totalBalance but totalShares may reach 0, locking residual Ether permanently with no way to recover.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 76,\n    \"end_line\": 76,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"totalBalance is tracked separately from address(this).balance; direct Ether transfers (donations) inflate share price and are not accounted for, enabling donation-based manipulation.\"\n  }\n]\n```"
+}

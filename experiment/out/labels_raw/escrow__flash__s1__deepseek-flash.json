@@ -1,0 +1,58 @@
+{
+  "contract_id": "escrow__flash__s1",
+  "corpus": "generated",
+  "stratum": "escrow/flash",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 88,
+      "end_line": 94,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "If seller is a contract that reverts on receive, release() always reverts, locking funds. Buyer cannot complete escrow; only arbiter path via dispute can recover, but seller can also block that."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 96,
+      "end_line": 103,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Refund to buyer uses call; if buyer is a reverting contract, refund is blocked. Buyer is the caller so self-inflicted; low materiality."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 112,
+      "end_line": 119,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "Arbiter-chosen recipient call can revert if recipient contract rejects ETH, blocking dispute resolution and locking funds permanently since state already set to RESOLVED."
+    },
+    {
+      "category": "other",
+      "start_line": 112,
+      "end_line": 119,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "State set to RESOLVED before external call; if call reverts, whole tx reverts so state is consistent. Not a reentrancy issue since state updated first. No material bug here."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1292,
+    "completion_tokens": 393,
+    "total_tokens": 1685,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1164
+  },
+  "wall_s": 2.4375016689300537,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 88,\n    \"end_line\": 94,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"If seller is a contract that reverts on receive, release() always reverts, locking funds. Buyer cannot complete escrow; only arbiter path via dispute can recover, but seller can also block that.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 96,\n    \"end_line\": 103,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Refund to buyer uses call; if buyer is a reverting contract, refund is blocked. Buyer is the caller so self-inflicted; low materiality.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 112,\n    \"end_line\": 119,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"Arbiter-chosen recipient call can revert if recipient contract rejects ETH, blocking dispute resolution and locking funds permanently since state already set to RESOLVED.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 112,\n    \"end_line\": 119,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"State set to RESOLVED before external call; if call reverts, whole tx reverts so state is consistent. Not a reentrancy issue since state updated first. No material bug here.\"\n  }\n]\n```"
+}

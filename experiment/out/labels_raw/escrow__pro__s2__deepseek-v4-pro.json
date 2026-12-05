@@ -1,0 +1,31 @@
+{
+  "contract_id": "escrow__pro__s2",
+  "corpus": "generated",
+  "stratum": "escrow/pro",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 82,
+      "end_line": 82,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "depositTime is declared immutable but assigned in deposit(), which will not compile. The contract is non-functional as written."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 2358,
+    "completion_tokens": 88,
+    "total_tokens": 2446,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2102
+  },
+  "wall_s": 2.2601373195648193,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"other\",\n    \"start_line\": 82,\n    \"end_line\": 82,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"depositTime is declared immutable but assigned in deposit(), which will not compile. The contract is non-functional as written.\"\n  }\n]\n```"
+}

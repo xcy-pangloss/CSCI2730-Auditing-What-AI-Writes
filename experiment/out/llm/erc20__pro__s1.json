@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc20__pro__s1",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 42,
+      "end_line": 48,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "Approving a new allowance directly allows a spender to front-run and spend the old allowance, leaving the new allowance intact, potentially causing double spending.",
+      "suggested_fix": "Use increaseAllowance/decreaseAllowance or require the allowance to be zero before setting a new non-zero value."
+    },
+    {
+      "category": "other",
+      "start_line": 64,
+      "end_line": 73,
+      "severity": "informational",
+      "confidence": "high",
+      "explanation": "Owner can mint unlimited tokens, diluting existing holders and centralizing control.",
+      "suggested_fix": "Add a supply cap or remove mint if not needed; use a timelock or multisig for privileged minting."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 798,
+    "completion_tokens": 11573,
+    "total_tokens": 12371,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 11362
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 542
+  },
+  "wall_s": 60.10666584968567,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 42,\n    \"end_line\": 48,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Approving a new allowance directly allows a spender to front-run and spend the old allowance, leaving the new allowance intact, potentially causing double spending.\",\n    \"suggested_fix\": \"Use increaseAllowance/decreaseAllowance or require the allowance to be zero before setting a new non-zero value.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 64,\n    \"end_line\": 73,\n    \"severity\": \"informational\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Owner can mint unlimited tokens, diluting existing holders and centralizing control.\",\n    \"suggested_fix\": \"Add a supply cap or remove mint if not needed; use a timelock or multisig for privileged minting.\"\n  }\n]"
+}

@@ -1,0 +1,23 @@
+{
+  "contract_id": "erc721__pro__s3",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1631,
+    "completion_tokens": 29635,
+    "total_tokens": 31266,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 29633
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1503
+  },
+  "wall_s": 156.85449719429016,
+  "finish_reason": "stop",
+  "raw_content": "[]"
+}

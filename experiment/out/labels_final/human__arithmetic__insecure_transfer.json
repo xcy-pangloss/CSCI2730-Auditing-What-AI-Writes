@@ -1,0 +1,14 @@
+{
+  "contract_id": "human__arithmetic__insecure_transfer",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 14,
+      "end_line": 16,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "balanceOf[_to] += _value can overflow in Solidity 0.4.x, allowing an attacker to wrap balances and mint arbitrary tokens by sending a large _value."
+    }
+  ]
+}

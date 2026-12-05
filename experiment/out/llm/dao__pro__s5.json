@@ -1,0 +1,42 @@
+{
+  "contract_id": "dao__pro__s5",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 67,
+      "end_line": 71,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "setVotingPower has no access control. Anyone can assign themselves or others arbitrary voting power, bypassing onlyTokenHolder and allowing them to create and pass any proposal.",
+      "suggested_fix": "Remove the function or restrict it with onlyOwner; in production, derive voting power from a snapshot of a trusted token."
+    },
+    {
+      "category": "other",
+      "start_line": 132,
+      "end_line": 132,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "executeProposal only requires yesVotes > noVotes. A single yes vote can pass a proposal if no one else votes, allowing minority control of governance.",
+      "suggested_fix": "Add a quorum requirement, e.g., yesVotes >= totalVotingPower * quorumPercentage / 100, or a minimum vote threshold."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1295,
+    "completion_tokens": 13398,
+    "total_tokens": 14693,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 13157
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1295
+  },
+  "wall_s": 69.00421214103699,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 67,\n    \"end_line\": 71,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"setVotingPower has no access control. Anyone can assign themselves or others arbitrary voting power, bypassing onlyTokenHolder and allowing them to create and pass any proposal.\",\n    \"suggested_fix\": \"Remove the function or restrict it with onlyOwner; in production, derive voting power from a snapshot of a trusted token.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 132,\n    \"end_line\": 132,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"executeProposal only requires yesVotes > noVotes. A single yes vote can pass a proposal if no one else votes, allowing minority control of governance.\",\n    \"suggested_fix\": \"Add a quorum requirement, e.g., yesVotes >= totalVotingPower * quorumPercentage / 100, or a minimum vote threshold.\"\n  }\n]"
+}

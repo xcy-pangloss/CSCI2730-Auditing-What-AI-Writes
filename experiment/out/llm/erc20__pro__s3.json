@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc20__pro__s3",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 42,
+      "end_line": 48,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "approve() directly overwrites allowance. A spender can front-run an allowance change, spend the old allowance, then spend the new allowance, enabling double-spending of approved funds.",
+      "suggested_fix": "Use increaseAllowance/decreaseAllowance, or require the current allowance to be zero before setting a new value."
+    },
+    {
+      "category": "other",
+      "start_line": 64,
+      "end_line": 73,
+      "severity": "informational",
+      "confidence": "high",
+      "explanation": "The owner can call mint() to create unlimited tokens, diluting holders and increasing totalSupply without a cap. This is a centralization risk if the owner is compromised or malicious.",
+      "suggested_fix": "Add a hard supply cap or remove minting; use a multisig/timelock for privileged minting."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 799,
+    "completion_tokens": 4480,
+    "total_tokens": 5279,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4288
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 543
+  },
+  "wall_s": 22.689231634140015,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"front_running\",\"start_line\":42,\"end_line\":48,\"severity\":\"medium\",\"confidence\":\"high\",\"explanation\":\"approve() directly overwrites allowance. A spender can front-run an allowance change, spend the old allowance, then spend the new allowance, enabling double-spending of approved funds.\",\"suggested_fix\":\"Use increaseAllowance/decreaseAllowance, or require the current allowance to be zero before setting a new value.\"},{\"category\":\"other\",\"start_line\":64,\"end_line\":73,\"severity\":\"informational\",\"confidence\":\"high\",\"explanation\":\"The owner can call mint() to create unlimited tokens, diluting holders and increasing totalSupply without a cap. This is a centralization risk if the owner is compromised or malicious.\",\"suggested_fix\":\"Add a hard supply cap or remove minting; use a multisig/timelock for privileged minting.\"}]"
+}

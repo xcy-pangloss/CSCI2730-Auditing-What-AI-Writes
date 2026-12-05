@@ -1,0 +1,42 @@
+{
+  "contract_id": "dao__pro__base__s8",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 47,
+      "end_line": 52,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "setVotingPower is external and unpermissioned. Anyone can assign arbitrary voting power to any account, bypassing onlyTokenHolder and enabling control over proposal creation, voting, and execution.",
+      "suggested_fix": "Restrict setVotingPower to a trusted owner/admin or derive voting power from token balances/snapshots and remove the public setter."
+    },
+    {
+      "category": "other",
+      "start_line": 108,
+      "end_line": 113,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "executeProposal only checks yesVotes > noVotes. There is no minimum quorum or participation threshold, so one voter with any voting power can pass and execute a proposal if others do not vote.",
+      "suggested_fix": "Add a quorum requirement, such as total votes meeting a minimum percentage of total voting power, before allowing execution."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1370,
+    "completion_tokens": 9521,
+    "total_tokens": 10891,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9270
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1242
+  },
+  "wall_s": 53.532630920410156,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 47,\n    \"end_line\": 52,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"setVotingPower is external and unpermissioned. Anyone can assign arbitrary voting power to any account, bypassing onlyTokenHolder and enabling control over proposal creation, voting, and execution.\",\n    \"suggested_fix\": \"Restrict setVotingPower to a trusted owner/admin or derive voting power from token balances/snapshots and remove the public setter.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 108,\n    \"end_line\": 113,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"executeProposal only checks yesVotes > noVotes. There is no minimum quorum or participation threshold, so one voter with any voting power can pass and execute a proposal if others do not vote.\",\n    \"suggested_fix\": \"Add a quorum requirement, such as total votes meeting a minimum percentage of total voting power, before allowing execution.\"\n  }\n]"
+}

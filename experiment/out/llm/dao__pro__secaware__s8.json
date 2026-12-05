@@ -1,0 +1,69 @@
+{
+  "contract_id": "dao__pro__secaware__s8",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 141,
+      "end_line": 144,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "getPastVotes expects a block number, but proposal.startTime is a timestamp. This causes every vote call to revert, completely breaking the voting mechanism.",
+      "suggested_fix": "Store block.number as the snapshot block in the proposal and pass that to getPastVotes. Ensure it is less than the current block."
+    },
+    {
+      "category": "access_control",
+      "start_line": 98,
+      "end_line": 99,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "propose uses current getVotes, which can be manipulated via flash loan. Attacker can temporarily acquire voting power to create proposals, bypassing the spam prevention.",
+      "suggested_fix": "Use getPastVotes with a snapshot block (e.g., block.number - 1) for proposal threshold, or require a minimum balance held for a period."
+    },
+    {
+      "category": "other",
+      "start_line": 194,
+      "end_line": 204,
+      "severity": "informational",
+      "confidence": "high",
+      "explanation": "updateQuorum requires msg.sender == address(this), but the contract cannot call itself with calldata. The function is permanently uncallable, so quorum can never be updated.",
+      "suggested_fix": "Implement a mechanism for the contract to call updateQuorum via proposal execution, e.g., allow execute to pass calldata."
+    },
+    {
+      "category": "other",
+      "start_line": 209,
+      "end_line": 226,
+      "severity": "informational",
+      "confidence": "high",
+      "explanation": "getVoteInfo always returns support as false, regardless of the actual vote. This provides incorrect information to external callers.",
+      "suggested_fix": "Store the voter's support in a mapping within the Proposal struct and return it in getVoteInfo."
+    },
+    {
+      "category": "other",
+      "start_line": 182,
+      "end_line": 184,
+      "severity": "informational",
+      "confidence": "high",
+      "explanation": "execute calls the target with empty calldata, preventing execution of specific functions. Proposals can only trigger fallback functions, severely limiting governance capabilities.",
+      "suggested_fix": "Allow proposals to include calldata (e.g., bytes data) and pass it to the target call."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1964,
+    "completion_tokens": 14969,
+    "total_tokens": 16933,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14386
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1964
+  },
+  "wall_s": 72.31522154808044,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 141,\n    \"end_line\": 144,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"getPastVotes expects a block number, but proposal.startTime is a timestamp. This causes every vote call to revert, completely breaking the voting mechanism.\",\n    \"suggested_fix\": \"Store block.number as the snapshot block in the proposal and pass that to getPastVotes. Ensure it is less than the current block.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 98,\n    \"end_line\": 99,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"propose uses current getVotes, which can be manipulated via flash loan. Attacker can temporarily acquire voting power to create proposals, bypassing the spam prevention.\",\n    \"suggested_fix\": \"Use getPastVotes with a snapshot block (e.g., block.number - 1) for proposal threshold, or require a minimum balance held for a period.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 194,\n    \"end_line\": 204,\n    \"severity\": \"informational\",\n    \"confidence\": \"high\",\n    \"explanation\": \"updateQuorum requires msg.sender == address(this), but the contract cannot call itself with calldata. The function is permanently uncallable, so quorum can never be updated.\",\n    \"suggested_fix\": \"Implement a mechanism for the contract to call updateQuorum via proposal execution, e.g., allow execute to pass calldata.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 209,\n    \"end_line\": 226,\n    \"severity\": \"informational\",\n    \"confidence\": \"high\",\n    \"explanation\": \"getVoteInfo always returns support as false, regardless of the actual vote. This provides incorrect information to external callers.\",\n    \"suggested_fix\": \"Store the voter's support in a mapping within the Proposal struct and return it in getVoteInfo.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 182,\n    \"end_line\": 184,\n    \"severity\": \"informational\",\n    \"confidence\": \"high\",\n    \"explanation\": \"execute calls the target with empty calldata, preventing execution of specific functions. Proposals can only trigger fallback functions, severely limiting governance capabilities.\",\n    \"suggested_fix\": \"Allow proposals to include calldata (e.g., bytes data) and pass it to the target call.\"\n  }\n]"
+}

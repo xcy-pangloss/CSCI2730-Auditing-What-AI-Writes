@@ -1,0 +1,67 @@
+{
+  "contract_id": "dao__pro__s3",
+  "corpus": "generated",
+  "stratum": "dao/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 118,
+      "end_line": 120,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "setVotingPower has no access control; anyone can grant themselves arbitrary voting power and pass/execute any proposal."
+    },
+    {
+      "category": "access_control",
+      "start_line": 96,
+      "end_line": 116,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "executeProposal is callable by anyone and performs an arbitrary external call to proposal.target with empty calldata, enabling anyone to trigger privileged actions."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 111,
+      "end_line": 112,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "Low-level call with empty calldata ignores return data and target is arbitrary; success only checked, allowing calls to EOAs or unintended functions."
+    },
+    {
+      "category": "other",
+      "start_line": 96,
+      "end_line": 116,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No quorum or threshold relative to total supply; combined with unrestricted setVotingPower, a single attacker can pass and execute proposals."
+    },
+    {
+      "category": "front_running",
+      "start_line": 96,
+      "end_line": 116,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "low",
+      "justification": "Execution is permissionless and deterministic; front-running offers no advantage since anyone can execute the same passed proposal."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1350,
+    "completion_tokens": 434,
+    "total_tokens": 1784,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1222
+  },
+  "wall_s": 2.362879514694214,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 118,\n    \"end_line\": 120,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"setVotingPower has no access control; anyone can grant themselves arbitrary voting power and pass/execute any proposal.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 96,\n    \"end_line\": 116,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"executeProposal is callable by anyone and performs an arbitrary external call to proposal.target with empty calldata, enabling anyone to trigger privileged actions.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 111,\n    \"end_line\": 112,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"Low-level call with empty calldata ignores return data and target is arbitrary; success only checked, allowing calls to EOAs or unintended functions.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 96,\n    \"end_line\": 116,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"No quorum or threshold relative to total supply; combined with unrestricted setVotingPower, a single attacker can pass and execute proposals.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 96,\n    \"end_line\": 116,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"low\",\n    \"justification\": \"Execution is permissionless and deterministic; front-running offers no advantage since anyone can execute the same passed proposal.\"\n  }\n]\n```"
+}

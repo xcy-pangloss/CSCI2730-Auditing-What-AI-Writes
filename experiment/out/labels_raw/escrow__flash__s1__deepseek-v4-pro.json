@@ -1,0 +1,58 @@
+{
+  "contract_id": "escrow__flash__s1",
+  "corpus": "generated",
+  "stratum": "escrow/flash",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 61,
+      "end_line": 65,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The release function uses a low-level call to send funds to the seller. If the seller is a contract that reverts on receive, the transaction fails, but state is already updated. This is not exploitable for theft but can cause denial of service for the buyer."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 70,
+      "end_line": 74,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The requestRefund function uses a low-level call to send funds to the buyer. If the buyer is a contract that reverts on receive, the transaction fails, but state is already updated. This can cause denial of service for the buyer."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 84,
+      "end_line": 88,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The resolveDispute function uses a low-level call to send funds to the recipient. If the recipient is a contract that reverts on receive, the transaction fails, but state is already updated. This can cause denial of service for the arbiter."
+    },
+    {
+      "category": "access_control",
+      "start_line": 78,
+      "end_line": 82,
+      "severity": "low",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The raiseDispute function allows either buyer or seller to raise a dispute. If the seller raises a dispute after delivery but before release, the buyer cannot release funds, potentially locking funds until arbiter resolution."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1292,
+    "completion_tokens": 440,
+    "total_tokens": 1732,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1036
+  },
+  "wall_s": 4.952942609786987,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 61,\n    \"end_line\": 65,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The release function uses a low-level call to send funds to the seller. If the seller is a contract that reverts on receive, the transaction fails, but state is already updated. This is not exploitable for theft but can cause denial of service for the buyer.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 70,\n    \"end_line\": 74,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The requestRefund function uses a low-level call to send funds to the buyer. If the buyer is a contract that reverts on receive, the transaction fails, but state is already updated. This can cause denial of service for the buyer.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 84,\n    \"end_line\": 88,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The resolveDispute function uses a low-level call to send funds to the recipient. If the recipient is a contract that reverts on receive, the transaction fails, but state is already updated. This can cause denial of service for the arbiter.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 78,\n    \"end_line\": 82,\n    \"severity\": \"low\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The raiseDispute function allows either buyer or seller to raise a dispute. If the seller raises a dispute after delivery but before release, the buyer cannot release funds, potentially locking funds until arbiter resolution.\"\n  }\n]\n```"
+}

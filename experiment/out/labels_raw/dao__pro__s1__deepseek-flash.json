@@ -1,0 +1,76 @@
+{
+  "contract_id": "dao__pro__s1",
+  "corpus": "generated",
+  "stratum": "dao/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 108,
+      "end_line": 122,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "executeProposal has no access control and calls arbitrary proposal.target. Anyone can trigger execution of any passed proposal, and target is fully attacker-chosen at creation, enabling arbitrary external calls."
+    },
+    {
+      "category": "access_control",
+      "start_line": 55,
+      "end_line": 82,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "createProposal lets any token holder set arbitrary target with no allowlist or quorum. Combined with permissionless execution, this is a direct arbitrary-call primitive against the contract's context."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 88,
+      "end_line": 106,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Vote weight is snapshot at cast time via balanceOf, not locked. A holder can vote, transfer tokens to another address, and vote again repeatedly, inflating yesVotes arbitrarily to pass any proposal."
+    },
+    {
+      "category": "front_running",
+      "start_line": 84,
+      "end_line": 106,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "No snapshot at proposal creation; balances can be acquired just before voting (flash-loan/token borrow) to swing votes, then returned. Vote weight reflects current balance, not historical stake."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 118,
+      "end_line": 119,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "executeProposal reverts if target call fails, and executed is set before the call. A reverting target permanently bricks that proposal; also no quorum means a single yes vote passes."
+    },
+    {
+      "category": "other",
+      "start_line": 108,
+      "end_line": 122,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No quorum requirement: totalVotes>0 and yes>no suffices. A single voter can pass any proposal, and combined with arbitrary target this is effectively unilateral control."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1427,
+    "completion_tokens": 593,
+    "total_tokens": 2020,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1299
+  },
+  "wall_s": 3.1659183502197266,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 108,\n    \"end_line\": 122,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"executeProposal has no access control and calls arbitrary proposal.target. Anyone can trigger execution of any passed proposal, and target is fully attacker-chosen at creation, enabling arbitrary external calls.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 55,\n    \"end_line\": 82,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"createProposal lets any token holder set arbitrary target with no allowlist or quorum. Combined with permissionless execution, this is a direct arbitrary-call primitive against the contract's context.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 88,\n    \"end_line\": 106,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Vote weight is snapshot at cast time via balanceOf, not locked. A holder can vote, transfer tokens to another address, and vote again repeatedly, inflating yesVotes arbitrarily to pass any proposal.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 84,\n    \"end_line\": 106,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"No snapshot at proposal creation; balances can be acquired just before voting (flash-loan/token borrow) to swing votes, then returned. Vote weight reflects current balance, not historical stake.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 118,\n    \"end_line\": 119,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"executeProposal reverts if target call fails, and executed is set before the call. A reverting target permanently bricks that proposal; also no quorum means a single yes vote passes.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 108,\n    \"end_line\": 122,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"No quorum requirement: totalVotes>0 and yes>no suffices. A single voter can pass any proposal, and combined with arbitrary target this is effectively unilateral control.\"\n  }\n]\n```"
+}

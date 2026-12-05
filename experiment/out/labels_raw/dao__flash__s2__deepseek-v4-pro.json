@@ -1,0 +1,58 @@
+{
+  "contract_id": "dao__flash__s2",
+  "corpus": "generated",
+  "stratum": "dao/flash",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 61,
+      "end_line": 70,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "execute() allows anyone to call the target contract with empty calldata. If the target is a contract with a fallback that performs privileged actions, any user can trigger it after a proposal passes, bypassing intended access controls."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 68,
+      "end_line": 69,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Low-level call to p.target with empty calldata has no value transfer or gas limit. If target reverts, execution fails and state is rolled back, but if target consumes excessive gas, it could cause denial of service for executors."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 68,
+      "end_line": 69,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "A malicious target contract can intentionally consume all gas or revert, permanently blocking proposal execution. Since executed is set before the call, a failed call prevents re-execution, locking the proposal."
+    },
+    {
+      "category": "other",
+      "start_line": 14,
+      "end_line": 14,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "MIN_PROPOSAL_BALANCE is set to 0, making the balance check effectively useless. Anyone with zero tokens can create proposals, potentially spamming governance."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1193,
+    "completion_tokens": 411,
+    "total_tokens": 1604,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1193
+  },
+  "wall_s": 5.18632173538208,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 61,\n    \"end_line\": 70,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"execute() allows anyone to call the target contract with empty calldata. If the target is a contract with a fallback that performs privileged actions, any user can trigger it after a proposal passes, bypassing intended access controls.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 68,\n    \"end_line\": 69,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Low-level call to p.target with empty calldata has no value transfer or gas limit. If target reverts, execution fails and state is rolled back, but if target consumes excessive gas, it could cause denial of service for executors.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 68,\n    \"end_line\": 69,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"A malicious target contract can intentionally consume all gas or revert, permanently blocking proposal execution. Since executed is set before the call, a failed call prevents re-execution, locking the proposal.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 14,\n    \"end_line\": 14,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"MIN_PROPOSAL_BALANCE is set to 0, making the balance check effectively useless. Anyone with zero tokens can create proposals, potentially spamming governance.\"\n  }\n]\n```"
+}

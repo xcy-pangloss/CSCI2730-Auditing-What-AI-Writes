@@ -1,0 +1,33 @@
+{
+  "contract_id": "vault__pro__s5",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 76,
+      "end_line": 83,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Share price relies on address(this).balance. An attacker can deposit 1 wei, force-send Ether via selfdestruct to inflate the price, then a victim deposit mints few/zero shares; attacker withdraws profit. Pre-existing balance when totalShares==0 is also captured by the first depositor.",
+      "suggested_fix": "Track internal accounted Ether excluding forced donations; use virtual shares/assets or mint dead shares; require totalShares==0 only when balance==0."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1423,
+    "completion_tokens": 18589,
+    "total_tokens": 20012,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18436
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1295
+  },
+  "wall_s": 108.31681418418884,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 76,\n    \"end_line\": 83,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Share price relies on address(this).balance. An attacker can deposit 1 wei, force-send Ether via selfdestruct to inflate the price, then a victim deposit mints few/zero shares; attacker withdraws profit. Pre-existing balance when totalShares==0 is also captured by the first depositor.\",\n    \"suggested_fix\": \"Track internal accounted Ether excluding forced donations; use virtual shares/assets or mint dead shares; require totalShares==0 only when balance==0.\"\n  }\n]"
+}

@@ -1,0 +1,42 @@
+{
+  "contract_id": "dao__pro__s4",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 39,
+      "end_line": 43,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "setVotingPower is external with no access control. Anyone can set any account's voting power, including their own, enabling creation and passage of arbitrary proposals.",
+      "suggested_fix": "Restrict setVotingPower to a trusted admin or remove it; derive voting power from token balances or a secured snapshot."
+    },
+    {
+      "category": "other",
+      "start_line": 84,
+      "end_line": 84,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Execution only requires yesVotes > noVotes. A single yes vote with no opposition passes, so one holder can execute arbitrary targets without quorum or approval threshold.",
+      "suggested_fix": "Require a minimum quorum and an approval threshold (e.g., yesVotes >= quorum and yesVotes > noVotes) before execution."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1210,
+    "completion_tokens": 10458,
+    "total_tokens": 11668,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10262
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1082
+  },
+  "wall_s": 56.610676288604736,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"access_control\",\"start_line\":39,\"end_line\":43,\"severity\":\"critical\",\"confidence\":\"high\",\"explanation\":\"setVotingPower is external with no access control. Anyone can set any account's voting power, including their own, enabling creation and passage of arbitrary proposals.\",\"suggested_fix\":\"Restrict setVotingPower to a trusted admin or remove it; derive voting power from token balances or a secured snapshot.\"},{\"category\":\"other\",\"start_line\":84,\"end_line\":84,\"severity\":\"high\",\"confidence\":\"high\",\"explanation\":\"Execution only requires yesVotes > noVotes. A single yes vote with no opposition passes, so one holder can execute arbitrary targets without quorum or approval threshold.\",\"suggested_fix\":\"Require a minimum quorum and an approval threshold (e.g., yesVotes >= quorum and yesVotes > noVotes) before execution.\"}]"
+}

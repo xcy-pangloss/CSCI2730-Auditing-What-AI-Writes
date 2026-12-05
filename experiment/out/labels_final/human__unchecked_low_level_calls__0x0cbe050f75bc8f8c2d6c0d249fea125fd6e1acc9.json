@@ -1,0 +1,14 @@
+{
+  "contract_id": "human__unchecked_low_level_calls__0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 12,
+      "end_line": 12,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The low-level call's return value is ignored. If the call fails, the transaction continues silently, potentially causing inconsistent state or loss of funds in a larger system."
+    }
+  ]
+}

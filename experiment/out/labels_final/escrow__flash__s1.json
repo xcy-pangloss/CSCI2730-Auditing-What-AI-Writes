@@ -1,0 +1,55 @@
+{
+  "contract_id": "escrow__flash__s1",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 61,
+      "end_line": 65,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "release() uses low-level call to seller. If seller is a contract that reverts on receive, the transaction fails after state is set to COMPLETED, locking funds. Buyer cannot recover without dispute path."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 70,
+      "end_line": 74,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "requestRefund() uses low-level call to buyer. If buyer is a reverting contract, refund is blocked. Buyer is the caller, so this is self-inflicted and low materiality."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 84,
+      "end_line": 88,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "resolveDispute() uses low-level call to recipient. If recipient is a reverting contract, dispute resolution fails after state is set to RESOLVED, permanently locking funds."
+    },
+    {
+      "category": "access_control",
+      "start_line": 78,
+      "end_line": 82,
+      "severity": "low",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "raiseDispute() allows either party to raise a dispute. Seller can dispute after delivery but before release, blocking buyer's release and potentially locking funds until arbiter resolution."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 4,
+  "n_b": 4,
+  "usage": {
+    "prompt_tokens": 2102,
+    "completion_tokens": 399,
+    "total_tokens": 2501,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1846
+  },
+  "wall_s": 3.9557883739471436
+}

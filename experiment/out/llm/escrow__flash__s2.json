@@ -1,0 +1,42 @@
+{
+  "contract_id": "escrow__flash__s2",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 80,
+      "end_line": 92,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Seller can unilaterally set state to DELIVERED via confirmDelivery. Once DELIVERED, buyer cannot refund or dispute; only buyer can release. Either party can refuse to act, locking funds indefinitely.",
+      "suggested_fix": "Require buyer confirmation for delivery, allow disputes from DELIVERED, or add a timeout for release."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 89,
+      "end_line": 122,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "Uses push payments via call to seller, buyer, or dispute recipient. If a recipient is a contract that rejects ETH, the transaction reverts and funds remain locked with no alternative withdrawal.",
+      "suggested_fix": "Implement pull payments: credit recipient balances and let them withdraw, or add a fallback withdrawal function."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1225,
+    "completion_tokens": 13027,
+    "total_tokens": 14252,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 12783
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1097
+  },
+  "wall_s": 77.65161776542664,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 80,\n    \"end_line\": 92,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Seller can unilaterally set state to DELIVERED via confirmDelivery. Once DELIVERED, buyer cannot refund or dispute; only buyer can release. Either party can refuse to act, locking funds indefinitely.\",\n    \"suggested_fix\": \"Require buyer confirmation for delivery, allow disputes from DELIVERED, or add a timeout for release.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 89,\n    \"end_line\": 122,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Uses push payments via call to seller, buyer, or dispute recipient. If a recipient is a contract that rejects ETH, the transaction reverts and funds remain locked with no alternative withdrawal.\",\n    \"suggested_fix\": \"Implement pull payments: credit recipient balances and let them withdraw, or add a fallback withdrawal function.\"\n  }\n]"
+}

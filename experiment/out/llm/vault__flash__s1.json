@@ -1,0 +1,33 @@
+{
+  "contract_id": "vault__flash__s1",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 49,
+      "end_line": 49,
+      "severity": "low",
+      "confidence": "medium",
+      "explanation": "The withdraw function lacks the whenNotPaused modifier. If pause is intended as a global emergency stop, users can still withdraw and bypass the pause control.",
+      "suggested_fix": "Add whenNotPaused to withdraw if pause should block all actions; otherwise rename the modifier to pauseDeposits to clarify intent."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 740,
+    "completion_tokens": 13045,
+    "total_tokens": 13785,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 12948
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 740
+  },
+  "wall_s": 83.34287643432617,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"access_control\",\"start_line\":49,\"end_line\":49,\"severity\":\"low\",\"confidence\":\"medium\",\"explanation\":\"The withdraw function lacks the whenNotPaused modifier. If pause is intended as a global emergency stop, users can still withdraw and bypass the pause control.\",\"suggested_fix\":\"Add whenNotPaused to withdraw if pause should block all actions; otherwise rename the modifier to pauseDeposits to clarify intent.\"}]"
+}

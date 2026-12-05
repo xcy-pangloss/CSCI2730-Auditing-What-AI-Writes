@@ -1,0 +1,23 @@
+{
+  "contract_id": "vault__flash__s3",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 766,
+    "completion_tokens": 10478,
+    "total_tokens": 11244,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10476
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 638
+  },
+  "wall_s": 62.83652949333191,
+  "finish_reason": "stop",
+  "raw_content": "[]"
+}

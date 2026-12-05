@@ -1,0 +1,42 @@
+{
+  "contract_id": "vault__flash__s6",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 51,
+      "end_line": 51,
+      "severity": "low",
+      "confidence": "medium",
+      "explanation": "The withdraw function lacks the whenNotPaused modifier present on deposit. If the pause is intended to halt all user interactions, users can still withdraw during a pause, potentially undermining emergency measures.",
+      "suggested_fix": "Add the whenNotPaused modifier to withdraw if pause should block all operations, or document that withdrawals remain open during pause."
+    },
+    {
+      "category": "other",
+      "start_line": 51,
+      "end_line": 66,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "The contract has no receive/fallback and no sweep function. ETH sent via selfdestruct increases the contract balance but not totalDeposits, so it cannot be withdrawn and remains permanently locked.",
+      "suggested_fix": "Add a function to rescue excess ETH (balance minus totalDeposits) callable by owner, or a receive function that accounts for donations."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 842,
+    "completion_tokens": 15408,
+    "total_tokens": 16250,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15157
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 714
+  },
+  "wall_s": 83.28080415725708,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 51,\n    \"end_line\": 51,\n    \"severity\": \"low\",\n    \"confidence\": \"medium\",\n    \"explanation\": \"The withdraw function lacks the whenNotPaused modifier present on deposit. If the pause is intended to halt all user interactions, users can still withdraw during a pause, potentially undermining emergency measures.\",\n    \"suggested_fix\": \"Add the whenNotPaused modifier to withdraw if pause should block all operations, or document that withdrawals remain open during pause.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 51,\n    \"end_line\": 66,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The contract has no receive/fallback and no sweep function. ETH sent via selfdestruct increases the contract balance but not totalDeposits, so it cannot be withdrawn and remains permanently locked.\",\n    \"suggested_fix\": \"Add a function to rescue excess ETH (balance minus totalDeposits) callable by owner, or a receive function that accounts for donations.\"\n  }\n]"
+}

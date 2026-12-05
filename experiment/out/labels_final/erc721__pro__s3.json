@@ -1,0 +1,73 @@
+{
+  "contract_id": "erc721__pro__s3",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 16,
+      "end_line": 19,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "The owner is set once in the constructor with no transfer or renounce mechanism. If the owner key is lost or compromised, funds cannot be withdrawn and the contract is permanently locked."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 119,
+      "end_line": 123,
+      "severity": "low",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "withdraw uses a low-level call with a success check, which is safe. However, if owner is a contract that rejects ETH, withdrawal is blocked. No reentrancy risk because state is not updated after the call."
+    },
+    {
+      "category": "other",
+      "start_line": 96,
+      "end_line": 107,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "mint allows arbitrary tokenURI strings, including empty or misleading metadata. This can degrade NFT value but is not directly exploitable for funds."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 137,
+      "end_line": 143,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "_safeTransfer calls _transfer (state update) then external onERC721Received callback. State is updated before the call, so classic reentrancy is mitigated, but the callback can reenter other functions; low practical impact given CEI ordering."
+    },
+    {
+      "category": "access_control",
+      "start_line": 168,
+      "end_line": 172,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "withdraw uses owner.call which forwards all gas; owner is a single EOA with no two-step transfer, but no material exploit path since only owner can call and receives funds."
+    },
+    {
+      "category": "other",
+      "start_line": 155,
+      "end_line": 166,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "mint accepts arbitrary uri with no length limit; could bloat storage/gas but caller pays. No material security impact."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 3,
+  "n_b": 3,
+  "usage": {
+    "prompt_tokens": 2298,
+    "completion_tokens": 584,
+    "total_tokens": 2882,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2042
+  },
+  "wall_s": 4.48920464515686
+}

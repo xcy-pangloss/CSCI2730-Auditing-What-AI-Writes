@@ -1,0 +1,60 @@
+{
+  "contract_id": "human__reentrancy__0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 26,
+      "end_line": 30,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "Deposit only credits balances when msg.value >= MinDeposit but does not revert or refund smaller amounts; those Ether remain stuck in the contract with no accounting.",
+      "suggested_fix": "Revert when msg.value < MinDeposit or refund the excess; use require(msg.value >= MinDeposit)."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 38,
+      "end_line": 41,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "CashOut sends Ether via msg.sender.call before reducing the caller's balance. A malicious fallback can reenter CashOut repeatedly, draining the contract and underflowing balances.",
+      "suggested_fix": "Use checks-effects-interactions: decrement balances[msg.sender] before the external call, add a reentrancy guard, and consider transfer with limited gas."
+    },
+    {
+      "category": "other",
+      "start_line": 46,
+      "end_line": 46,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The payable fallback accepts direct Ether transfers without updating balances, so any Ether sent via a plain transaction is trapped and cannot be withdrawn.",
+      "suggested_fix": "Remove the payable fallback or credit msg.sender in it; alternatively revert direct transfers."
+    },
+    {
+      "category": "access_control",
+      "start_line": 65,
+      "end_line": 73,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "AddMessage is public and unrestricted, allowing any account to append arbitrary entries to History and modify LastMsg, corrupting the bank's audit log.",
+      "suggested_fix": "Restrict AddMessage to the PrivateBank contract or an authorized owner using require(msg.sender == ...)."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 576,
+    "completion_tokens": 13215,
+    "total_tokens": 13791,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 12756
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 576
+  },
+  "wall_s": 74.50707268714905,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 26,\n    \"end_line\": 30,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Deposit only credits balances when msg.value >= MinDeposit but does not revert or refund smaller amounts; those Ether remain stuck in the contract with no accounting.\",\n    \"suggested_fix\": \"Revert when msg.value < MinDeposit or refund the excess; use require(msg.value >= MinDeposit).\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 38,\n    \"end_line\": 41,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"CashOut sends Ether via msg.sender.call before reducing the caller's balance. A malicious fallback can reenter CashOut repeatedly, draining the contract and underflowing balances.\",\n    \"suggested_fix\": \"Use checks-effects-interactions: decrement balances[msg.sender] before the external call, add a reentrancy guard, and consider transfer with limited gas.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 46,\n    \"end_line\": 46,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The payable fallback accepts direct Ether transfers without updating balances, so any Ether sent via a plain transaction is trapped and cannot be withdrawn.\",\n    \"suggested_fix\": \"Remove the payable fallback or credit msg.sender in it; alternatively revert direct transfers.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 65,\n    \"end_line\": 73,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"AddMessage is public and unrestricted, allowing any account to append arbitrary entries to History and modify LastMsg, corrupting the bank's audit log.\",\n    \"suggested_fix\": \"Restrict AddMessage to the PrivateBank contract or an authorized owner using require(msg.sender == ...).\"\n  }\n]"
+}

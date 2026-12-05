@@ -1,0 +1,33 @@
+{
+  "contract_id": "vault__pro__s6",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 45,
+      "end_line": 53,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "First depositor can mint 1 share, then force-send ETH (e.g., via selfdestruct) to inflate the share price. Later depositors receive too few shares or zero (revert). Attacker can then withdraw to steal a portion of their deposit.",
+      "suggested_fix": "Use a tracked totalAssets variable updated only on deposit/withdraw, or implement virtual shares/assets (ERC4626 offset) and mint initial shares to a dead address to prevent share-price manipulation."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1303,
+    "completion_tokens": 24080,
+    "total_tokens": 25383,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 23925
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1175
+  },
+  "wall_s": 122.2742669582367,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 45,\n    \"end_line\": 53,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"First depositor can mint 1 share, then force-send ETH (e.g., via selfdestruct) to inflate the share price. Later depositors receive too few shares or zero (revert). Attacker can then withdraw to steal a portion of their deposit.\",\n    \"suggested_fix\": \"Use a tracked totalAssets variable updated only on deposit/withdraw, or implement virtual shares/assets (ERC4626 offset) and mint initial shares to a dead address to prevent share-price manipulation.\"\n  }\n]"
+}

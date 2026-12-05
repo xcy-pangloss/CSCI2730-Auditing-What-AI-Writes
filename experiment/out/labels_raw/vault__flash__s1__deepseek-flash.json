@@ -1,0 +1,58 @@
+{
+  "contract_id": "vault__flash__s1",
+  "corpus": "generated",
+  "stratum": "vault/flash",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 36,
+      "end_line": 42,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor share price manipulation: attacker deposits 1 wei, donates to inflate totalAssets, causing subsequent depositors to receive zero shares or be rounded down, stealing their funds."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 50,
+      "end_line": 50,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Rounding down on withdraw leaves dust assets in vault, benefiting remaining shareholders; combined with donation attack can cause value extraction from later depositors."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 53,
+      "end_line": 54,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "State updated before external call (CEI followed), but no reentrancy guard; recipient can reenter withdraw/deposit. Not exploitable for profit given correct accounting, but defense-in-depth missing."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 53,
+      "end_line": 54,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "If recipient is a contract that reverts on receive, their own withdraw is blocked, but funds not locked for others. Self-inflicted DoS only."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 836,
+    "completion_tokens": 385,
+    "total_tokens": 1221,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 708
+  },
+  "wall_s": 2.435422420501709,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 36,\n    \"end_line\": 42,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"First depositor share price manipulation: attacker deposits 1 wei, donates to inflate totalAssets, causing subsequent depositors to receive zero shares or be rounded down, stealing their funds.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 50,\n    \"end_line\": 50,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Rounding down on withdraw leaves dust assets in vault, benefiting remaining shareholders; combined with donation attack can cause value extraction from later depositors.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 53,\n    \"end_line\": 54,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"State updated before external call (CEI followed), but no reentrancy guard; recipient can reenter withdraw/deposit. Not exploitable for profit given correct accounting, but defense-in-depth missing.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 53,\n    \"end_line\": 54,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If recipient is a contract that reverts on receive, their own withdraw is blocked, but funds not locked for others. Self-inflicted DoS only.\"\n  }\n]\n```"
+}

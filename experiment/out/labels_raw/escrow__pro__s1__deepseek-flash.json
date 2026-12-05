@@ -1,0 +1,85 @@
+{
+  "contract_id": "escrow__pro__s1",
+  "corpus": "generated",
+  "stratum": "escrow/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "reentrancy",
+      "start_line": 130,
+      "end_line": 138,
+      "severity": "high",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "release() sets fundsReleased before external call, but seller can reenter via fallback. State flag prevents re-release, but seller could reenter confirmDelivery/raiseDispute paths. Actually flag blocks; but call ordering still risky if seller is contract."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 148,
+      "end_line": 158,
+      "severity": "high",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "refund() sets refunded before call, but buyer contract can reenter. Flag blocks re-refund, but reentrancy into raiseDispute or other paths possible during callback before emit."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 168,
+      "end_line": 184,
+      "severity": "high",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "resolveDispute sets flag before call, but recipient contract can reenter. Flag prevents double payout, but reentrancy into raiseDispute/confirmDelivery during callback could alter state."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 130,
+      "end_line": 138,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If seller is a contract that reverts on receive, release() always reverts, locking funds. Buyer cannot release; only arbiter via dispute can resolve, but seller could also block resolveDispute if recipient."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 148,
+      "end_line": 158,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "Buyer is msg.sender in constructor; if buyer is a contract rejecting ether, refund reverts. But buyer controls own refund path, so not material DoS against others."
+    },
+    {
+      "category": "other",
+      "start_line": 168,
+      "end_line": 184,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Arbiter can resolve dispute to seller even if seller never confirmed delivery, or to buyer arbitrarily. Centralization risk but by design; arbiter is trusted. Not a bug per se but material trust assumption."
+    },
+    {
+      "category": "other",
+      "start_line": 100,
+      "end_line": 108,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "low",
+      "justification": "depositTimestamp set at deposit; seller could delay confirmation indefinitely, but buyer can refund after 30 days. No material issue."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1785,
+    "completion_tokens": 703,
+    "total_tokens": 2488,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1657
+  },
+  "wall_s": 3.936269760131836,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 130,\n    \"end_line\": 138,\n    \"severity\": \"high\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"release() sets fundsReleased before external call, but seller can reenter via fallback. State flag prevents re-release, but seller could reenter confirmDelivery/raiseDispute paths. Actually flag blocks; but call ordering still risky if seller is contract.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 148,\n    \"end_line\": 158,\n    \"severity\": \"high\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"refund() sets refunded before call, but buyer contract can reenter. Flag blocks re-refund, but reentrancy into raiseDispute or other paths possible during callback before emit.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 168,\n    \"end_line\": 184,\n    \"severity\": \"high\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"resolveDispute sets flag before call, but recipient contract can reenter. Flag prevents double payout, but reentrancy into raiseDispute/confirmDelivery during callback could alter state.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 130,\n    \"end_line\": 138,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If seller is a contract that reverts on receive, release() always reverts, locking funds. Buyer cannot release; only arbiter via dispute can resolve, but seller could also block resolveDispute if recipient.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 148,\n    \"end_line\": 158,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Buyer is msg.sender in constructor; if buyer is a contract rejecting ether, refund reverts. But buyer controls own refund path, so not material DoS against others.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 168,\n    \"end_line\": 184,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Arbiter can resolve dispute to seller even if seller never confirmed delivery, or to buyer arbitrarily. Centralization risk but by design; arbiter is trusted. Not a bug per se but material trust assumption.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 100,\n    \"end_line\": 108,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"low\",\n    \"justification\": \"depositTimestamp set at deposit; seller could delay confirmation indefinitely, but buyer can refund after 30 days. No material issue.\"\n  }\n]\n```"
+}

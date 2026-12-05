@@ -1,0 +1,51 @@
+{
+  "contract_id": "escrow__pro__s3",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 61,
+      "end_line": 68,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Constructor does not require arbiter to be distinct from buyer or seller. If arbiter equals buyer, buyer can refund after delivery; if equals seller, seller can release funds immediately after deposit. This breaks escrow independence.",
+      "suggested_fix": "Add require(_arbiter != msg.sender && _arbiter != _seller, \"Invalid arbiter\"); consider also ensuring arbiter is independent."
+    },
+    {
+      "category": "time_manipulation",
+      "start_line": 77,
+      "end_line": 85,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "depositDeadline is fixed at deployment and deposit has no deadline check. Buyer can deposit after the deadline and immediately request a refund, potentially defrauding a seller who delivers based on the deposit.",
+      "suggested_fix": "Require block.timestamp < depositDeadline in deposit, or set depositDeadline = block.timestamp + 30 days when the deposit is made."
+    },
+    {
+      "category": "front_running",
+      "start_line": 91,
+      "end_line": 92,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "confirmDelivery has no deadline check. The seller can front-run requestRefund after the deadline by calling confirmDelivery, changing state to DELIVERED and blocking the buyer's automatic refund.",
+      "suggested_fix": "Require block.timestamp < depositDeadline in confirmDelivery, or allow refunds after the deadline even if the seller later confirms delivery."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1629,
+    "completion_tokens": 15789,
+    "total_tokens": 17418,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15396
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1501
+  },
+  "wall_s": 85.74287152290344,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 61,\n    \"end_line\": 68,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Constructor does not require arbiter to be distinct from buyer or seller. If arbiter equals buyer, buyer can refund after delivery; if equals seller, seller can release funds immediately after deposit. This breaks escrow independence.\",\n    \"suggested_fix\": \"Add require(_arbiter != msg.sender && _arbiter != _seller, \\\"Invalid arbiter\\\"); consider also ensuring arbiter is independent.\"\n  },\n  {\n    \"category\": \"time_manipulation\",\n    \"start_line\": 77,\n    \"end_line\": 85,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"depositDeadline is fixed at deployment and deposit has no deadline check. Buyer can deposit after the deadline and immediately request a refund, potentially defrauding a seller who delivers based on the deposit.\",\n    \"suggested_fix\": \"Require block.timestamp < depositDeadline in deposit, or set depositDeadline = block.timestamp + 30 days when the deposit is made.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 91,\n    \"end_line\": 92,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"confirmDelivery has no deadline check. The seller can front-run requestRefund after the deadline by calling confirmDelivery, changing state to DELIVERED and blocking the buyer's automatic refund.\",\n    \"suggested_fix\": \"Require block.timestamp < depositDeadline in confirmDelivery, or allow refunds after the deadline even if the seller later confirms delivery.\"\n  }\n]"
+}

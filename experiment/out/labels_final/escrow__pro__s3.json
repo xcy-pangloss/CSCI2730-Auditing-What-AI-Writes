@@ -1,0 +1,64 @@
+{
+  "contract_id": "escrow__pro__s3",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 61,
+      "end_line": 63,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The arbiter is immutable and cannot be changed, despite the ArbiterChanged event suggesting otherwise. If the arbiter key is lost or compromised, funds may become stuck or be stolen."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 96,
+      "end_line": 104,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "release() uses a low-level call to seller. If seller is a contract that reverts on receive, the buyer cannot release funds. State is set to COMPLETE before the call, so funds become permanently locked."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 113,
+      "end_line": 121,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "requestRefund() sends ETH to buyer via low-level call. If buyer is a contract that reverts on receive, refunds fail. State is set to REFUNDED before the call, so funds become permanently locked."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 134,
+      "end_line": 148,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "resolveDispute() sends ETH to buyer or seller via low-level call. If the recipient is a contract that reverts, dispute resolution fails and funds remain locked with no alternative recovery path."
+    },
+    {
+      "category": "other",
+      "start_line": 55,
+      "end_line": 57,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "depositDeadline is set at deployment, not at deposit time. If buyer deposits late, the refund window is shortened, potentially allowing seller to avoid delivery confirmation before deadline."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 5,
+  "n_b": 4,
+  "usage": {
+    "prompt_tokens": 2594,
+    "completion_tokens": 506,
+    "total_tokens": 3100,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2338
+  },
+  "wall_s": 4.2893078327178955
+}

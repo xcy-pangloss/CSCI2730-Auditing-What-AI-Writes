@@ -1,0 +1,42 @@
+{
+  "contract_id": "dao__flash__base__s7",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 57,
+      "end_line": 64,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Voting weight uses the current token balance at vote time and does not lock tokens. An attacker can flash-loan tokens, vote, and repay, or transfer tokens among addresses to vote multiple times.",
+      "suggested_fix": "Use ERC20Votes checkpoints/snapshots at proposal start and/or lock voting tokens until the proposal ends."
+    },
+    {
+      "category": "access_control",
+      "start_line": 70,
+      "end_line": 75,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "execute only requires yesVotes > noVotes; there is no quorum. Any holder of a single token can pass a proposal if others abstain, allowing governance takeover with minimal voting power.",
+      "suggested_fix": "Add a quorum requirement based on total supply and a minimum proposal/vote threshold."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1013,
+    "completion_tokens": 9607,
+    "total_tokens": 10620,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9367
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1013
+  },
+  "wall_s": 54.08625388145447,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 57,\n    \"end_line\": 64,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Voting weight uses the current token balance at vote time and does not lock tokens. An attacker can flash-loan tokens, vote, and repay, or transfer tokens among addresses to vote multiple times.\",\n    \"suggested_fix\": \"Use ERC20Votes checkpoints/snapshots at proposal start and/or lock voting tokens until the proposal ends.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 70,\n    \"end_line\": 75,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"execute only requires yesVotes > noVotes; there is no quorum. Any holder of a single token can pass a proposal if others abstain, allowing governance takeover with minimal voting power.\",\n    \"suggested_fix\": \"Add a quorum requirement based on total supply and a minimum proposal/vote threshold.\"\n  }\n]"
+}

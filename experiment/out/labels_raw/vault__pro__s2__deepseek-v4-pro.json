@@ -1,0 +1,58 @@
+{
+  "contract_id": "vault__pro__s2",
+  "corpus": "generated",
+  "stratum": "vault/pro",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 70,
+      "end_line": 82,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Deposit share calculation uses currentBalance - ethAmount, which can be manipulated by front-running deposits to alter share minting. An attacker can deposit first to inflate balance, causing later depositors to receive fewer shares."
+    },
+    {
+      "category": "other",
+      "start_line": 70,
+      "end_line": 82,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "First depositor can deposit 1 wei, then donate ETH via receive() to make balanceBeforeDeposit zero for subsequent deposits, causing division by zero revert and permanently bricking deposits."
+    },
+    {
+      "category": "other",
+      "start_line": 70,
+      "end_line": 82,
+      "severity": "low",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Deposit share calculation can round down to zero shares for small deposits when totalShares is large relative to balance, causing revert despite valid deposit amount."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 100,
+      "end_line": 101,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Low-level call return value is checked with require, which is correct. No unchecked call issue present."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1490,
+    "completion_tokens": 373,
+    "total_tokens": 1863,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1234
+  },
+  "wall_s": 4.487997770309448,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 70,\n    \"end_line\": 82,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Deposit share calculation uses currentBalance - ethAmount, which can be manipulated by front-running deposits to alter share minting. An attacker can deposit first to inflate balance, causing later depositors to receive fewer shares.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 70,\n    \"end_line\": 82,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"First depositor can deposit 1 wei, then donate ETH via receive() to make balanceBeforeDeposit zero for subsequent deposits, causing division by zero revert and permanently bricking deposits.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 70,\n    \"end_line\": 82,\n    \"severity\": \"low\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Deposit share calculation can round down to zero shares for small deposits when totalShares is large relative to balance, causing revert despite valid deposit amount.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 100,\n    \"end_line\": 101,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Low-level call return value is checked with require, which is correct. No unchecked call issue present.\"\n  }\n]\n```"
+}

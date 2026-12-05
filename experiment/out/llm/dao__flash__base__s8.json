@@ -1,0 +1,51 @@
+{
+  "contract_id": "dao__flash__base__s8",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 100,
+      "end_line": 118,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Voting weight is fetched from current token balance and tokens are not locked or snapshotted. An attacker can flash-loan tokens to vote, or transfer tokens to multiple addresses to vote repeatedly, controlling proposal outcomes.",
+      "suggested_fix": "Snapshot token balances at proposal creation (e.g., ERC20Votes) or lock tokens during voting to prevent double-spending and flash-loan voting."
+    },
+    {
+      "category": "access_control",
+      "start_line": 120,
+      "end_line": 125,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Proposal passes with only yesVotes > noVotes. There is no quorum or minimum total participation, so a single token holder can create, vote yes, and execute a proposal alone.",
+      "suggested_fix": "Add a quorum requirement, e.g., total votes >= a percentage of total supply, and possibly a minimum yes vote threshold."
+    },
+    {
+      "category": "other",
+      "start_line": 129,
+      "end_line": 129,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The low-level call always sends empty calldata, so proposals cannot invoke specific functions on the target. They only trigger the fallback/receive, making governance actions ineffective or unintended.",
+      "suggested_fix": "Store calldata in the Proposal struct and forward it in the call, e.g., p.target.call(p.data)."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1199,
+    "completion_tokens": 13541,
+    "total_tokens": 14740,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 13162
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1199
+  },
+  "wall_s": 69.61979818344116,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 100,\n    \"end_line\": 118,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Voting weight is fetched from current token balance and tokens are not locked or snapshotted. An attacker can flash-loan tokens to vote, or transfer tokens to multiple addresses to vote repeatedly, controlling proposal outcomes.\",\n    \"suggested_fix\": \"Snapshot token balances at proposal creation (e.g., ERC20Votes) or lock tokens during voting to prevent double-spending and flash-loan voting.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 120,\n    \"end_line\": 125,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Proposal passes with only yesVotes > noVotes. There is no quorum or minimum total participation, so a single token holder can create, vote yes, and execute a proposal alone.\",\n    \"suggested_fix\": \"Add a quorum requirement, e.g., total votes >= a percentage of total supply, and possibly a minimum yes vote threshold.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 129,\n    \"end_line\": 129,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The low-level call always sends empty calldata, so proposals cannot invoke specific functions on the target. They only trigger the fallback/receive, making governance actions ineffective or unintended.\",\n    \"suggested_fix\": \"Store calldata in the Proposal struct and forward it in the call, e.g., p.target.call(p.data).\"\n  }\n]"
+}

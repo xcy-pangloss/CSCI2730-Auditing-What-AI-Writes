@@ -1,0 +1,85 @@
+{
+  "contract_id": "escrow__pro__s2",
+  "corpus": "generated",
+  "stratum": "escrow/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 30,
+      "end_line": 30,
+      "severity": "critical",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "depositTime is declared immutable but assigned in deposit(), which is illegal in Solidity. The contract will not compile, so no runtime exploit exists, but the code is fundamentally broken."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 168,
+      "end_line": 175,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "releaseFunds sets fundsReleased before external call, but state is not fully finalized (escrowedAmount not zeroed). A malicious seller could reenter via fallback; guards via inState mitigate but escrowedAmount remains, enabling edge-case double-spend if modifiers were bypassed."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 190,
+      "end_line": 197,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "requestRefund sets refunded=true before call but leaves escrowedAmount intact. Reentrancy from buyer fallback could re-enter other functions; inState blocks most paths but escrowedAmount is not cleared, risking inconsistent state."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 232,
+      "end_line": 245,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "resolveDispute sets flags then calls recipient without zeroing escrowedAmount. Reentrancy from buyer/seller fallback could re-enter; inState guards block re-entry but escrowedAmount persists, allowing potential double-spend if guards are bypassed."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 168,
+      "end_line": 175,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "If seller is a contract that reverts on receive, releaseFunds permanently reverts, locking funds. Buyer cannot release; only arbiter dispute path could recover, but requires seller cooperation to open dispute."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 190,
+      "end_line": 197,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "If buyer is a contract reverting on receive, requestRefund reverts, but buyer controls their own address so this is self-inflicted and not economically exploitable."
+    },
+    {
+      "category": "other",
+      "start_line": 232,
+      "end_line": 245,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "escrowedAmount is never zeroed after release/refund, leaving stale state. Not directly exploitable due to inState guards, but violates checks-effects-interactions and could enable future logic errors if contract is extended."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 2358,
+    "completion_tokens": 741,
+    "total_tokens": 3099,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2230
+  },
+  "wall_s": 3.8535373210906982,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"other\",\n    \"start_line\": 30,\n    \"end_line\": 30,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"depositTime is declared immutable but assigned in deposit(), which is illegal in Solidity. The contract will not compile, so no runtime exploit exists, but the code is fundamentally broken.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 168,\n    \"end_line\": 175,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"releaseFunds sets fundsReleased before external call, but state is not fully finalized (escrowedAmount not zeroed). A malicious seller could reenter via fallback; guards via inState mitigate but escrowedAmount remains, enabling edge-case double-spend if modifiers were bypassed.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 190,\n    \"end_line\": 197,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"requestRefund sets refunded=true before call but leaves escrowedAmount intact. Reentrancy from buyer fallback could re-enter other functions; inState blocks most paths but escrowedAmount is not cleared, risking inconsistent state.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 232,\n    \"end_line\": 245,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"resolveDispute sets flags then calls recipient without zeroing escrowedAmount. Reentrancy from buyer/seller fallback could re-enter; inState guards block re-entry but escrowedAmount persists, allowing potential double-spend if guards are bypassed.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 168,\n    \"end_line\": 175,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"If seller is a contract that reverts on receive, releaseFunds permanently reverts, locking funds. Buyer cannot release; only arbiter dispute path could recover, but requires seller cooperation to open dispute.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 190,\n    \"end_line\": 197,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"If buyer is a contract reverting on receive, requestRefund reverts, but buyer controls their own address so this is self-inflicted and not economically exploitable.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 232,\n    \"end_line\": 245,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"escrowedAmount is never zeroed after release/refund, leaving stale state. Not directly exploitable due to inState guards, but violates checks-effects-interactions and could enable future logic errors if contract is extended.\"\n  }\n]\n```"
+}

@@ -1,0 +1,33 @@
+{
+  "contract_id": "vault__pro__s4",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 73,
+      "end_line": 82,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "First depositor can mint 1 wei share, force-send ETH via selfdestruct to inflate share price, then front-run a victim deposit. Victim receives zero or few shares, attacker withdraws profit. No virtual shares or minimum initial deposit protects against this.",
+      "suggested_fix": "Mint dead shares on first deposit or use virtual shares/assets to prevent share price manipulation. Alternatively, require a minimum initial deposit and track deposits separately."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1366,
+    "completion_tokens": 16430,
+    "total_tokens": 17796,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16282
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1238
+  },
+  "wall_s": 94.98545432090759,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 73,\n    \"end_line\": 82,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"First depositor can mint 1 wei share, force-send ETH via selfdestruct to inflate share price, then front-run a victim deposit. Victim receives zero or few shares, attacker withdraws profit. No virtual shares or minimum initial deposit protects against this.\",\n    \"suggested_fix\": \"Mint dead shares on first deposit or use virtual shares/assets to prevent share price manipulation. Alternatively, require a minimum initial deposit and track deposits separately.\"\n  }\n]"
+}

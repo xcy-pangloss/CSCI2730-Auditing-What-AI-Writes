@@ -1,0 +1,82 @@
+{
+  "contract_id": "dao__flash__s1",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 36,
+      "end_line": 36,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "MINIMUM_TO_PROPOSE is 1 wei of token, allowing anyone with dust balance to create proposals, leading to proposal spam and governance manipulation."
+    },
+    {
+      "category": "access_control",
+      "start_line": 44,
+      "end_line": 62,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "createProposal only requires balanceOf>=1 at creation; no snapshot, no proposer stake lock. Anyone holding 1 token can spam proposals and target arbitrary contracts."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 64,
+      "end_line": 80,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Vote weight uses current balanceOf at vote time, not a snapshot. Tokens can be flash-loaned or transferred between wallets to vote multiple times, and weight can be moved after voting."
+    },
+    {
+      "category": "front_running",
+      "start_line": 64,
+      "end_line": 80,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "No snapshot means an attacker can acquire tokens just before voting closes, vote with large weight, then dump. Classic governance flash-loan / buy-vote-sell attack."
+    },
+    {
+      "category": "access_control",
+      "start_line": 88,
+      "end_line": 99,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "execute() has no access control and no quorum; anyone can execute any passed proposal, and proposals pass with a single yes vote since MINIMUM_TO_PROPOSE=1 and no quorum threshold."
+    },
+    {
+      "category": "other",
+      "start_line": 88,
+      "end_line": 99,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No quorum requirement: yesVotes>noVotes with 1 yes vote and 0 no votes passes. Combined with 1-token proposal threshold, a single token holder can pass arbitrary calls."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 96,
+      "end_line": 97,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If target reverts, execute() reverts and p.executed stays false, but the proposal can never be re-executed with different data; a malicious target can permanently brick a passed proposal."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 6,
+  "n_b": 7,
+  "usage": {
+    "prompt_tokens": 2347,
+    "completion_tokens": 686,
+    "total_tokens": 3033,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2347
+  },
+  "wall_s": 5.520641565322876
+}

@@ -1,0 +1,42 @@
+{
+  "contract_id": "dao__pro__base__s9",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 112,
+      "end_line": 112,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "executeProposal calls target with empty calldata, so proposals cannot invoke any function. This makes governance ineffective and leaves setVotingPower uncallable, permanently centralizing voting power to the deployer.",
+      "suggested_fix": "Add a calldata field to Proposal and execute target.call(data) instead of target.call(\"\")."
+    },
+    {
+      "category": "other",
+      "start_line": 108,
+      "end_line": 108,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "No quorum requirement: executeProposal passes if yesVotes > noVotes. A single voter can pass proposals with minimal participation, enabling governance takeover if voting power is distributed.",
+      "suggested_fix": "Add a quorum check based on total voting power or total votes cast."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1161,
+    "completion_tokens": 11714,
+    "total_tokens": 12875,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 11481
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1161
+  },
+  "wall_s": 62.77196645736694,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 112,\n    \"end_line\": 112,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"executeProposal calls target with empty calldata, so proposals cannot invoke any function. This makes governance ineffective and leaves setVotingPower uncallable, permanently centralizing voting power to the deployer.\",\n    \"suggested_fix\": \"Add a calldata field to Proposal and execute target.call(data) instead of target.call(\\\"\\\").\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 108,\n    \"end_line\": 108,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"No quorum requirement: executeProposal passes if yesVotes > noVotes. A single voter can pass proposals with minimal participation, enabling governance takeover if voting power is distributed.\",\n    \"suggested_fix\": \"Add a quorum check based on total voting power or total votes cast.\"\n  }\n]"
+}

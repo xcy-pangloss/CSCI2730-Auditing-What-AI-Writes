@@ -1,0 +1,31 @@
+{
+  "contract_id": "human__arithmetic__insecure_transfer",
+  "corpus": "human",
+  "stratum": "arithmetic",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 14,
+      "end_line": 16,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "balanceOf[_to] += _value can overflow in Solidity 0.4.x, allowing an attacker to wrap balances and mint arbitrary tokens by sending a large _value."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 489,
+    "completion_tokens": 101,
+    "total_tokens": 590,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 233
+  },
+  "wall_s": 2.0156197547912598,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 14,\n    \"end_line\": 16,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"balanceOf[_to] += _value can overflow in Solidity 0.4.x, allowing an attacker to wrap balances and mint arbitrary tokens by sending a large _value.\"\n  }\n]\n```"
+}

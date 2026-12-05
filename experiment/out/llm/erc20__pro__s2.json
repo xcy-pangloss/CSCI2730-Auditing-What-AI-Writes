@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc20__pro__s2",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 61,
+      "end_line": 64,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The owner can mint arbitrary amounts at any time with no supply cap. This centralization lets a compromised or malicious owner dilute holders and potentially crash the token's value.",
+      "suggested_fix": "Add a hard supply cap and/or protect minting with a multisig and timelock; consider removing minting or renouncing ownership after launch."
+    },
+    {
+      "category": "front_running",
+      "start_line": 41,
+      "end_line": 46,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "approve sets the allowance directly. A spender can front-run an allowance change by spending the old allowance, then spend the new allowance, resulting in a larger total spend.",
+      "suggested_fix": "Use increaseAllowance/decreaseAllowance or require the existing allowance to be zero before setting a new value."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 775,
+    "completion_tokens": 5635,
+    "total_tokens": 6410,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5395
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 519
+  },
+  "wall_s": 32.18671226501465,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 61,\n    \"end_line\": 64,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The owner can mint arbitrary amounts at any time with no supply cap. This centralization lets a compromised or malicious owner dilute holders and potentially crash the token's value.\",\n    \"suggested_fix\": \"Add a hard supply cap and/or protect minting with a multisig and timelock; consider removing minting or renouncing ownership after launch.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 41,\n    \"end_line\": 46,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"approve sets the allowance directly. A spender can front-run an allowance change by spending the old allowance, then spend the new allowance, resulting in a larger total spend.\",\n    \"suggested_fix\": \"Use increaseAllowance/decreaseAllowance or require the existing allowance to be zero before setting a new value.\"\n  }\n]"
+}

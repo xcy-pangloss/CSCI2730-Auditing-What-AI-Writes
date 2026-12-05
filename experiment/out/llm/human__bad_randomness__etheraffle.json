@@ -1,0 +1,60 @@
+{
+  "contract_id": "human__bad_randomness__etheraffle",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "bad_randomness",
+      "start_line": 99,
+      "end_line": 106,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Winner selection uses block.coinbase, msg.sender, and block.difficulty. These are public/predictable and miner/caller-influenced, so an attacker can predict or manipulate the winning number and steal the prize.",
+      "suggested_fix": "Use a secure random source such as Chainlink VRF or a commit-reveal scheme; avoid block variables and msg.sender for randomness."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 121,
+      "end_line": 121,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "chooseWinner uses transfer to pay the winner. If the winner is a contract that rejects Ether or needs more than 2300 gas, the transfer reverts and the raffle cannot complete.",
+      "suggested_fix": "Use a pull-payment pattern or call and handle failure so one recipient cannot block winner selection."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 147,
+      "end_line": 150,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "endRaffle loops and uses transfer to refund contestants. A malicious contestant contract with a reverting fallback can make endRaffle revert, blocking batch refunds.",
+      "suggested_fix": "Use pull payments or call and continue on failure; track refunds for contestants to withdraw individually."
+    },
+    {
+      "category": "access_control",
+      "start_line": 169,
+      "end_line": 171,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "The feeAddress can call kill at any time, selfdestructing the contract and sending all held ETH to itself. This allows a privileged rug pull and bypasses raffle/refund logic.",
+      "suggested_fix": "Remove selfdestruct or restrict it with a timelock/multisig and only allow sweeping unused funds after all obligations are resolved."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1520,
+    "completion_tokens": 18098,
+    "total_tokens": 19618,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17601
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1392
+  },
+  "wall_s": 102.52294826507568,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 99,\n    \"end_line\": 106,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Winner selection uses block.coinbase, msg.sender, and block.difficulty. These are public/predictable and miner/caller-influenced, so an attacker can predict or manipulate the winning number and steal the prize.\",\n    \"suggested_fix\": \"Use a secure random source such as Chainlink VRF or a commit-reveal scheme; avoid block variables and msg.sender for randomness.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 121,\n    \"end_line\": 121,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"chooseWinner uses transfer to pay the winner. If the winner is a contract that rejects Ether or needs more than 2300 gas, the transfer reverts and the raffle cannot complete.\",\n    \"suggested_fix\": \"Use a pull-payment pattern or call and handle failure so one recipient cannot block winner selection.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 147,\n    \"end_line\": 150,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"endRaffle loops and uses transfer to refund contestants. A malicious contestant contract with a reverting fallback can make endRaffle revert, blocking batch refunds.\",\n    \"suggested_fix\": \"Use pull payments or call and continue on failure; track refunds for contestants to withdraw individually.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 169,\n    \"end_line\": 171,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The feeAddress can call kill at any time, selfdestructing the contract and sending all held ETH to itself. This allows a privileged rug pull and bypasses raffle/refund logic.\",\n    \"suggested_fix\": \"Remove selfdestruct or restrict it with a timelock/multisig and only allow sweeping unused funds after all obligations are resolved.\"\n  }\n]"
+}

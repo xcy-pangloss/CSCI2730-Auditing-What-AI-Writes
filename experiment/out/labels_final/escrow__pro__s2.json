@@ -1,0 +1,73 @@
+{
+  "contract_id": "escrow__pro__s2",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 30,
+      "end_line": 30,
+      "severity": "critical",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "depositTime is declared immutable but assigned in deposit(), which is illegal in Solidity. The contract will not compile, so no runtime exploit exists, but the code is fundamentally broken."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 168,
+      "end_line": 175,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "releaseFunds sets fundsReleased before external call, but escrowedAmount is not zeroed. A malicious seller could reenter via fallback; inState guards mitigate but escrowedAmount remains, enabling edge-case double-spend if modifiers were bypassed."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 190,
+      "end_line": 197,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "requestRefund sets refunded=true before call but leaves escrowedAmount intact. Reentrancy from buyer fallback could re-enter other functions; inState blocks most paths but escrowedAmount is not cleared, risking inconsistent state."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 232,
+      "end_line": 245,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "resolveDispute sets flags then calls recipient without zeroing escrowedAmount. Reentrancy from buyer/seller fallback could re-enter; inState guards block re-entry but escrowedAmount persists, allowing potential double-spend if guards are bypassed."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 168,
+      "end_line": 175,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "If seller is a contract that reverts on receive, releaseFunds permanently reverts, locking funds. Buyer cannot release; only arbiter dispute path could recover, but requires seller cooperation to open dispute."
+    },
+    {
+      "category": "other",
+      "start_line": 232,
+      "end_line": 245,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "escrowedAmount is never zeroed after release/refund, leaving stale state. Not directly exploitable due to inState guards, but violates checks-effects-interactions and could enable future logic errors if contract is extended."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 1,
+  "n_b": 7,
+  "usage": {
+    "prompt_tokens": 3164,
+    "completion_tokens": 640,
+    "total_tokens": 3804,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2908
+  },
+  "wall_s": 5.070205926895142
+}

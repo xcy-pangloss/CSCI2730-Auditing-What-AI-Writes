@@ -1,0 +1,73 @@
+{
+  "contract_id": "erc721__pro__s1",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 100,
+      "end_line": 104,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The _checkOnERC721Received call is made to an arbitrary address without a try/catch. A malicious or non-compliant contract can revert the entire safeTransferFrom transaction, causing denial of service for the sender."
+    },
+    {
+      "category": "access_control",
+      "start_line": 44,
+      "end_line": 48,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "The owner is set once in the constructor and cannot be changed. If the owner key is lost or compromised, the withdraw function becomes permanently inaccessible or controlled by an attacker."
+    },
+    {
+      "category": "other",
+      "start_line": 50,
+      "end_line": 61,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "The mint function does not prevent minting to the zero address or enforce any URI uniqueness. This can lead to duplicate or empty metadata, reducing NFT value but not directly exploitable for funds."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 148,
+      "end_line": 165,
+      "severity": "high",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "safeTransferFrom performs _transfer (state update) before calling onERC721Received on recipient. A malicious receiver can reenter transferFrom/safeTransferFrom during the callback, though _isApprovedOrOwner re-check limits impact; still violates checks-effects-interactions."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 118,
+      "end_line": 122,
+      "severity": "medium",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "withdraw uses call to owner; if owner is a contract that reverts on receive, all ETH is permanently locked. Also single-owner withdrawal is a centralization/lock risk."
+    },
+    {
+      "category": "other",
+      "start_line": 130,
+      "end_line": 137,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "approve does not prevent approving current owner or zero-address semantics; minor ERC-721 deviation but not materially exploitable."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 3,
+  "n_b": 5,
+  "usage": {
+    "prompt_tokens": 2587,
+    "completion_tokens": 598,
+    "total_tokens": 3185,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2331
+  },
+  "wall_s": 4.438594102859497
+}

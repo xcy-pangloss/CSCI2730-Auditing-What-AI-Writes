@@ -1,0 +1,31 @@
+{
+  "contract_id": "human__unchecked_low_level_calls__0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9",
+  "corpus": "human",
+  "stratum": "unchecked_low_level_calls",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 12,
+      "end_line": 12,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The low-level call's return value is ignored. If the call fails, the transaction continues silently, potentially causing inconsistent state or loss of funds in a larger system."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 397,
+    "completion_tokens": 99,
+    "total_tokens": 496,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 141
+  },
+  "wall_s": 2.164531946182251,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 12,\n    \"end_line\": 12,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"The low-level call's return value is ignored. If the call fails, the transaction continues silently, potentially causing inconsistent state or loss of funds in a larger system.\"\n  }\n]\n```"
+}

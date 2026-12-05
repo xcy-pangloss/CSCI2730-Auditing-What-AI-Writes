@@ -1,0 +1,51 @@
+{
+  "contract_id": "erc721__flash__s4",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 85,
+      "end_line": 91,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "safeTransferFrom simply calls transferFrom and never invokes onERC721Received or checks its return value. Contracts without a proper receiver can receive NFTs, which may be permanently locked despite ERC721 safe-transfer semantics.",
+      "suggested_fix": "Implement an internal _safeTransfer that, for contract recipients, calls onERC721Received and requires the correct selector; both safeTransferFrom overloads should use it."
+    },
+    {
+      "category": "access_control",
+      "start_line": 108,
+      "end_line": 111,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "setTokenURI authorizes any approved spender or operator via _isApprovedOrOwner. Thus transfer approvals also grant metadata mutation, which may violate least privilege and allow approved parties to alter token URIs before transfer.",
+      "suggested_fix": "Restrict setTokenURI to the token owner (or a dedicated metadata admin) instead of _isApprovedOrOwner."
+    },
+    {
+      "category": "access_control",
+      "start_line": 120,
+      "end_line": 124,
+      "severity": "informational",
+      "confidence": "high",
+      "explanation": "transferOwnership performs a single-step ownership change. If newOwner is incorrectly set to an inaccessible address, owner privileges (including withdraw) are permanently lost with no confirmation step.",
+      "suggested_fix": "Use a two-step ownership transfer: set a pending owner, then require the new owner to call acceptOwnership."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1450,
+    "completion_tokens": 21308,
+    "total_tokens": 22758,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 20926
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1194
+  },
+  "wall_s": 118.21652007102966,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 85,\n    \"end_line\": 91,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"safeTransferFrom simply calls transferFrom and never invokes onERC721Received or checks its return value. Contracts without a proper receiver can receive NFTs, which may be permanently locked despite ERC721 safe-transfer semantics.\",\n    \"suggested_fix\": \"Implement an internal _safeTransfer that, for contract recipients, calls onERC721Received and requires the correct selector; both safeTransferFrom overloads should use it.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 108,\n    \"end_line\": 111,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"setTokenURI authorizes any approved spender or operator via _isApprovedOrOwner. Thus transfer approvals also grant metadata mutation, which may violate least privilege and allow approved parties to alter token URIs before transfer.\",\n    \"suggested_fix\": \"Restrict setTokenURI to the token owner (or a dedicated metadata admin) instead of _isApprovedOrOwner.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 120,\n    \"end_line\": 124,\n    \"severity\": \"informational\",\n    \"confidence\": \"high\",\n    \"explanation\": \"transferOwnership performs a single-step ownership change. If newOwner is incorrectly set to an inaccessible address, owner privileges (including withdraw) are permanently lost with no confirmation step.\",\n    \"suggested_fix\": \"Use a two-step ownership transfer: set a pending owner, then require the new owner to call acceptOwnership.\"\n  }\n]"
+}

@@ -1,0 +1,82 @@
+{
+  "contract_id": "dao__pro__s1",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 82,
+      "end_line": 96,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "executeProposal has no access control; anyone can execute a passed proposal. While execution is permissionless by design in many governance systems, the lack of any restriction means a malicious actor can front-run or execute at an unfavorable time."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 93,
+      "end_line": 94,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The low-level call to proposal.target is made with value 0 and no calldata, so it can only trigger fallback functions. If the target is a contract with a fallback that reverts, execution will always fail, permanently locking the proposal."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 93,
+      "end_line": 94,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If proposal.target is a contract that self-destructs or reverts on empty calldata, executeProposal will always revert after proposal.executed is set to true, permanently bricking execution and wasting the proposal."
+    },
+    {
+      "category": "access_control",
+      "start_line": 55,
+      "end_line": 82,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "createProposal lets any token holder set arbitrary target with no allowlist or quorum. Combined with permissionless execution, this is a direct arbitrary-call primitive against the contract's context."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 88,
+      "end_line": 106,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Vote weight is snapshot at cast time via balanceOf, not locked. A holder can vote, transfer tokens to another address, and vote again repeatedly, inflating yesVotes arbitrarily to pass any proposal."
+    },
+    {
+      "category": "front_running",
+      "start_line": 84,
+      "end_line": 106,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "No snapshot at proposal creation; balances can be acquired just before voting (flash-loan/token borrow) to swing votes, then returned. Vote weight reflects current balance, not historical stake."
+    },
+    {
+      "category": "other",
+      "start_line": 108,
+      "end_line": 122,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No quorum requirement: totalVotes>0 and yes>no suffices. A single voter can pass any proposal, and combined with arbitrary target this is effectively unilateral control."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 4,
+  "n_b": 6,
+  "usage": {
+    "prompt_tokens": 2418,
+    "completion_tokens": 720,
+    "total_tokens": 3138,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2418
+  },
+  "wall_s": 4.970714569091797
+}

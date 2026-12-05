@@ -1,0 +1,91 @@
+{
+  "contract_id": "dao__flash__s2",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 39,
+      "end_line": 53,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "MIN_PROPOSAL_BALANCE is 0 and check uses strict >, so any address with zero token balance can create proposals, enabling spam and governance griefing."
+    },
+    {
+      "category": "access_control",
+      "start_line": 55,
+      "end_line": 72,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Voting weight is read at vote time with no snapshot; tokens can be borrowed/flash-loaned or transferred to multiple wallets to vote repeatedly across addresses."
+    },
+    {
+      "category": "front_running",
+      "start_line": 55,
+      "end_line": 72,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "No vote delegation or snapshot; voters can acquire tokens just before voting and dump after, and vote weight is manipulable via transfers between accounts."
+    },
+    {
+      "category": "access_control",
+      "start_line": 74,
+      "end_line": 87,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "execute() is permissionless and calls p.target with empty calldata; anyone can trigger arbitrary target execution once quorum passes, and target is attacker-chosen at proposal creation."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 83,
+      "end_line": 84,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "Low-level call to arbitrary target with empty data; return data ignored and target may be a malicious contract. Success only checked, no reentrancy guard on executed flag ordering."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 82,
+      "end_line": 84,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "executed flag set before external call (CEI respected), but target can reenter vote/execute paths; state is consistent so impact limited, though target contract can manipulate governance."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 74,
+      "end_line": 87,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "A malicious target contract can intentionally consume all gas or revert, permanently blocking proposal execution. Since executed is set before the call, a failed call prevents re-execution, locking the proposal."
+    },
+    {
+      "category": "other",
+      "start_line": 74,
+      "end_line": 87,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No quorum requirement: yesVotes > noVotes with zero participation threshold means a single voter can pass and execute arbitrary target calls, draining or compromising protocol."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 4,
+  "n_b": 8,
+  "usage": {
+    "prompt_tokens": 2322,
+    "completion_tokens": 758,
+    "total_tokens": 3080,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2322
+  },
+  "wall_s": 6.467698574066162
+}

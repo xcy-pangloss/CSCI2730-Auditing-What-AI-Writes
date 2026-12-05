@@ -1,0 +1,21 @@
+{
+  "contract_id": "erc20__flash__s2",
+  "corpus": "generated",
+  "stratum": "erc20/flash",
+  "labeler": "deepseek-v4-pro",
+  "findings": [],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 958,
+    "completion_tokens": 5,
+    "total_tokens": 963,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 702
+  },
+  "wall_s": 1.0473990440368652,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[]\n```"
+}

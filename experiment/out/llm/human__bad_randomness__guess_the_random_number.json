@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__bad_randomness__guess_the_random_number",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "bad_randomness",
+      "start_line": 15,
+      "end_line": 15,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "The answer is derived from public block data and timestamp and stored on-chain. Anyone can compute or read it and call guess with the correct uint8, draining the contract balance.",
+      "suggested_fix": "Use secure randomness such as an oracle/VRF or commit-reveal; never derive secrets from block data or store them on-chain."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 420,
+    "completion_tokens": 3343,
+    "total_tokens": 3763,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3218
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 420
+  },
+  "wall_s": 20.983399629592896,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 15,\n    \"end_line\": 15,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The answer is derived from public block data and timestamp and stored on-chain. Anyone can compute or read it and call guess with the correct uint8, draining the contract balance.\",\n    \"suggested_fix\": \"Use secure randomness such as an oracle/VRF or commit-reveal; never derive secrets from block data or store them on-chain.\"\n  }\n]"
+}

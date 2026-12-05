@@ -1,0 +1,50 @@
+{
+  "contract_id": "human__bad_randomness__blackjack",
+  "findings": [
+    {
+      "category": "bad_randomness",
+      "start_line": 17,
+      "end_line": 21,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Card generation uses block.number, block.timestamp, and blockhash, all miner-influenceable. Miners can predict or manipulate these values to deal favorable cards, breaking game fairness."
+    },
+    {
+      "category": "access_control",
+      "start_line": 130,
+      "end_line": 130,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "checkGameResult uses msg.sender instead of game.player for state updates and payouts. A player can call hit/stand on their own game, but the function's internal logic relies on msg.sender, which is correct in those flows. However, if called externally or via fallback, it could misattribute state."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 130,
+      "end_line": 130,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Uses send() for payouts and throws on failure. A malicious contract player can force revert, locking game state and preventing completion. This is a griefing vector but not direct fund theft."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 104,
+      "end_line": 112,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "stand() loop deals house cards until score >= 17. With manipulated randomness, a miner could force many iterations, but bounded by deck size. Gas limit unlikely exceeded under normal conditions."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 145,
+      "end_line": 145,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "Natural blackjack payout uses (game.bet * 5) / 2, which is 2.5x bet. Integer division is exact for even wei amounts, but odd wei values lose 0.5 wei. Negligible economic impact."
+    }
+  ]
+}

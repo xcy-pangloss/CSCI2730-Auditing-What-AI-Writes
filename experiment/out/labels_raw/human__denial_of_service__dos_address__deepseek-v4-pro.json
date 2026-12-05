@@ -1,0 +1,31 @@
+{
+  "contract_id": "human__denial_of_service__dos_address",
+  "corpus": "human",
+  "stratum": "denial_of_service",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 12,
+      "end_line": 17,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The emptyCreditors function resets a large array, which can exceed block gas limits if creditorAddresses is sufficiently large, making the function uncallable and locking the win state."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 542,
+    "completion_tokens": 104,
+    "total_tokens": 646,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 286
+  },
+  "wall_s": 1.6062109470367432,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 12,\n    \"end_line\": 17,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"The emptyCreditors function resets a large array, which can exceed block gas limits if creditorAddresses is sufficiently large, making the function uncallable and locking the win state.\"\n  }\n]\n```"
+}

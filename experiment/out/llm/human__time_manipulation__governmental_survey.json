@@ -1,0 +1,69 @@
+{
+  "contract_id": "human__time_manipulation__governmental_survey",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "time_manipulation",
+      "start_line": 27,
+      "end_line": 31,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The contract uses block.timestamp for the one-minute investment lock, which miners can manipulate within a small window to trigger reset early or late.",
+      "suggested_fix": "Use block.number or a trusted timestamp oracle instead of block.timestamp for time-sensitive logic."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 34,
+      "end_line": 35,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Both send calls ignore their boolean return values. If a send fails (e.g., due to call depth or rejecting fallback), execution continues and resets state, locking funds.",
+      "suggested_fix": "Check the return value of send and revert on failure, or use a pull-payment pattern."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 35,
+      "end_line": 35,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "After paying jackpot, this.balance can be less than 1 ether (e.g., with a 0.5 ether investment on a 1 ether initial balance), causing this.balance-1 ether to underflow and the owner send to fail.",
+      "suggested_fix": "Calculate the owner's share safely: only send excess if this.balance > 1 ether, or use SafeMath for subtraction."
+    },
+    {
+      "category": "other",
+      "start_line": 37,
+      "end_line": 39,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "After reset, lastInvestor is set to 0 and lastInvestmentTimestamp to 0. The time check then passes immediately, allowing anyone to call resetInvestment and send the jackpot to address(0), burning funds.",
+      "suggested_fix": "Set lastInvestmentTimestamp to block.timestamp after reset, or revert if lastInvestor is address(0)."
+    },
+    {
+      "category": "other",
+      "start_line": 17,
+      "end_line": 22,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Under Solidity ^0.4.0, functions must be marked payable to receive Ether. The constructor and invest lack this modifier, so they reject value, making deployment and investment impossible.",
+      "suggested_fix": "Add the payable modifier to the constructor and invest function."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 553,
+    "completion_tokens": 17763,
+    "total_tokens": 18316,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17172
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 553
+  },
+  "wall_s": 97.79791474342346,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"time_manipulation\",\n    \"start_line\": 27,\n    \"end_line\": 31,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The contract uses block.timestamp for the one-minute investment lock, which miners can manipulate within a small window to trigger reset early or late.\",\n    \"suggested_fix\": \"Use block.number or a trusted timestamp oracle instead of block.timestamp for time-sensitive logic.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 34,\n    \"end_line\": 35,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Both send calls ignore their boolean return values. If a send fails (e.g., due to call depth or rejecting fallback), execution continues and resets state, locking funds.\",\n    \"suggested_fix\": \"Check the return value of send and revert on failure, or use a pull-payment pattern.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 35,\n    \"end_line\": 35,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"After paying jackpot, this.balance can be less than 1 ether (e.g., with a 0.5 ether investment on a 1 ether initial balance), causing this.balance-1 ether to underflow and the owner send to fail.\",\n    \"suggested_fix\": \"Calculate the owner's share safely: only send excess if this.balance > 1 ether, or use SafeMath for subtraction.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 37,\n    \"end_line\": 39,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"After reset, lastInvestor is set to 0 and lastInvestmentTimestamp to 0. The time check then passes immediately, allowing anyone to call resetInvestment and send the jackpot to address(0), burning funds.\",\n    \"suggested_fix\": \"Set lastInvestmentTimestamp to block.timestamp after reset, or revert if lastInvestor is address(0).\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 17,\n    \"end_line\": 22,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Under Solidity ^0.4.0, functions must be marked payable to receive Ether. The constructor and invest lack this modifier, so they reject value, making deployment and investment impossible.\",\n    \"suggested_fix\": \"Add the payable modifier to the constructor and invest function.\"\n  }\n]"
+}

@@ -1,0 +1,42 @@
+{
+  "contract_id": "escrow__flash__s4",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 65,
+      "end_line": 66,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "depositAmount and deliveryDeadline are immutable but initialized to 0 and described as set on deposit. Immutable variables cannot be assigned after construction, so escrow terms can never be recorded.",
+      "suggested_fix": "Make depositAmount and deliveryDeadline mutable storage variables and set them during a successful deposit/depositFunds call."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 70,
+      "end_line": 79,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "deposit() always ends with revert('use depositFunds'), and no depositFunds function exists. Thus no buyer can deposit funds, the state cannot advance, and the escrow is permanently unusable.",
+      "suggested_fix": "Implement the intended depositFunds logic or remove the unconditional revert and correctly record deposit amount, delivery deadline, and next state."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 908,
+    "completion_tokens": 5229,
+    "total_tokens": 6137,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4979
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 780
+  },
+  "wall_s": 27.837281227111816,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 65,\n    \"end_line\": 66,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"depositAmount and deliveryDeadline are immutable but initialized to 0 and described as set on deposit. Immutable variables cannot be assigned after construction, so escrow terms can never be recorded.\",\n    \"suggested_fix\": \"Make depositAmount and deliveryDeadline mutable storage variables and set them during a successful deposit/depositFunds call.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 70,\n    \"end_line\": 79,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"deposit() always ends with revert('use depositFunds'), and no depositFunds function exists. Thus no buyer can deposit funds, the state cannot advance, and the escrow is permanently unusable.\",\n    \"suggested_fix\": \"Implement the intended depositFunds logic or remove the unconditional revert and correctly record deposit amount, delivery deadline, and next state.\"\n  }\n]"
+}

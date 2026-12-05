@@ -1,0 +1,58 @@
+{
+  "contract_id": "escrow__pro__s3",
+  "corpus": "generated",
+  "stratum": "escrow/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 137,
+      "end_line": 145,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "release() uses seller.call which forwards all gas; a malicious seller can revert in receive() to permanently block payment, locking funds since state is already COMPLETE and no recovery path exists."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 156,
+      "end_line": 166,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "requestRefund() uses buyer.call forwarding all gas; a contract buyer that reverts in receive() bricks refunds. State set to REFUNDED before call, so funds become permanently locked."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 178,
+      "end_line": 197,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "resolveDispute() forwards all gas via call to buyer/seller; a reverting receiver bricks dispute resolution, locking funds with no alternative path."
+    },
+    {
+      "category": "other",
+      "start_line": 137,
+      "end_line": 145,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "State is set to COMPLETE before external call (CEI pattern), but if call fails the require reverts the whole tx, so no reentrancy risk. However gas-forwarding call enables griefing DoS as noted."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1725,
+    "completion_tokens": 401,
+    "total_tokens": 2126,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1597
+  },
+  "wall_s": 2.3063547611236572,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 137,\n    \"end_line\": 145,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"release() uses seller.call which forwards all gas; a malicious seller can revert in receive() to permanently block payment, locking funds since state is already COMPLETE and no recovery path exists.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 156,\n    \"end_line\": 166,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"requestRefund() uses buyer.call forwarding all gas; a contract buyer that reverts in receive() bricks refunds. State set to REFUNDED before call, so funds become permanently locked.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 178,\n    \"end_line\": 197,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"resolveDispute() forwards all gas via call to buyer/seller; a reverting receiver bricks dispute resolution, locking funds with no alternative path.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 137,\n    \"end_line\": 145,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"State is set to COMPLETE before external call (CEI pattern), but if call fails the require reverts the whole tx, so no reentrancy risk. However gas-forwarding call enables griefing DoS as noted.\"\n  }\n]\n```"
+}

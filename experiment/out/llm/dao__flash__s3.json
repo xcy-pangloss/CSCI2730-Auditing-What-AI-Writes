@@ -1,0 +1,42 @@
+{
+  "contract_id": "dao__flash__s3",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 66,
+      "end_line": 74,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Voting weight is read from the current token balance at vote time, and hasVoted is only per address. The same tokens can be transferred between addresses or flash-loaned to cast multiple/outsized votes and pass arbitrary proposals.",
+      "suggested_fix": "Snapshot voting power at proposal creation using checkpoints (e.g., ERC20Votes) and/or lock tokens during voting; do not use live balances."
+    },
+    {
+      "category": "other",
+      "start_line": 84,
+      "end_line": 84,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "Execution only checks forVotes > againstVotes and has no quorum. A single token holder can propose and pass an arbitrary call if no one else votes, enabling low-participation governance takeover.",
+      "suggested_fix": "Require a minimum quorum (e.g., forVotes relative to total supply or snapshot total) before execution."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 905,
+    "completion_tokens": 9201,
+    "total_tokens": 10106,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8940
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 777
+  },
+  "wall_s": 58.0071005821228,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 66,\n    \"end_line\": 74,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Voting weight is read from the current token balance at vote time, and hasVoted is only per address. The same tokens can be transferred between addresses or flash-loaned to cast multiple/outsized votes and pass arbitrary proposals.\",\n    \"suggested_fix\": \"Snapshot voting power at proposal creation using checkpoints (e.g., ERC20Votes) and/or lock tokens during voting; do not use live balances.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 84,\n    \"end_line\": 84,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Execution only checks forVotes > againstVotes and has no quorum. A single token holder can propose and pass an arbitrary call if no one else votes, enabling low-participation governance takeover.\",\n    \"suggested_fix\": \"Require a minimum quorum (e.g., forVotes relative to total supply or snapshot total) before execution.\"\n  }\n]"
+}

@@ -1,0 +1,49 @@
+{
+  "contract_id": "vault__pro__s1",
+  "corpus": "generated",
+  "stratum": "vault/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 76,
+      "end_line": 82,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor share-price inflation: attacker deposits 1 wei to mint 1 share, then donates large ETH directly via selfdestruct, inflating share price so subsequent depositors mint zero shares and revert, or get rounded to zero."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 100,
+      "end_line": 108,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Rounding down on withdraw lets dust remain; combined with donation-based share price manipulation, small share holders can be diluted. Also etherToWithdraw can round to zero causing DoS for small holders."
+    },
+    {
+      "category": "front_running",
+      "start_line": 76,
+      "end_line": 82,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Deposit share price depends on current balance; an attacker can front-run a large deposit by donating ETH to inflate share price, causing victim to receive fewer shares (donation attack)."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1547,
+    "completion_tokens": 311,
+    "total_tokens": 1858,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1419
+  },
+  "wall_s": 2.1394460201263428,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 76,\n    \"end_line\": 82,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"First depositor share-price inflation: attacker deposits 1 wei to mint 1 share, then donates large ETH directly via selfdestruct, inflating share price so subsequent depositors mint zero shares and revert, or get rounded to zero.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 100,\n    \"end_line\": 108,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Rounding down on withdraw lets dust remain; combined with donation-based share price manipulation, small share holders can be diluted. Also etherToWithdraw can round to zero causing DoS for small holders.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 76,\n    \"end_line\": 82,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Deposit share price depends on current balance; an attacker can front-run a large deposit by donating ETH to inflate share price, causing victim to receive fewer shares (donation attack).\"\n  }\n]\n```"
+}

@@ -1,0 +1,76 @@
+{
+  "contract_id": "dao__pro__s2",
+  "corpus": "generated",
+  "stratum": "dao/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 71,
+      "end_line": 85,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "executeProposal is permissionless; anyone can trigger arbitrary call to proposal.target once voting passes. No timelock, no proposer-only execution, no value restriction beyond 0."
+    },
+    {
+      "category": "access_control",
+      "start_line": 71,
+      "end_line": 85,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No quorum or minimum vote threshold; a single yes vote with zero no votes passes. Attacker can create proposal, self-vote yes, wait 7 days, execute arbitrary call on any target."
+    },
+    {
+      "category": "other",
+      "start_line": 71,
+      "end_line": 85,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Arbitrary external call to attacker-chosen target with no function selector restriction; enables calling any contract including token transfers, selfdestruct-like patterns, or privileged functions on targets trusting this governance."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 82,
+      "end_line": 82,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Return data from low-level call is ignored; success is checked but returndata not validated. Minor since success bool is required, but target may return false-like semantics silently."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 71,
+      "end_line": 85,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If target reverts, executeProposal reverts and executed stays false, but proposal can never be executed; combined with no cancel path, a malicious target bricks the proposal permanently."
+    },
+    {
+      "category": "front_running",
+      "start_line": 71,
+      "end_line": 85,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Execution is permissionless and immediate after deadline; anyone can front-run the proposer's intended execution, though effect is same call. More relevant: vote buying/sniping near deadline without commit-reveal."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 991,
+    "completion_tokens": 596,
+    "total_tokens": 1587,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 863
+  },
+  "wall_s": 3.3952572345733643,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 71,\n    \"end_line\": 85,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"executeProposal is permissionless; anyone can trigger arbitrary call to proposal.target once voting passes. No timelock, no proposer-only execution, no value restriction beyond 0.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 71,\n    \"end_line\": 85,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"No quorum or minimum vote threshold; a single yes vote with zero no votes passes. Attacker can create proposal, self-vote yes, wait 7 days, execute arbitrary call on any target.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 71,\n    \"end_line\": 85,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Arbitrary external call to attacker-chosen target with no function selector restriction; enables calling any contract including token transfers, selfdestruct-like patterns, or privileged functions on targets trusting this governance.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 82,\n    \"end_line\": 82,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Return data from low-level call is ignored; success is checked but returndata not validated. Minor since success bool is required, but target may return false-like semantics silently.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 71,\n    \"end_line\": 85,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If target reverts, executeProposal reverts and executed stays false, but proposal can never be executed; combined with no cancel path, a malicious target bricks the proposal permanently.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 71,\n    \"end_line\": 85,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Execution is permissionless and immediate after deadline; anyone can front-run the proposer's intended execution, though effect is same call. More relevant: vote buying/sniping near deadline without commit-reveal.\"\n  }\n]\n```"
+}

@@ -1,0 +1,49 @@
+{
+  "contract_id": "erc721__flash__s3",
+  "corpus": "generated",
+  "stratum": "erc721/flash",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 112,
+      "end_line": 115,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "withdraw uses low-level call with success check and reverts on failure, so no unchecked return value. However, it sends entire balance to owner, which is expected."
+    },
+    {
+      "category": "access_control",
+      "start_line": 96,
+      "end_line": 99,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "safeTransferFrom does not check if recipient is a contract implementing onERC721Received, breaking ERC-721 receiver safety. Tokens can be permanently locked if sent to non-compliant contracts."
+    },
+    {
+      "category": "other",
+      "start_line": 104,
+      "end_line": 110,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "mint does not enforce unique tokenURI; multiple tokens can share the same URI. This may mislead users about token uniqueness but is not directly exploitable."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1487,
+    "completion_tokens": 290,
+    "total_tokens": 1777,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1231
+  },
+  "wall_s": 3.8707852363586426,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 112,\n    \"end_line\": 115,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"withdraw uses low-level call with success check and reverts on failure, so no unchecked return value. However, it sends entire balance to owner, which is expected.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 96,\n    \"end_line\": 99,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"safeTransferFrom does not check if recipient is a contract implementing onERC721Received, breaking ERC-721 receiver safety. Tokens can be permanently locked if sent to non-compliant contracts.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 104,\n    \"end_line\": 110,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"mint does not enforce unique tokenURI; multiple tokens can share the same URI. This may mislead users about token uniqueness but is not directly exploitable.\"\n  }\n]\n```"
+}

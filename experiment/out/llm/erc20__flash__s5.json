@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc20__flash__s5",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 44,
+      "end_line": 47,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "approve directly overwrites the allowance, so a spender can front-run an allowance change by spending the old allowance and then using the new one, a known ERC-20 race.",
+      "suggested_fix": "Use increaseAllowance/decreaseAllowance or require resetting allowance to zero before setting a new non-zero value; consider OpenZeppelin ERC20."
+    },
+    {
+      "category": "access_control",
+      "start_line": 59,
+      "end_line": 64,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The owner can mint an unlimited amount at any time, with no supply cap or timelock. A compromised or malicious owner can dilute holders and inflate totalSupply arbitrarily.",
+      "suggested_fix": "Add a max supply cap and/or restrict minting via timelock or multisig; document or renounce minting privileges if not needed."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 924,
+    "completion_tokens": 2483,
+    "total_tokens": 3407,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2229
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 668
+  },
+  "wall_s": 14.984859704971313,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 44,\n    \"end_line\": 47,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"approve directly overwrites the allowance, so a spender can front-run an allowance change by spending the old allowance and then using the new one, a known ERC-20 race.\",\n    \"suggested_fix\": \"Use increaseAllowance/decreaseAllowance or require resetting allowance to zero before setting a new non-zero value; consider OpenZeppelin ERC20.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 59,\n    \"end_line\": 64,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The owner can mint an unlimited amount at any time, with no supply cap or timelock. A compromised or malicious owner can dilute holders and inflate totalSupply arbitrarily.\",\n    \"suggested_fix\": \"Add a max supply cap and/or restrict minting via timelock or multisig; document or renounce minting privileges if not needed.\"\n  }\n]"
+}

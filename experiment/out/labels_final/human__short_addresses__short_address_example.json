@@ -1,0 +1,14 @@
+{
+  "contract_id": "human__short_addresses__short_address_example",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 18,
+      "end_line": 24,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The sendCoin function lacks input validation for the 'to' address and amount, making it vulnerable to the ERC20 short address attack. A malformed calldata can cause the EVM to pad missing bytes, leading to incorrect amount transfers."
+    }
+  ]
+}

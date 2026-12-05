@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__denial_of_service__auction",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 20,
+      "end_line": 23,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "The bid refunds the current frontrunner with send and requires success. A malicious frontrunner contract can revert in its fallback, causing every outbid attempt to revert and permanently blocking new bids.",
+      "suggested_fix": "Use pull-payments: store refunds for withdrawal, or ignore refund failures without reverting the bid."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 445,
+    "completion_tokens": 1177,
+    "total_tokens": 1622,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1077
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 445
+  },
+  "wall_s": 10.728538274765015,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"denial_of_service\",\"start_line\":20,\"end_line\":23,\"severity\":\"high\",\"confidence\":\"high\",\"explanation\":\"The bid refunds the current frontrunner with send and requires success. A malicious frontrunner contract can revert in its fallback, causing every outbid attempt to revert and permanently blocking new bids.\",\"suggested_fix\":\"Use pull-payments: store refunds for withdrawal, or ignore refund failures without reverting the bid.\"}]"
+}

@@ -1,0 +1,49 @@
+{
+  "contract_id": "dao__pro__s2",
+  "corpus": "generated",
+  "stratum": "dao/pro",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 57,
+      "end_line": 69,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "executeProposal is callable by anyone after the deadline, allowing arbitrary external calls to the proposal target. A malicious proposer can create a proposal with a target that self-destructs or performs harmful actions, and anyone can execute it."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 65,
+      "end_line": 66,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The low-level call to proposal.target has no gas limit and no value, but the target is arbitrary. If the target reverts, execution fails and the proposal cannot be re-executed because executed is set to true before the call."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 65,
+      "end_line": 66,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If the target contract consumes all gas or reverts, the proposal execution fails permanently because executed is set to true before the call. This can lock the proposal from ever being executed."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 991,
+    "completion_tokens": 318,
+    "total_tokens": 1309,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 991
+  },
+  "wall_s": 4.49522852897644,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 57,\n    \"end_line\": 69,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"executeProposal is callable by anyone after the deadline, allowing arbitrary external calls to the proposal target. A malicious proposer can create a proposal with a target that self-destructs or performs harmful actions, and anyone can execute it.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 65,\n    \"end_line\": 66,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The low-level call to proposal.target has no gas limit and no value, but the target is arbitrary. If the target reverts, execution fails and the proposal cannot be re-executed because executed is set to true before the call.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 65,\n    \"end_line\": 66,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If the target contract consumes all gas or reverts, the proposal execution fails permanently because executed is set to true before the call. This can lock the proposal from ever being executed.\"\n  }\n]\n```"
+}

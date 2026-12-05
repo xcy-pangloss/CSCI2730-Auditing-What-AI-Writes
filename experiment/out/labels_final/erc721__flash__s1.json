@@ -1,0 +1,46 @@
+{
+  "contract_id": "erc721__flash__s1",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 148,
+      "end_line": 152,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "withdraw() uses a low-level call to send the entire contract balance to owner. If owner is a contract that reverts on receive, withdrawal is blocked. No pull-payment pattern or capped withdrawal exists."
+    },
+    {
+      "category": "other",
+      "start_line": 128,
+      "end_line": 134,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Both safeTransferFrom overloads skip the onERC721Received callback, violating ERC-721 safe transfer semantics. NFTs sent to non-receiver contracts are permanently locked."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 136,
+      "end_line": 147,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "mint accepts msg.value > MINT_PRICE with no refund; excess ETH is trapped and only recoverable via owner withdraw, effectively donating overpayment to owner."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 3,
+  "n_b": 4,
+  "usage": {
+    "prompt_tokens": 2224,
+    "completion_tokens": 292,
+    "total_tokens": 2516,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2224
+  },
+  "wall_s": 3.334747791290283
+}

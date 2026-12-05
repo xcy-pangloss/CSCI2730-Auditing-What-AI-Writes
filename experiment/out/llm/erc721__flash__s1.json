@@ -1,0 +1,51 @@
+{
+  "contract_id": "erc721__flash__s1",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 111,
+      "end_line": 117,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Both safeTransferFrom overloads only call transferFrom and never invoke onERC721Received on contract recipients. This violates ERC-721 and can permanently lock NFTs in contracts that cannot handle them.",
+      "suggested_fix": "Check code size at `to`; if contract, call `IERC721Receiver(to).onERC721Received(msg.sender, from, tokenId, data)` and verify return value."
+    },
+    {
+      "category": "other",
+      "start_line": 119,
+      "end_line": 121,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "mint accepts any msg.value >= MINT_PRICE and does not refund the excess. Overpaying users lose the extra ETH, which remains withdrawable by the owner.",
+      "suggested_fix": "Require msg.value == MINT_PRICE, or refund msg.value - MINT_PRICE to msg.sender after minting."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 134,
+      "end_line": 137,
+      "severity": "low",
+      "confidence": "medium",
+      "explanation": "withdraw sends the entire balance to owner via call and reverts on failure. If ownership is transferred to a contract that rejects ETH, all mint proceeds become stuck.",
+      "suggested_fix": "Use a pull-payment pattern, or verify/allow the owner to specify a payable recipient that can receive ETH."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1456,
+    "completion_tokens": 15572,
+    "total_tokens": 17028,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15199
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1456
+  },
+  "wall_s": 79.64092946052551,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 111,\n    \"end_line\": 117,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Both safeTransferFrom overloads only call transferFrom and never invoke onERC721Received on contract recipients. This violates ERC-721 and can permanently lock NFTs in contracts that cannot handle them.\",\n    \"suggested_fix\": \"Check code size at `to`; if contract, call `IERC721Receiver(to).onERC721Received(msg.sender, from, tokenId, data)` and verify return value.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 119,\n    \"end_line\": 121,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"mint accepts any msg.value >= MINT_PRICE and does not refund the excess. Overpaying users lose the extra ETH, which remains withdrawable by the owner.\",\n    \"suggested_fix\": \"Require msg.value == MINT_PRICE, or refund msg.value - MINT_PRICE to msg.sender after minting.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 134,\n    \"end_line\": 137,\n    \"severity\": \"low\",\n    \"confidence\": \"medium\",\n    \"explanation\": \"withdraw sends the entire balance to owner via call and reverts on failure. If ownership is transferred to a contract that rejects ETH, all mint proceeds become stuck.\",\n    \"suggested_fix\": \"Use a pull-payment pattern, or verify/allow the owner to specify a payable recipient that can receive ETH.\"\n  }\n]"
+}

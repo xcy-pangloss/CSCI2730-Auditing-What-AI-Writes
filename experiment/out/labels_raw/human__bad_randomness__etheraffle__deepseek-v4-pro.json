@@ -1,0 +1,76 @@
+{
+  "contract_id": "human__bad_randomness__etheraffle",
+  "corpus": "human",
+  "stratum": "bad_randomness",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "bad_randomness",
+      "start_line": 49,
+      "end_line": 49,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "blockNumber is initialized from block.number and later updated, but it is never used in winner selection. The actual randomness flaw is in chooseWinner using block.coinbase, msg.sender, and block.difficulty."
+    },
+    {
+      "category": "bad_randomness",
+      "start_line": 99,
+      "end_line": 103,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Winner selection uses block.coinbase, msg.sender, and block.difficulty, all miner/attacker-influenceable. An attacker can compute the winning ticket and buy it to win the prize."
+    },
+    {
+      "category": "bad_randomness",
+      "start_line": 114,
+      "end_line": 114,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "blockNumber is updated but never used in any logic, so it has no security impact."
+    },
+    {
+      "category": "access_control",
+      "start_line": 158,
+      "end_line": 158,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "kill() allows feeAddress to selfdestruct the contract, permanently locking any remaining funds and preventing future refunds. This is a centralization risk if feeAddress is compromised."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 128,
+      "end_line": 139,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "endRaffle() loops over all 50 tickets and sends Ether to each contestant. A malicious contestant could cause the loop to fail by using a contract address that rejects Ether, blocking the endRaffle function."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 128,
+      "end_line": 139,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "endRaffle() uses .transfer() in a loop without checking return values or handling failures. A failing transfer will revert the entire function, preventing refunds and pausing."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1616,
+    "completion_tokens": 588,
+    "total_tokens": 2204,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1360
+  },
+  "wall_s": 6.540034532546997,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 49,\n    \"end_line\": 49,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"blockNumber is initialized from block.number and later updated, but it is never used in winner selection. The actual randomness flaw is in chooseWinner using block.coinbase, msg.sender, and block.difficulty.\"\n  },\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 99,\n    \"end_line\": 103,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Winner selection uses block.coinbase, msg.sender, and block.difficulty, all miner/attacker-influenceable. An attacker can compute the winning ticket and buy it to win the prize.\"\n  },\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 114,\n    \"end_line\": 114,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"blockNumber is updated but never used in any logic, so it has no security impact.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 158,\n    \"end_line\": 158,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"kill() allows feeAddress to selfdestruct the contract, permanently locking any remaining funds and preventing future refunds. This is a centralization risk if feeAddress is compromised.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 128,\n    \"end_line\": 139,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"endRaffle() loops over all 50 tickets and sends Ether to each contestant. A malicious contestant could cause the loop to fail by using a contract address that rejects Ether, blocking the endRaffle function.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 128,\n    \"end_line\": 139,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"endRaffle() uses .transfer() in a loop without checking return values or handling failures. A failing transfer will revert the entire function, preventing refunds and pausing.\"\n  }\n]\n```"
+}

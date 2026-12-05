@@ -1,0 +1,31 @@
+{
+  "contract_id": "human__front_running__ERC20",
+  "corpus": "human",
+  "stratum": "front_running",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 110,
+      "end_line": 113,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The approve function allows a spender to front-run a change in allowance. A spender can spend the old allowance before the new one is set, then spend the new allowance after, resulting in double spending."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1298,
+    "completion_tokens": 108,
+    "total_tokens": 1406,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1042
+  },
+  "wall_s": 2.163959264755249,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 110,\n    \"end_line\": 113,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"The approve function allows a spender to front-run a change in allowance. A spender can spend the old allowance before the new one is set, then spend the new allowance after, resulting in double spending.\"\n  }\n]\n```"
+}

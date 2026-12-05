@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc20__flash__s1",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 48,
+      "end_line": 53,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "approve sets allowance directly. A spender can front-run an allowance change by spending the old allowance, then spend the new allowance after the owner's transaction.",
+      "suggested_fix": "Use increaseAllowance/decreaseAllowance or require resetting allowance to zero before changing it."
+    },
+    {
+      "category": "access_control",
+      "start_line": 69,
+      "end_line": 75,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "Owner can mint unlimited tokens via mint, with no supply cap or timelock. A compromised or malicious owner can inflate supply and dilute holders.",
+      "suggested_fix": "Add a hard supply cap, timelock/multisig, or remove minting; document owner privileges."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 856,
+    "completion_tokens": 1872,
+    "total_tokens": 2728,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1648
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 856
+  },
+  "wall_s": 11.77739930152893,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 48,\n    \"end_line\": 53,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"approve sets allowance directly. A spender can front-run an allowance change by spending the old allowance, then spend the new allowance after the owner's transaction.\",\n    \"suggested_fix\": \"Use increaseAllowance/decreaseAllowance or require resetting allowance to zero before changing it.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 69,\n    \"end_line\": 75,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Owner can mint unlimited tokens via mint, with no supply cap or timelock. A compromised or malicious owner can inflate supply and dilute holders.\",\n    \"suggested_fix\": \"Add a hard supply cap, timelock/multisig, or remove minting; document owner privileges.\"\n  }\n]"
+}

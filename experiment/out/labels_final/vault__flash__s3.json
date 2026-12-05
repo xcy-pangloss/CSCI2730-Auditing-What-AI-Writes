@@ -1,0 +1,64 @@
+{
+  "contract_id": "vault__flash__s3",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 31,
+      "end_line": 46,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor can manipulate share price by donating assets directly to the contract, causing subsequent depositors to receive zero shares due to rounding. This is a known vault inflation attack."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 48,
+      "end_line": 49,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If a user withdraws to a contract that rejects ETH, the transaction reverts after state update, permanently locking their shares and assets. No alternative withdrawal mechanism exists."
+    },
+    {
+      "category": "access_control",
+      "start_line": 20,
+      "end_line": 23,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Owner is set once in constructor and cannot be changed. If owner private key is lost, pause/unpause functions become permanently inaccessible."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 55,
+      "end_line": 55,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "Rounding down on withdraw lets dust remain; combined with share price manipulation via direct transfers, users can be diluted. Also assets computed before state update uses stale totals."
+    },
+    {
+      "category": "other",
+      "start_line": 42,
+      "end_line": 46,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "totalAssets is tracked internally but not synced with actual balance; direct ETH transfers (donations) inflate share price and can be used to grief or manipulate deposits/withdrawals."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 5,
+  "n_b": 4,
+  "usage": {
+    "prompt_tokens": 1716,
+    "completion_tokens": 467,
+    "total_tokens": 2183,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1460
+  },
+  "wall_s": 3.7205159664154053
+}

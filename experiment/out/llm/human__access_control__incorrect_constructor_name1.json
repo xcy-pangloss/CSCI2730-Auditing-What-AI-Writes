@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__access_control__incorrect_constructor_name1",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 20,
+      "end_line": 24,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "The function IamMissing is intended as a constructor but uses the wrong name, so it is publicly callable after deployment. Any account can set itself as owner and then call withdraw() to drain the contract balance.",
+      "suggested_fix": "Rename IamMissing to Missing so it executes only at deployment as the constructor, or use the constructor keyword in a newer Solidity version."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 406,
+    "completion_tokens": 710,
+    "total_tokens": 1116,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 599
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 406
+  },
+  "wall_s": 4.472078800201416,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"access_control\",\"start_line\":20,\"end_line\":24,\"severity\":\"critical\",\"confidence\":\"high\",\"explanation\":\"The function IamMissing is intended as a constructor but uses the wrong name, so it is publicly callable after deployment. Any account can set itself as owner and then call withdraw() to drain the contract balance.\",\"suggested_fix\":\"Rename IamMissing to Missing so it executes only at deployment as the constructor, or use the constructor keyword in a newer Solidity version.\"}]"
+}

@@ -1,0 +1,14 @@
+{
+  "contract_id": "human__arithmetic__BECToken",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 264,
+      "end_line": 264,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Integer overflow in batchTransfer: uint256 amount = uint256(cnt) * _value can overflow before the require checks. An attacker can pass a large _value and small cnt to overflow amount, bypassing the balance check and drain tokens."
+    }
+  ]
+}

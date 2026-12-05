@@ -1,0 +1,69 @@
+{
+  "contract_id": "human__bad_randomness__blackjack",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "bad_randomness",
+      "start_line": 17,
+      "end_line": 21,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Card generation uses block.number, block.timestamp, and block.blockhash(current). These are predictable/miner-influenced; block.blockhash(current) returns zero, so an attacker can predict or influence cards and win.",
+      "suggested_fix": "Use a secure randomness source such as commit-reveal or a trusted oracle; avoid block variables for randomness."
+    },
+    {
+      "category": "other",
+      "start_line": 133,
+      "end_line": 156,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "A player contract can call hit/stand and revert if the resulting game state is unfavorable, retrying until it wins. No commit-reveal or anti-abort mechanism prevents this.",
+      "suggested_fix": "Implement commit-reveal with penalties for non-reveal, or use an oracle and separate payout phase so players cannot abort unfavorable outcomes."
+    },
+    {
+      "category": "other",
+      "start_line": 219,
+      "end_line": 226,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "When houseScoreBig > 21, code checks playerScore and sets playerShortage instead of checking houseScore and setting houseShortage. This can make the house win when it should bust or lose.",
+      "suggested_fix": "Check houseScore > 21 for bust; otherwise set houseShortage = 21 - houseScore (not playerScore)."
+    },
+    {
+      "category": "other",
+      "start_line": 181,
+      "end_line": 181,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "Natural blackjack detection uses Deck.isTen, which only matches rank 10. Ace plus Jack/Queen/King is a natural blackjack but pays only 2x instead of 2.5x.",
+      "suggested_fix": "Check card value == 10 (including face cards) or use Deck.valueOf(card, false) == 10."
+    },
+    {
+      "category": "other",
+      "start_line": 146,
+      "end_line": 153,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The stand loop adds 11 for every new Ace, even if an Ace was already counted as 11. This overcounts houseScoreBig and can cause the house to stand below 17.",
+      "suggested_fix": "Recalculate the house score after each drawn card using calculateScore, or only count the first Ace as 11."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 2920,
+    "completion_tokens": 25816,
+    "total_tokens": 28736,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 25199
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2920
+  },
+  "wall_s": 139.16771292686462,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 17,\n    \"end_line\": 21,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Card generation uses block.number, block.timestamp, and block.blockhash(current). These are predictable/miner-influenced; block.blockhash(current) returns zero, so an attacker can predict or influence cards and win.\",\n    \"suggested_fix\": \"Use a secure randomness source such as commit-reveal or a trusted oracle; avoid block variables for randomness.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 133,\n    \"end_line\": 156,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"A player contract can call hit/stand and revert if the resulting game state is unfavorable, retrying until it wins. No commit-reveal or anti-abort mechanism prevents this.\",\n    \"suggested_fix\": \"Implement commit-reveal with penalties for non-reveal, or use an oracle and separate payout phase so players cannot abort unfavorable outcomes.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 219,\n    \"end_line\": 226,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"When houseScoreBig > 21, code checks playerScore and sets playerShortage instead of checking houseScore and setting houseShortage. This can make the house win when it should bust or lose.\",\n    \"suggested_fix\": \"Check houseScore > 21 for bust; otherwise set houseShortage = 21 - houseScore (not playerScore).\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 181,\n    \"end_line\": 181,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Natural blackjack detection uses Deck.isTen, which only matches rank 10. Ace plus Jack/Queen/King is a natural blackjack but pays only 2x instead of 2.5x.\",\n    \"suggested_fix\": \"Check card value == 10 (including face cards) or use Deck.valueOf(card, false) == 10.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 146,\n    \"end_line\": 153,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The stand loop adds 11 for every new Ace, even if an Ace was already counted as 11. This overcounts houseScoreBig and can cause the house to stand below 17.\",\n    \"suggested_fix\": \"Recalculate the house score after each drawn card using calculateScore, or only count the first Ace as 11.\"\n  }\n]"
+}

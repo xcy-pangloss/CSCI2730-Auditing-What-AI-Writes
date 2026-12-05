@@ -1,0 +1,14 @@
+{
+  "contract_id": "human__time_manipulation__ether_lotto",
+  "findings": [
+    {
+      "category": "bad_randomness",
+      "start_line": 43,
+      "end_line": 43,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "The winning condition uses block.timestamp, which miners can manipulate within a range. A miner can choose a timestamp that makes the hash even, guaranteeing a win and draining the pot."
+    }
+  ]
+}

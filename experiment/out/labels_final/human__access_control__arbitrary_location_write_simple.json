@@ -1,0 +1,23 @@
+{
+  "contract_id": "human__access_control__arbitrary_location_write_simple",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 27,
+      "end_line": 27,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "PopBonusCode decrements bonusCodes.length without checking if it is zero. In Solidity 0.4.x, this underflows the length, corrupting storage and allowing arbitrary writes via UpdateBonusCodeAt."
+    },
+    {
+      "category": "access_control",
+      "start_line": 26,
+      "end_line": 27,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "PopBonusCode is public and lacks access control. Any user can trigger the length underflow, leading to storage corruption and potential takeover of the contract state."
+    }
+  ]
+}

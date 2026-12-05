@@ -1,0 +1,73 @@
+{
+  "contract_id": "escrow__flash__s3",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 68,
+      "end_line": 74,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "If seller is a contract that rejects ETH, release() always reverts, locking funds. State is Delivered, not Disputed, so arbiter cannot resolve. Funds permanently stuck."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 78,
+      "end_line": 83,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "refund() sends to buyer, who is the caller. A reverting buyer only harms themselves. Not a material issue."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 96,
+      "end_line": 98,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "If arbiter resolves to a recipient contract that rejects ETH, transaction reverts and funds remain locked in Disputed state with no alternative resolution path."
+    },
+    {
+      "category": "access_control",
+      "start_line": 88,
+      "end_line": 91,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "raiseDispute allows either buyer or seller to raise a dispute, which is intended. No unauthorized access."
+    },
+    {
+      "category": "time_manipulation",
+      "start_line": 64,
+      "end_line": 66,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Uses block.timestamp for delivery period. Miners can manipulate timestamp slightly, but 30-day window makes this impractical for meaningful attack."
+    },
+    {
+      "category": "time_manipulation",
+      "start_line": 78,
+      "end_line": 80,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Uses block.timestamp for refund eligibility. 30-day window makes timestamp manipulation impractical."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 10,
+  "n_b": 4,
+  "usage": {
+    "prompt_tokens": 2491,
+    "completion_tokens": 531,
+    "total_tokens": 3022,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2235
+  },
+  "wall_s": 4.519837856292725
+}

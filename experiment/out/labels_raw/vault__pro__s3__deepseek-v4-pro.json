@@ -1,0 +1,40 @@
+{
+  "contract_id": "vault__pro__s3",
+  "corpus": "generated",
+  "stratum": "vault/pro",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 72,
+      "end_line": 76,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "First depositor can manipulate share price by donating Ether directly to the contract, causing subsequent depositors to receive zero shares and lose funds."
+    },
+    {
+      "category": "other",
+      "start_line": 72,
+      "end_line": 76,
+      "severity": "low",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Direct Ether transfers via selfdestruct or pre-funded contract can inflate totalBalance without minting shares, diluting existing shareholders' proportional claims."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1404,
+    "completion_tokens": 178,
+    "total_tokens": 1582,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1148
+  },
+  "wall_s": 2.840935468673706,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"other\",\n    \"start_line\": 72,\n    \"end_line\": 76,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"First depositor can manipulate share price by donating Ether directly to the contract, causing subsequent depositors to receive zero shares and lose funds.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 72,\n    \"end_line\": 76,\n    \"severity\": \"low\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Direct Ether transfers via selfdestruct or pre-funded contract can inflate totalBalance without minting shares, diluting existing shareholders' proportional claims.\"\n  }\n]\n```"
+}

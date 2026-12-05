@@ -1,0 +1,51 @@
+{
+  "contract_id": "dao__flash__s2",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 62,
+      "end_line": 70,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Voting weight is read from the current token balance at vote time and is not locked or snapshotted. A holder can transfer tokens after voting to another address and vote again, or use a flash loan to vote with borrowed tokens and repay, reusing voting power.",
+      "suggested_fix": "Snapshot balances at proposal creation or lock tokens while voting. Use ERC20Votes checkpoints to ensure each token can vote only once per proposal."
+    },
+    {
+      "category": "other",
+      "start_line": 80,
+      "end_line": 80,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "execute only requires yesVotes > noVotes and has no quorum or minimum yes-vote threshold. A single voter with a tiny token balance can pass a proposal if others abstain, enabling arbitrary execution.",
+      "suggested_fix": "Add a quorum and minimum yes-vote threshold, e.g., a percentage of total supply, before allowing execution."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 30,
+      "end_line": 33,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "The constructor only checks that tokenAddress is not zero. If an EOA is passed, all calls to token.balanceOf will revert, permanently breaking createProposal and vote.",
+      "suggested_fix": "Verify tokenAddress contains code, e.g., using extcodesize, before assigning."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1097,
+    "completion_tokens": 14658,
+    "total_tokens": 15755,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14273
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 969
+  },
+  "wall_s": 76.76681232452393,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"other\",\n    \"start_line\": 62,\n    \"end_line\": 70,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Voting weight is read from the current token balance at vote time and is not locked or snapshotted. A holder can transfer tokens after voting to another address and vote again, or use a flash loan to vote with borrowed tokens and repay, reusing voting power.\",\n    \"suggested_fix\": \"Snapshot balances at proposal creation or lock tokens while voting. Use ERC20Votes checkpoints to ensure each token can vote only once per proposal.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 80,\n    \"end_line\": 80,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"execute only requires yesVotes > noVotes and has no quorum or minimum yes-vote threshold. A single voter with a tiny token balance can pass a proposal if others abstain, enabling arbitrary execution.\",\n    \"suggested_fix\": \"Add a quorum and minimum yes-vote threshold, e.g., a percentage of total supply, before allowing execution.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 30,\n    \"end_line\": 33,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The constructor only checks that tokenAddress is not zero. If an EOA is passed, all calls to token.balanceOf will revert, permanently breaking createProposal and vote.\",\n    \"suggested_fix\": \"Verify tokenAddress contains code, e.g., using extcodesize, before assigning.\"\n  }\n]\n```"
+}

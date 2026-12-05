@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc721__flash__s5",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 97,
+      "end_line": 100,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "safeTransferFrom accepts empty return data from onERC721Received, allowing NFTs to be sent to contracts that do not implement the receiver interface, potentially locking the token.",
+      "suggested_fix": "Require exactly the ERC721Receiver magic value; remove the data.length == 0 condition."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 110,
+      "end_line": 113,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "safeTransferFrom with data accepts empty return data from onERC721Received, allowing NFTs to be sent to contracts that do not implement the receiver interface, potentially locking the token.",
+      "suggested_fix": "Require exactly the ERC721Receiver magic value; remove the ret.length == 0 condition."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1476,
+    "completion_tokens": 21370,
+    "total_tokens": 22846,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 21141
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1348
+  },
+  "wall_s": 113.79761981964111,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 97,\n    \"end_line\": 100,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"safeTransferFrom accepts empty return data from onERC721Received, allowing NFTs to be sent to contracts that do not implement the receiver interface, potentially locking the token.\",\n    \"suggested_fix\": \"Require exactly the ERC721Receiver magic value; remove the data.length == 0 condition.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 110,\n    \"end_line\": 113,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"safeTransferFrom with data accepts empty return data from onERC721Received, allowing NFTs to be sent to contracts that do not implement the receiver interface, potentially locking the token.\",\n    \"suggested_fix\": \"Require exactly the ERC721Receiver magic value; remove the ret.length == 0 condition.\"\n  }\n]"
+}

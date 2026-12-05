@@ -1,0 +1,85 @@
+{
+  "contract_id": "dao__flash__s1",
+  "corpus": "generated",
+  "stratum": "dao/flash",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 88,
+      "end_line": 99,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "execute() has no access control and no quorum; anyone can execute any passed proposal, and proposals pass with a single yes vote since MINIMUM_TO_PROPOSE=1 and no quorum threshold."
+    },
+    {
+      "category": "access_control",
+      "start_line": 44,
+      "end_line": 62,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "createProposal only requires balanceOf>=1 at creation; no snapshot, no proposer stake lock. Anyone holding 1 token can spam proposals and target arbitrary contracts."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 64,
+      "end_line": 80,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Vote weight uses current balanceOf at vote time, not a snapshot. Tokens can be flash-loaned or transferred between wallets to vote multiple times, and weight can be moved after voting."
+    },
+    {
+      "category": "front_running",
+      "start_line": 64,
+      "end_line": 80,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "No snapshot means an attacker can acquire tokens just before voting closes, vote with large weight, then dump. Classic governance flash-loan / buy-vote-sell attack."
+    },
+    {
+      "category": "other",
+      "start_line": 88,
+      "end_line": 99,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No quorum requirement: yesVotes>noVotes with 1 yes vote and 0 no votes passes. Combined with 1-token proposal threshold, a single token holder can pass arbitrary calls."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 96,
+      "end_line": 96,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Return data from target.call is ignored; success is checked but return value not validated. Minor since success require exists, but callers cannot verify return semantics."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 96,
+      "end_line": 97,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If target reverts, execute() reverts and p.executed stays false, but the proposal can never be re-executed with different data; a malicious target can permanently brick a passed proposal."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1147,
+    "completion_tokens": 685,
+    "total_tokens": 1832,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1147
+  },
+  "wall_s": 3.9647128582000732,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 88,\n    \"end_line\": 99,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"execute() has no access control and no quorum; anyone can execute any passed proposal, and proposals pass with a single yes vote since MINIMUM_TO_PROPOSE=1 and no quorum threshold.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 44,\n    \"end_line\": 62,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"createProposal only requires balanceOf>=1 at creation; no snapshot, no proposer stake lock. Anyone holding 1 token can spam proposals and target arbitrary contracts.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 64,\n    \"end_line\": 80,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Vote weight uses current balanceOf at vote time, not a snapshot. Tokens can be flash-loaned or transferred between wallets to vote multiple times, and weight can be moved after voting.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 64,\n    \"end_line\": 80,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"No snapshot means an attacker can acquire tokens just before voting closes, vote with large weight, then dump. Classic governance flash-loan / buy-vote-sell attack.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 88,\n    \"end_line\": 99,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"No quorum requirement: yesVotes>noVotes with 1 yes vote and 0 no votes passes. Combined with 1-token proposal threshold, a single token holder can pass arbitrary calls.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 96,\n    \"end_line\": 96,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Return data from target.call is ignored; success is checked but return value not validated. Minor since success require exists, but callers cannot verify return semantics.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 96,\n    \"end_line\": 97,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If target reverts, execute() reverts and p.executed stays false, but the proposal can never be re-executed with different data; a malicious target can permanently brick a passed proposal.\"\n  }\n]\n```"
+}

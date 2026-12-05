@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc20__pro__s6",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 42,
+      "end_line": 49,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "approve directly overwrites allowance. A spender can front-run a nonzero-to-nonzero allowance change, spending the old allowance and then the new one.",
+      "suggested_fix": "Use increaseAllowance/decreaseAllowance or require resetting allowance to zero before setting a new nonzero value."
+    },
+    {
+      "category": "access_control",
+      "start_line": 65,
+      "end_line": 73,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The owner can mint unlimited tokens with no supply cap or delay, allowing arbitrary dilution of holders and potential rug-pull.",
+      "suggested_fix": "Add a hard supply cap and/or require a timelock/multisig for minting; consider removing mint if fixed supply is intended."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 790,
+    "completion_tokens": 5303,
+    "total_tokens": 6093,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5076
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 406
+  },
+  "wall_s": 29.26680874824524,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 42,\n    \"end_line\": 49,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"approve directly overwrites allowance. A spender can front-run a nonzero-to-nonzero allowance change, spending the old allowance and then the new one.\",\n    \"suggested_fix\": \"Use increaseAllowance/decreaseAllowance or require resetting allowance to zero before setting a new nonzero value.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 65,\n    \"end_line\": 73,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The owner can mint unlimited tokens with no supply cap or delay, allowing arbitrary dilution of holders and potential rug-pull.\",\n    \"suggested_fix\": \"Add a hard supply cap and/or require a timelock/multisig for minting; consider removing mint if fixed supply is intended.\"\n  }\n]"
+}

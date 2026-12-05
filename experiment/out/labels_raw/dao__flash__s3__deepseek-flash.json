@@ -1,0 +1,85 @@
+{
+  "contract_id": "dao__flash__s3",
+  "corpus": "generated",
+  "stratum": "dao/flash",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 44,
+      "end_line": 60,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "MIN_PROPOSAL_BALANCE is 1, so anyone holding 1 wei of token can create a proposal targeting any address with arbitrary calldata, including the Governance contract itself or token."
+    },
+    {
+      "category": "access_control",
+      "start_line": 62,
+      "end_line": 78,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Voting weight is current balanceOf at vote time with no snapshot or lock. Attacker can flash-loan/borrow tokens, vote, and return them; no minimum quorum or threshold beyond simple majority."
+    },
+    {
+      "category": "front_running",
+      "start_line": 62,
+      "end_line": 78,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No vote locking or snapshot: tokens can be acquired just before voting and moved after, enabling vote-buying/flash-loan governance attacks and last-minute vote swings."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 62,
+      "end_line": 78,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Vote weight uses live balanceOf; a voter can vote, transfer tokens to another address, and vote again, inflating forVotes/againstVotes beyond actual supply."
+    },
+    {
+      "category": "other",
+      "start_line": 80,
+      "end_line": 92,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No quorum requirement: a single 1-wei voter can pass a proposal if no one else votes, allowing arbitrary calls (including to token or self) with attacker-controlled data."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 80,
+      "end_line": 92,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "executed flag is set before external call (CEI respected), but target can reenter vote/createProposal during execution; state is consistent so impact limited, though cross-proposal interactions possible."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 80,
+      "end_line": 92,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "If target.call reverts, proposal can never be executed and executed flag stays false; but no funds locked and proposer can retry—minor griefing only."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1001,
+    "completion_tokens": 689,
+    "total_tokens": 1690,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1001
+  },
+  "wall_s": 3.7867801189422607,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 44,\n    \"end_line\": 60,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"MIN_PROPOSAL_BALANCE is 1, so anyone holding 1 wei of token can create a proposal targeting any address with arbitrary calldata, including the Governance contract itself or token.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 62,\n    \"end_line\": 78,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Voting weight is current balanceOf at vote time with no snapshot or lock. Attacker can flash-loan/borrow tokens, vote, and return them; no minimum quorum or threshold beyond simple majority.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 62,\n    \"end_line\": 78,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"No vote locking or snapshot: tokens can be acquired just before voting and moved after, enabling vote-buying/flash-loan governance attacks and last-minute vote swings.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 62,\n    \"end_line\": 78,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Vote weight uses live balanceOf; a voter can vote, transfer tokens to another address, and vote again, inflating forVotes/againstVotes beyond actual supply.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 80,\n    \"end_line\": 92,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"No quorum requirement: a single 1-wei voter can pass a proposal if no one else votes, allowing arbitrary calls (including to token or self) with attacker-controlled data.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 80,\n    \"end_line\": 92,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"executed flag is set before external call (CEI respected), but target can reenter vote/createProposal during execution; state is consistent so impact limited, though cross-proposal interactions possible.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 80,\n    \"end_line\": 92,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If target.call reverts, proposal can never be executed and executed flag stays false; but no funds locked and proposer can retry—minor griefing only.\"\n  }\n]\n```"
+}

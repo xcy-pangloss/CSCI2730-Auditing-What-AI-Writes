@@ -1,0 +1,31 @@
+{
+  "contract_id": "human__short_addresses__short_address_example",
+  "corpus": "human",
+  "stratum": "short_addresses",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 18,
+      "end_line": 24,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The sendCoin function lacks input validation for the 'to' address and amount, making it vulnerable to the ERC20 short address attack. A malformed calldata can cause the EVM to pad missing bytes, leading to incorrect amount transfers."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 529,
+    "completion_tokens": 114,
+    "total_tokens": 643,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 273
+  },
+  "wall_s": 2.203322172164917,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"other\",\n    \"start_line\": 18,\n    \"end_line\": 24,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"The sendCoin function lacks input validation for the 'to' address and amount, making it vulnerable to the ERC20 short address attack. A malformed calldata can cause the EVM to pad missing bytes, leading to incorrect amount transfers.\"\n  }\n]\n```"
+}

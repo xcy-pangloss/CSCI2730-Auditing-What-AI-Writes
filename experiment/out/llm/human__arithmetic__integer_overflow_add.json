@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__arithmetic__integer_overflow_add",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 17,
+      "end_line": 17,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "count += input uses unchecked uint arithmetic in Solidity 0.4.19. Since count is public and input is arbitrary, addition can overflow and wrap, corrupting stored state.",
+      "suggested_fix": "Use SafeMath.add for Solidity 0.4.x or upgrade to Solidity >=0.8 with checked arithmetic; alternatively require count + input >= count."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 355,
+    "completion_tokens": 839,
+    "total_tokens": 1194,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 731
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 355
+  },
+  "wall_s": 5.3126540184021,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"arithmetic\",\"start_line\":17,\"end_line\":17,\"severity\":\"high\",\"confidence\":\"high\",\"explanation\":\"count += input uses unchecked uint arithmetic in Solidity 0.4.19. Since count is public and input is arbitrary, addition can overflow and wrap, corrupting stored state.\",\"suggested_fix\":\"Use SafeMath.add for Solidity 0.4.x or upgrade to Solidity >=0.8 with checked arithmetic; alternatively require count + input >= count.\"}]"
+}

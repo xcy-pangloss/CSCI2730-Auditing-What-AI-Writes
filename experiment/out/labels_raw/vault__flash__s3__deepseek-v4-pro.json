@@ -1,0 +1,67 @@
+{
+  "contract_id": "vault__flash__s3",
+  "corpus": "generated",
+  "stratum": "vault/flash",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "reentrancy",
+      "start_line": 44,
+      "end_line": 52,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "withdraw updates state before external call, so classic reentrancy is mitigated. However, no reentrancy guard on deposit/withdraw; cross-function reentrancy via malicious fallback is not directly exploitable because state is updated first."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 31,
+      "end_line": 36,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "First depositor can manipulate share price by donating assets directly to the contract, causing subsequent depositors to receive zero shares due to rounding. This is a known vault inflation attack."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 48,
+      "end_line": 49,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Low-level call return value is checked and reverts on failure, so no unchecked return value issue. However, the revert after state update could lock user funds if recipient is a contract that rejects ETH."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 48,
+      "end_line": 49,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If a user withdraws to a contract that rejects ETH, the transaction reverts after state update, permanently locking their shares and assets. No alternative withdrawal mechanism exists."
+    },
+    {
+      "category": "access_control",
+      "start_line": 20,
+      "end_line": 23,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Owner is set once in constructor and cannot be changed. If owner private key is lost, pause/unpause functions become permanently inaccessible."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 862,
+    "completion_tokens": 493,
+    "total_tokens": 1355,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 606
+  },
+  "wall_s": 6.081483840942383,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 44,\n    \"end_line\": 52,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"withdraw updates state before external call, so classic reentrancy is mitigated. However, no reentrancy guard on deposit/withdraw; cross-function reentrancy via malicious fallback is not directly exploitable because state is updated first.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 31,\n    \"end_line\": 36,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"First depositor can manipulate share price by donating assets directly to the contract, causing subsequent depositors to receive zero shares due to rounding. This is a known vault inflation attack.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 48,\n    \"end_line\": 49,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Low-level call return value is checked and reverts on failure, so no unchecked return value issue. However, the revert after state update could lock user funds if recipient is a contract that rejects ETH.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 48,\n    \"end_line\": 49,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If a user withdraws to a contract that rejects ETH, the transaction reverts after state update, permanently locking their shares and assets. No alternative withdrawal mechanism exists.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 20,\n    \"end_line\": 23,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Owner is set once in constructor and cannot be changed. If owner private key is lost, pause/unpause functions become permanently inaccessible.\"\n  }\n]\n```"
+}

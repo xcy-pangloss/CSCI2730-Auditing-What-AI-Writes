@@ -1,0 +1,14 @@
+{
+  "contract_id": "human__denial_of_service__auction",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 23,
+      "end_line": 23,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "The refund uses `send`, which forwards only 2300 gas. A malicious frontrunner with a fallback function that reverts or consumes all gas will cause every subsequent bid to revert, permanently blocking the auction."
+    }
+  ]
+}

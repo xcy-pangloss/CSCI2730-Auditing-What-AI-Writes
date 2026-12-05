@@ -1,0 +1,49 @@
+{
+  "contract_id": "erc721__flash__s2",
+  "corpus": "generated",
+  "stratum": "erc721/flash",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 118,
+      "end_line": 122,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "withdraw uses call with all gas; owner is a contract could reenter, though onlyOwner limits to owner. Return value checked but no reentrancy guard."
+    },
+    {
+      "category": "other",
+      "start_line": 100,
+      "end_line": 102,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "safeTransferFrom does not call onERC721Received on recipient, violating ERC721 and allowing tokens to be sent to contracts that cannot handle them, potentially locking NFTs."
+    },
+    {
+      "category": "access_control",
+      "start_line": 104,
+      "end_line": 106,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "safeTransferFrom overload also skips receiver check; same ERC721 compliance issue, tokens can be locked in non-receiver contracts."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1340,
+    "completion_tokens": 279,
+    "total_tokens": 1619,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1212
+  },
+  "wall_s": 2.032747507095337,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 118,\n    \"end_line\": 122,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"withdraw uses call with all gas; owner is a contract could reenter, though onlyOwner limits to owner. Return value checked but no reentrancy guard.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 100,\n    \"end_line\": 102,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"safeTransferFrom does not call onERC721Received on recipient, violating ERC721 and allowing tokens to be sent to contracts that cannot handle them, potentially locking NFTs.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 104,\n    \"end_line\": 106,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"safeTransferFrom overload also skips receiver check; same ERC721 compliance issue, tokens can be locked in non-receiver contracts.\"\n  }\n]\n```"
+}

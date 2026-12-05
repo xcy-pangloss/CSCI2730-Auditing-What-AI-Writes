@@ -1,0 +1,31 @@
+{
+  "contract_id": "human__access_control__incorrect_constructor_name1",
+  "corpus": "human",
+  "stratum": "access_control",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 20,
+      "end_line": 24,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "The function IamMissing is not a constructor because its name does not match the contract name Missing. Anyone can call it after deployment to set themselves as owner and steal all funds via withdraw."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 502,
+    "completion_tokens": 104,
+    "total_tokens": 606,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 246
+  },
+  "wall_s": 1.5747973918914795,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 20,\n    \"end_line\": 24,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"The function IamMissing is not a constructor because its name does not match the contract name Missing. Anyone can call it after deployment to set themselves as owner and steal all funds via withdraw.\"\n  }\n]\n```"
+}

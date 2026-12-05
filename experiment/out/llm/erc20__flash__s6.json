@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc20__flash__s6",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 49,
+      "end_line": 55,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "approve overwrites the allowance directly. A spender can front-run an allowance change and spend the old allowance, then the new allowance, enabling double-spend of approved funds.",
+      "suggested_fix": "Use increaseAllowance/decreaseAllowance, or require the allowance to be set to zero before a new non-zero value."
+    },
+    {
+      "category": "access_control",
+      "start_line": 71,
+      "end_line": 77,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "The owner can mint unlimited tokens, creating a centralization risk; a compromised or malicious owner can inflate supply and devalue holders' tokens.",
+      "suggested_fix": "Use a multisig/timelock, enforce a hard supply cap, or remove/renounce minting after initial distribution."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 874,
+    "completion_tokens": 3624,
+    "total_tokens": 4498,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3434
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 618
+  },
+  "wall_s": 20.373021364212036,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"front_running\",\"start_line\":49,\"end_line\":55,\"severity\":\"medium\",\"confidence\":\"high\",\"explanation\":\"approve overwrites the allowance directly. A spender can front-run an allowance change and spend the old allowance, then the new allowance, enabling double-spend of approved funds.\",\"suggested_fix\":\"Use increaseAllowance/decreaseAllowance, or require the allowance to be set to zero before a new non-zero value.\"},{\"category\":\"access_control\",\"start_line\":71,\"end_line\":77,\"severity\":\"low\",\"confidence\":\"high\",\"explanation\":\"The owner can mint unlimited tokens, creating a centralization risk; a compromised or malicious owner can inflate supply and devalue holders' tokens.\",\"suggested_fix\":\"Use a multisig/timelock, enforce a hard supply cap, or remove/renounce minting after initial distribution.\"}]"
+}

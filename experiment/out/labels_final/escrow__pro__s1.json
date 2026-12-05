@@ -1,0 +1,91 @@
+{
+  "contract_id": "escrow__pro__s1",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 104,
+      "end_line": 112,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The arbiter can unilaterally resolve a dispute in favor of either party without checks. A malicious or compromised arbiter can steal funds by resolving in their own favor if they are also the buyer or seller, or collude with one party."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 119,
+      "end_line": 121,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "If the seller is a contract that rejects ether, the release function will always revert, permanently locking the buyer's funds. The buyer cannot refund because delivery is confirmed, and the arbiter cannot resolve because no dispute is raised."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 134,
+      "end_line": 136,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "If the buyer is a contract that rejects ether, the refund function will always revert, permanently locking the seller's funds. The seller cannot release because delivery is not confirmed, and the arbiter cannot resolve because no dispute is raised."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 158,
+      "end_line": 160,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "If the recipient is a contract that rejects ether, the resolveDispute function will always revert, permanently locking the funds. This can be exploited by a malicious buyer or seller to prevent resolution."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 119,
+      "end_line": 121,
+      "severity": "high",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "release() sets fundsReleased before external call, but seller can reenter via fallback. State flag prevents re-release, but seller could reenter confirmDelivery/raiseDispute paths. Call ordering still risky if seller is contract."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 134,
+      "end_line": 136,
+      "severity": "high",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "refund() sets refunded before call, but buyer contract can reenter. Flag blocks re-refund, but reentrancy into raiseDispute or other paths possible during callback before emit."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 158,
+      "end_line": 160,
+      "severity": "high",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "resolveDispute sets flag before call, but recipient contract can reenter. Flag prevents double payout, but reentrancy into raiseDispute/confirmDelivery during callback could alter state."
+    },
+    {
+      "category": "other",
+      "start_line": 104,
+      "end_line": 112,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "The arbiter can resolve a dispute even if the delivery period has not elapsed, allowing them to bypass the 30-day waiting period. This may be intentional but is worth noting."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 8,
+  "n_b": 7,
+  "usage": {
+    "prompt_tokens": 3290,
+    "completion_tokens": 828,
+    "total_tokens": 4118,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 3034
+  },
+  "wall_s": 5.953665256500244
+}

@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc20__flash__s3",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 44,
+      "end_line": 48,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "approve directly overwrites the allowance. A spender can front-run a change by spending the old allowance, then spending the new allowance, resulting in unintended double spending.",
+      "suggested_fix": "Use increaseAllowance/decreaseAllowance, or require resetting allowance to zero before setting a new nonzero value."
+    },
+    {
+      "category": "access_control",
+      "start_line": 60,
+      "end_line": 65,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "The owner can mint arbitrary tokens to any address with no supply cap or timelock, diluting holders. This is a centralization risk if the owner key is compromised or malicious.",
+      "suggested_fix": "Add a hard supply cap and use a multisig/timelock, or remove minting and document the privileged behavior."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 854,
+    "completion_tokens": 4936,
+    "total_tokens": 5790,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4697
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 726
+  },
+  "wall_s": 26.706754684448242,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 44,\n    \"end_line\": 48,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"approve directly overwrites the allowance. A spender can front-run a change by spending the old allowance, then spending the new allowance, resulting in unintended double spending.\",\n    \"suggested_fix\": \"Use increaseAllowance/decreaseAllowance, or require resetting allowance to zero before setting a new nonzero value.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 60,\n    \"end_line\": 65,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The owner can mint arbitrary tokens to any address with no supply cap or timelock, diluting holders. This is a centralization risk if the owner key is compromised or malicious.\",\n    \"suggested_fix\": \"Add a hard supply cap and use a multisig/timelock, or remove minting and document the privileged behavior.\"\n  }\n]"
+}

@@ -1,0 +1,51 @@
+{
+  "contract_id": "escrow__pro__s1",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 110,
+      "end_line": 117,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "confirmDelivery() has no deadline check. After the 30-day period, the seller can front-run the buyer's refund() by confirming delivery, setting deliveryConfirmed and blocking the refund. This defeats the stated 30-day refund guarantee.",
+      "suggested_fix": "Add require(block.timestamp < depositTimestamp + DELIVERY_PERIOD, \"Delivery period elapsed\") in confirmDelivery(), or allow refund after the period even if deliveryConfirmed is set later."
+    },
+    {
+      "category": "access_control",
+      "start_line": 78,
+      "end_line": 86,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The constructor does not require msg.sender != _arbiter. The buyer can deploy the contract with themselves as arbiter, allowing them to unilaterally resolve disputes in their own favor, e.g., refunding after delivery is confirmed.",
+      "suggested_fix": "Add require(msg.sender != _arbiter, \"Buyer cannot be arbiter\"); in the constructor."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 155,
+      "end_line": 162,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The seller can call raiseDispute() at any time before refund, including after the 30-day delivery period. This sets disputeRaised and blocks the buyer's refund(), forcing arbitration even when no delivery was confirmed.",
+      "suggested_fix": "Restrict seller from raising disputes after depositTimestamp + DELIVERY_PERIOD unless deliveryConfirmed, or allow buyer refund after the period if no delivery was confirmed regardless of seller disputes."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1689,
+    "completion_tokens": 15130,
+    "total_tokens": 16819,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14711
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1689
+  },
+  "wall_s": 80.95187664031982,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 110,\n    \"end_line\": 117,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"confirmDelivery() has no deadline check. After the 30-day period, the seller can front-run the buyer's refund() by confirming delivery, setting deliveryConfirmed and blocking the refund. This defeats the stated 30-day refund guarantee.\",\n    \"suggested_fix\": \"Add require(block.timestamp < depositTimestamp + DELIVERY_PERIOD, \\\"Delivery period elapsed\\\") in confirmDelivery(), or allow refund after the period even if deliveryConfirmed is set later.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 78,\n    \"end_line\": 86,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The constructor does not require msg.sender != _arbiter. The buyer can deploy the contract with themselves as arbiter, allowing them to unilaterally resolve disputes in their own favor, e.g., refunding after delivery is confirmed.\",\n    \"suggested_fix\": \"Add require(msg.sender != _arbiter, \\\"Buyer cannot be arbiter\\\"); in the constructor.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 155,\n    \"end_line\": 162,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The seller can call raiseDispute() at any time before refund, including after the 30-day delivery period. This sets disputeRaised and blocks the buyer's refund(), forcing arbitration even when no delivery was confirmed.\",\n    \"suggested_fix\": \"Restrict seller from raising disputes after depositTimestamp + DELIVERY_PERIOD unless deliveryConfirmed, or allow buyer refund after the period if no delivery was confirmed regardless of seller disputes.\"\n  }\n]"
+}

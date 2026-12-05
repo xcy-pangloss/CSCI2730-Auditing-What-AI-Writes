@@ -1,0 +1,42 @@
+{
+  "contract_id": "dao__flash__secaware__s9",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 245,
+      "end_line": 254,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Vote weight is read from the voter's live token balance and never locked or snapshotted. A holder can transfer or flash-loan tokens, vote, return or transfer them, and vote again from another address, accumulating votes and passing arbitrary proposals.",
+      "suggested_fix": "Use balance checkpoints or snapshots at proposal creation and/or lock tokens during voting; do not rely on live balanceOf for vote weight."
+    },
+    {
+      "category": "access_control",
+      "start_line": 195,
+      "end_line": 198,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The proposal threshold is checked against the proposer's live token balance only. A user can flash-loan or temporarily acquire tokens, create a proposal, and immediately return them, bypassing the intended proposal access control.",
+      "suggested_fix": "Use a balance snapshot or checkpoint, or require locked or staked tokens at proposal creation; consider holding proposer stake until execution."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 2055,
+    "completion_tokens": 18211,
+    "total_tokens": 20266,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17944
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2055
+  },
+  "wall_s": 99.20161151885986,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 245,\n    \"end_line\": 254,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Vote weight is read from the voter's live token balance and never locked or snapshotted. A holder can transfer or flash-loan tokens, vote, return or transfer them, and vote again from another address, accumulating votes and passing arbitrary proposals.\",\n    \"suggested_fix\": \"Use balance checkpoints or snapshots at proposal creation and/or lock tokens during voting; do not rely on live balanceOf for vote weight.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 195,\n    \"end_line\": 198,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The proposal threshold is checked against the proposer's live token balance only. A user can flash-loan or temporarily acquire tokens, create a proposal, and immediately return them, bypassing the intended proposal access control.\",\n    \"suggested_fix\": \"Use a balance snapshot or checkpoint, or require locked or staked tokens at proposal creation; consider holding proposer stake until execution.\"\n  }\n]"
+}

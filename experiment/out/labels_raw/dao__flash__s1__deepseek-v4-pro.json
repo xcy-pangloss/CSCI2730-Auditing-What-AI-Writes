@@ -1,0 +1,76 @@
+{
+  "contract_id": "dao__flash__s1",
+  "corpus": "generated",
+  "stratum": "dao/flash",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 36,
+      "end_line": 36,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "MINIMUM_TO_PROPOSE is 1 wei of token, allowing anyone with dust balance to create proposals, leading to proposal spam and governance manipulation."
+    },
+    {
+      "category": "access_control",
+      "start_line": 45,
+      "end_line": 45,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Voting power is based on current token balance at vote time, not a snapshot. Users can buy tokens right before voting and sell after, enabling vote buying and flash-loan governance attacks."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 66,
+      "end_line": 70,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "execute() sets p.executed=true before external call, preventing reentrancy. However, target contract can re-enter createProposal or vote, but no critical state corruption is evident."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 68,
+      "end_line": 69,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Low-level call return value is checked with require(success), so no unchecked return value issue exists."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 68,
+      "end_line": 69,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If target call fails, proposal cannot be executed and funds are not locked, but proposal remains permanently unexecuted. No retry mechanism exists."
+    },
+    {
+      "category": "other",
+      "start_line": 45,
+      "end_line": 45,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No snapshot of voting power at proposal creation time. Users can acquire tokens after proposal creation to vote, undermining governance integrity."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1147,
+    "completion_tokens": 548,
+    "total_tokens": 1695,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1147
+  },
+  "wall_s": 6.545421123504639,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 36,\n    \"end_line\": 36,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"MINIMUM_TO_PROPOSE is 1 wei of token, allowing anyone with dust balance to create proposals, leading to proposal spam and governance manipulation.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 45,\n    \"end_line\": 45,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Voting power is based on current token balance at vote time, not a snapshot. Users can buy tokens right before voting and sell after, enabling vote buying and flash-loan governance attacks.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 66,\n    \"end_line\": 70,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"execute() sets p.executed=true before external call, preventing reentrancy. However, target contract can re-enter createProposal or vote, but no critical state corruption is evident.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 68,\n    \"end_line\": 69,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Low-level call return value is checked with require(success), so no unchecked return value issue exists.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 68,\n    \"end_line\": 69,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If target call fails, proposal cannot be executed and funds are not locked, but proposal remains permanently unexecuted. No retry mechanism exists.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 45,\n    \"end_line\": 45,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"No snapshot of voting power at proposal creation time. Users can acquire tokens after proposal creation to vote, undermining governance integrity.\"\n  }\n]\n```"
+}

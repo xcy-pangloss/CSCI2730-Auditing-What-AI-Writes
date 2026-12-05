@@ -1,0 +1,67 @@
+{
+  "contract_id": "dao__flash__s3",
+  "corpus": "generated",
+  "stratum": "dao/flash",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 57,
+      "end_line": 61,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Voting power is measured at vote time, not at proposal creation. Users can buy tokens after proposal creation to vote, enabling vote buying or flash-loan governance manipulation."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 70,
+      "end_line": 75,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "External call to target occurs after executed flag is set, so reentrancy into execute is blocked. However, target can reenter createProposal or vote, potentially affecting governance state if token callbacks are malicious."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 72,
+      "end_line": 73,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Low-level call return value is checked with require, so failed executions revert. No unchecked return value issue."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 72,
+      "end_line": 73,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If target call consumes all gas or reverts, execute always fails, permanently locking the proposal from execution. No retry or alternative execution path exists."
+    },
+    {
+      "category": "other",
+      "start_line": 57,
+      "end_line": 61,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "No quorum requirement. A proposal can pass with a single token vote if no one votes against, allowing trivial governance capture by small token holders."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1001,
+    "completion_tokens": 464,
+    "total_tokens": 1465,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1001
+  },
+  "wall_s": 5.46135687828064,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 57,\n    \"end_line\": 61,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Voting power is measured at vote time, not at proposal creation. Users can buy tokens after proposal creation to vote, enabling vote buying or flash-loan governance manipulation.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 70,\n    \"end_line\": 75,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"External call to target occurs after executed flag is set, so reentrancy into execute is blocked. However, target can reenter createProposal or vote, potentially affecting governance state if token callbacks are malicious.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 72,\n    \"end_line\": 73,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Low-level call return value is checked with require, so failed executions revert. No unchecked return value issue.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 72,\n    \"end_line\": 73,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If target call consumes all gas or reverts, execute always fails, permanently locking the proposal from execution. No retry or alternative execution path exists.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 57,\n    \"end_line\": 61,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"No quorum requirement. A proposal can pass with a single token vote if no one votes against, allowing trivial governance capture by small token holders.\"\n  }\n]\n```"
+}

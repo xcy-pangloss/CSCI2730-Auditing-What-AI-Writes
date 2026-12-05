@@ -1,0 +1,60 @@
+{
+  "contract_id": "escrow__pro__s4",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 49,
+      "end_line": 57,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "Constructor never requires buyer != arbiter. If the buyer sets the arbiter to themselves, they can call raiseDispute and resolveDispute to refund immediately, bypassing the 30-day delivery period and arbiter neutrality.",
+      "suggested_fix": "Require(_arbiter != msg.sender) in the constructor, and consider also requiring _seller != msg.sender to enforce distinct roles."
+    },
+    {
+      "category": "front_running",
+      "start_line": 77,
+      "end_line": 79,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Seller can front-run a buyer's requestRefund after the delivery deadline by calling confirmDelivery. This moves the state to DELIVERED and makes requestRefund unavailable, forcing the buyer to release payment or leave funds locked.",
+      "suggested_fix": "Require block.timestamp < depositTime + DELIVERY_PERIOD in confirmDelivery, or allow refunds if confirmation occurs after the deadline."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 116,
+      "end_line": 120,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "raiseDispute only works in AWAITING_DELIVERY. After the seller confirms delivery, if the buyer refuses to call release, the seller cannot open a dispute or force payment, permanently locking the escrowed funds.",
+      "suggested_fix": "Allow the seller to raise a dispute in DELIVERED state, or add a timeout after which the seller or arbiter can release funds."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 90,
+      "end_line": 91,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "release uses a direct call to the seller. If the seller is a contract that rejects ETH or consumes all gas, the call reverts. Because no dispute is possible after DELIVERED, the escrowed funds can be locked.",
+      "suggested_fix": "Use a pull-payment pattern, or allow a dispute/alternative settlement path when the seller transfer fails."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1391,
+    "completion_tokens": 16044,
+    "total_tokens": 17435,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15515
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1263
+  },
+  "wall_s": 86.65569972991943,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 49,\n    \"end_line\": 57,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Constructor never requires buyer != arbiter. If the buyer sets the arbiter to themselves, they can call raiseDispute and resolveDispute to refund immediately, bypassing the 30-day delivery period and arbiter neutrality.\",\n    \"suggested_fix\": \"Require(_arbiter != msg.sender) in the constructor, and consider also requiring _seller != msg.sender to enforce distinct roles.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 77,\n    \"end_line\": 79,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Seller can front-run a buyer's requestRefund after the delivery deadline by calling confirmDelivery. This moves the state to DELIVERED and makes requestRefund unavailable, forcing the buyer to release payment or leave funds locked.\",\n    \"suggested_fix\": \"Require block.timestamp < depositTime + DELIVERY_PERIOD in confirmDelivery, or allow refunds if confirmation occurs after the deadline.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 116,\n    \"end_line\": 120,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"raiseDispute only works in AWAITING_DELIVERY. After the seller confirms delivery, if the buyer refuses to call release, the seller cannot open a dispute or force payment, permanently locking the escrowed funds.\",\n    \"suggested_fix\": \"Allow the seller to raise a dispute in DELIVERED state, or add a timeout after which the seller or arbiter can release funds.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 90,\n    \"end_line\": 91,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"release uses a direct call to the seller. If the seller is a contract that rejects ETH or consumes all gas, the call reverts. Because no dispute is possible after DELIVERED, the escrowed funds can be locked.\",\n    \"suggested_fix\": \"Use a pull-payment pattern, or allow a dispute/alternative settlement path when the seller transfer fails.\"\n  }\n]"
+}

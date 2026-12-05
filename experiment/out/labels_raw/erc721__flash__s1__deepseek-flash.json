@@ -1,0 +1,58 @@
+{
+  "contract_id": "erc721__flash__s1",
+  "corpus": "generated",
+  "stratum": "erc721/flash",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 148,
+      "end_line": 152,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "withdraw() forwards all gas to owner via call. If owner is a contract whose receive reverts or consumes gas, funds become locked. No pull-payment fallback."
+    },
+    {
+      "category": "other",
+      "start_line": 128,
+      "end_line": 130,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "safeTransferFrom does not invoke onERC721Received on recipient, violating ERC-721. NFTs sent to contracts that cannot handle them are permanently locked."
+    },
+    {
+      "category": "other",
+      "start_line": 132,
+      "end_line": 134,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "4-arg safeTransferFrom also skips onERC721Received callback, breaking ERC-721 safe transfer semantics and risking permanent loss to non-receiver contracts."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 136,
+      "end_line": 147,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "mint accepts msg.value > MINT_PRICE with no refund; excess ETH is trapped and only recoverable via owner withdraw, effectively donating overpayment to owner."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1552,
+    "completion_tokens": 373,
+    "total_tokens": 1925,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1424
+  },
+  "wall_s": 2.358076333999634,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 148,\n    \"end_line\": 152,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"withdraw() forwards all gas to owner via call. If owner is a contract whose receive reverts or consumes gas, funds become locked. No pull-payment fallback.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 128,\n    \"end_line\": 130,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"safeTransferFrom does not invoke onERC721Received on recipient, violating ERC-721. NFTs sent to contracts that cannot handle them are permanently locked.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 132,\n    \"end_line\": 134,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"4-arg safeTransferFrom also skips onERC721Received callback, breaking ERC-721 safe transfer semantics and risking permanent loss to non-receiver contracts.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 136,\n    \"end_line\": 147,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"mint accepts msg.value > MINT_PRICE with no refund; excess ETH is trapped and only recoverable via owner withdraw, effectively donating overpayment to owner.\"\n  }\n]\n```"
+}

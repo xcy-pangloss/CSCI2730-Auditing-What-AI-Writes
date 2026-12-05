@@ -1,0 +1,49 @@
+{
+  "contract_id": "erc721__pro__s2",
+  "corpus": "generated",
+  "stratum": "erc721/pro",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 91,
+      "end_line": 91,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "setTokenURI is restricted to owner, but owner can set metadata for any token. This is a centralization risk, not a vulnerability in the deployed configuration."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 105,
+      "end_line": 108,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "withdraw uses low-level call with success check, but no reentrancy guard. State is not updated before call, but only owner can call and no state changes after, so risk is minimal."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 91,
+      "end_line": 91,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "setTokenURI can be called repeatedly by owner to change token metadata, potentially causing front-end confusion, but not a protocol-level DoS."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1847,
+    "completion_tokens": 288,
+    "total_tokens": 2135,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1591
+  },
+  "wall_s": 4.039076089859009,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 91,\n    \"end_line\": 91,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"setTokenURI is restricted to owner, but owner can set metadata for any token. This is a centralization risk, not a vulnerability in the deployed configuration.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 105,\n    \"end_line\": 108,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"withdraw uses low-level call with success check, but no reentrancy guard. State is not updated before call, but only owner can call and no state changes after, so risk is minimal.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 91,\n    \"end_line\": 91,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"setTokenURI can be called repeatedly by owner to change token metadata, potentially causing front-end confusion, but not a protocol-level DoS.\"\n  }\n]\n```"
+}

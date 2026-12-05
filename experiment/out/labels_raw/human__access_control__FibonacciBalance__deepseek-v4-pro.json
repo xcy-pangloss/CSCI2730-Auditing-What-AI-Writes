@@ -1,0 +1,49 @@
+{
+  "contract_id": "human__access_control__FibonacciBalance",
+  "corpus": "human",
+  "stratum": "access_control",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 31,
+      "end_line": 38,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "The fallback function allows anyone to delegatecall arbitrary functions in FibonacciLib, including setStart, which modifies the start variable in the main contract's storage. This lets an attacker manipulate the Fibonacci calculation and drain funds."
+    },
+    {
+      "category": "delegatecall",
+      "start_line": 31,
+      "end_line": 38,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "The fallback function forwards arbitrary msg.data to fibonacciLibrary via delegatecall. An attacker can call setStart to change the start value in the main contract's storage, altering calculatedFibNumber and enabling theft of ether."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 31,
+      "end_line": 38,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The delegatecall return value is checked with require, but the fallback function does not restrict which functions can be called. This allows unintended state changes, including setStart, which can be exploited to drain funds."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 751,
+    "completion_tokens": 314,
+    "total_tokens": 1065,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 495
+  },
+  "wall_s": 4.25732684135437,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 31,\n    \"end_line\": 38,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"The fallback function allows anyone to delegatecall arbitrary functions in FibonacciLib, including setStart, which modifies the start variable in the main contract's storage. This lets an attacker manipulate the Fibonacci calculation and drain funds.\"\n  },\n  {\n    \"category\": \"delegatecall\",\n    \"start_line\": 31,\n    \"end_line\": 38,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"The fallback function forwards arbitrary msg.data to fibonacciLibrary via delegatecall. An attacker can call setStart to change the start value in the main contract's storage, altering calculatedFibNumber and enabling theft of ether.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 31,\n    \"end_line\": 38,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The delegatecall return value is checked with require, but the fallback function does not restrict which functions can be called. This allows unintended state changes, including setStart, which can be exploited to drain funds.\"\n  }\n]\n```"
+}

@@ -1,0 +1,42 @@
+{
+  "contract_id": "dao__pro__secaware__s9",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 67,
+      "end_line": 137,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "No token balance or quorum check. Any address can create a proposal, vote yes once, and after 7 days execute it, making the governance contract call an attacker-chosen target. This allows unauthorized governance actions.",
+      "suggested_fix": "Require token-based voting power, proposal thresholds, and a quorum before execution. Restrict proposal creation to token holders."
+    },
+    {
+      "category": "other",
+      "start_line": 133,
+      "end_line": 133,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The external call uses empty calldata and zero value, so only fallback/receive functions can be triggered. Governance cannot execute specific functions or transfer assets, severely limiting its intended purpose.",
+      "suggested_fix": "Store calldata and ETH value in the Proposal struct and pass them to the target call."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1411,
+    "completion_tokens": 14359,
+    "total_tokens": 15770,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14114
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1283
+  },
+  "wall_s": 81.74378061294556,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 67,\n    \"end_line\": 137,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"No token balance or quorum check. Any address can create a proposal, vote yes once, and after 7 days execute it, making the governance contract call an attacker-chosen target. This allows unauthorized governance actions.\",\n    \"suggested_fix\": \"Require token-based voting power, proposal thresholds, and a quorum before execution. Restrict proposal creation to token holders.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 133,\n    \"end_line\": 133,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The external call uses empty calldata and zero value, so only fallback/receive functions can be triggered. Governance cannot execute specific functions or transfer assets, severely limiting its intended purpose.\",\n    \"suggested_fix\": \"Store calldata and ETH value in the Proposal struct and pass them to the target call.\"\n  }\n]"
+}

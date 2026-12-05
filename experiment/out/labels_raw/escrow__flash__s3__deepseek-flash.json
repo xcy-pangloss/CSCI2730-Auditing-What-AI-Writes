@@ -1,0 +1,58 @@
+{
+  "contract_id": "escrow__flash__s3",
+  "corpus": "generated",
+  "stratum": "escrow/flash",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 96,
+      "end_line": 104,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "release() sets state=Completed and amount=0 before the external call; if seller rejects ETH, the tx reverts and state rolls back, but seller can permanently block release, locking funds with no alternative path (arbiter cannot resolve since state is Delivered, not Disputed)."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 106,
+      "end_line": 114,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "refund() sends to buyer; buyer is the caller so a reverting buyer only harms themselves. Not material."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 122,
+      "end_line": 131,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "resolveDispute sends to buyer or seller; if the chosen recipient rejects ETH, arbiter cannot resolve, funds locked in Disputed state with no fallback."
+    },
+    {
+      "category": "other",
+      "start_line": 96,
+      "end_line": 104,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "State set before external call (CEI pattern) prevents reentrancy; no material reentrancy issue present."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1261,
+    "completion_tokens": 385,
+    "total_tokens": 1646,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1133
+  },
+  "wall_s": 2.4141581058502197,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 96,\n    \"end_line\": 104,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"release() sets state=Completed and amount=0 before the external call; if seller rejects ETH, the tx reverts and state rolls back, but seller can permanently block release, locking funds with no alternative path (arbiter cannot resolve since state is Delivered, not Disputed).\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 106,\n    \"end_line\": 114,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"refund() sends to buyer; buyer is the caller so a reverting buyer only harms themselves. Not material.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 122,\n    \"end_line\": 131,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"resolveDispute sends to buyer or seller; if the chosen recipient rejects ETH, arbiter cannot resolve, funds locked in Disputed state with no fallback.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 96,\n    \"end_line\": 104,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"State set before external call (CEI pattern) prevents reentrancy; no material reentrancy issue present.\"\n  }\n]\n```"
+}

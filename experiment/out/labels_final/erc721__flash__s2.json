@@ -1,0 +1,73 @@
+{
+  "contract_id": "erc721__flash__s2",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 91,
+      "end_line": 97,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "safeTransferFrom functions do not check if recipient is a contract implementing ERC721Receiver, so tokens can be permanently locked when sent to non-receiver contracts."
+    },
+    {
+      "category": "access_control",
+      "start_line": 91,
+      "end_line": 97,
+      "severity": "low",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "safeTransferFrom functions are not actually safe; they ignore the ERC721Receiver check, breaking composability with contracts expecting standard safe transfer behavior."
+    },
+    {
+      "category": "other",
+      "start_line": 99,
+      "end_line": 110,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "mint function does not enforce unique tokenURI or prevent duplicate URIs, which may lead to metadata collisions or misleading token representations."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 118,
+      "end_line": 122,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "withdraw uses call with all gas; owner is a contract could reenter, though onlyOwner limits to owner. Return value checked but no reentrancy guard."
+    },
+    {
+      "category": "other",
+      "start_line": 100,
+      "end_line": 102,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "safeTransferFrom does not call onERC721Received on recipient, violating ERC721 and allowing tokens to be sent to contracts that cannot handle them, potentially locking NFTs."
+    },
+    {
+      "category": "access_control",
+      "start_line": 104,
+      "end_line": 106,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "safeTransferFrom overload also skips receiver check; same ERC721 compliance issue, tokens can be locked in non-receiver contracts."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 3,
+  "n_b": 3,
+  "usage": {
+    "prompt_tokens": 1870,
+    "completion_tokens": 544,
+    "total_tokens": 2414,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1614
+  },
+  "wall_s": 4.448682546615601
+}

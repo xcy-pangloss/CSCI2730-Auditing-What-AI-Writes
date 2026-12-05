@@ -1,0 +1,32 @@
+{
+  "contract_id": "human__other__crypto_roulette",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 40,
+      "end_line": 42,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Uninitialized storage pointer 'Game game' writes to slot 0, overwriting secretNumber. This makes the secret guessable and corrupts contract state."
+    },
+    {
+      "category": "bad_randomness",
+      "start_line": 33,
+      "end_line": 34,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "secretNumber is derived from blockhash and timestamp, both predictable or manipulable by miners, allowing the number to be known before playing."
+    },
+    {
+      "category": "access_control",
+      "start_line": 46,
+      "end_line": 50,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "kill() allows owner to self-destruct after 1 day of inactivity, potentially locking user funds if the contract holds ether and no fallback is triggered."
+    }
+  ]
+}

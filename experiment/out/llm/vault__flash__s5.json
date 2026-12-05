@@ -1,0 +1,33 @@
+{
+  "contract_id": "vault__flash__s5",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 54,
+      "end_line": 59,
+      "severity": "informational",
+      "confidence": "high",
+      "explanation": "ETH sent via selfdestruct increases the contract balance but not totalAssets; it cannot be withdrawn because payouts use totalAssets and no rescue function exists.",
+      "suggested_fix": "Add a function to sweep unaccounted ETH or track actual balance carefully while mitigating donation attacks."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 752,
+    "completion_tokens": 19216,
+    "total_tokens": 19968,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 19105
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 624
+  },
+  "wall_s": 111.51950430870056,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 54,\n    \"end_line\": 59,\n    \"severity\": \"informational\",\n    \"confidence\": \"high\",\n    \"explanation\": \"ETH sent via selfdestruct increases the contract balance but not totalAssets; it cannot be withdrawn because payouts use totalAssets and no rescue function exists.\",\n    \"suggested_fix\": \"Add a function to sweep unaccounted ETH or track actual balance carefully while mitigating donation attacks.\"\n  }\n]"
+}

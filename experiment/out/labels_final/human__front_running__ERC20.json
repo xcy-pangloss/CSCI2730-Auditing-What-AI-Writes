@@ -1,0 +1,14 @@
+{
+  "contract_id": "human__front_running__ERC20",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 110,
+      "end_line": 113,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The approve function allows a spender to front-run a change in allowance. A spender can spend the old allowance before the new one is set, then spend the new allowance after, resulting in double spending."
+    }
+  ]
+}

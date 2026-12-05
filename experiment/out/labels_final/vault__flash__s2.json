@@ -1,0 +1,55 @@
+{
+  "contract_id": "vault__flash__s2",
+  "findings": [
+    {
+      "category": "reentrancy",
+      "start_line": 43,
+      "end_line": 49,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "withdraw() performs an external ETH call before updating shares and totalShares. A malicious contract can reenter deposit() or withdraw() to manipulate share accounting and drain funds."
+    },
+    {
+      "category": "access_control",
+      "start_line": 10,
+      "end_line": 10,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "Owner is set once in constructor and cannot be transferred. If owner key is lost, pause/unpause becomes permanently unavailable, but no direct fund loss occurs."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 27,
+      "end_line": 41,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor share-price inflation: attacker deposits 1 wei, donates to inflate balance, victim's deposit rounds to 0 shares or is stolen via rounding. Also front-running can manipulate share price."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 52,
+      "end_line": 52,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Withdraw amount rounds down; attacker can manipulate balance/supply ratio via direct transfer to extract more value than fair share."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 4,
+  "n_b": 3,
+  "usage": {
+    "prompt_tokens": 1475,
+    "completion_tokens": 378,
+    "total_tokens": 1853,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1219
+  },
+  "wall_s": 3.057544708251953
+}

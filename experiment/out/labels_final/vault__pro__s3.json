@@ -1,0 +1,37 @@
+{
+  "contract_id": "vault__pro__s3",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 72,
+      "end_line": 76,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor can mint 1 share per wei, then donate Ether directly to inflate totalBalance, causing subsequent depositors' sharesToMint to round to zero and revert, or be severely diluted."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 100,
+      "end_line": 100,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Withdrawal amount rounds down; dust remains in totalBalance but totalShares may reach 0, locking residual Ether permanently with no way to recover."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 2,
+  "n_b": 4,
+  "usage": {
+    "prompt_tokens": 1949,
+    "completion_tokens": 196,
+    "total_tokens": 2145,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1693
+  },
+  "wall_s": 1.8822987079620361
+}

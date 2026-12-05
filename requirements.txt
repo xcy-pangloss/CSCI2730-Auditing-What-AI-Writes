@@ -1,0 +1,12 @@
+requests==2.34.2
+jsonschema==4.26.0
+slither-analyzer==0.11.6
+solc-select==1.2.0
+python-pptx==1.0.2
+python-docx==1.2.0
+matplotlib==3.11.2
+pandas==3.0.6
+numpy==2.5.4
+PyMuPDF==2.0
+pywin32==312
+Pillow==12.3.0

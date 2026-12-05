@@ -1,0 +1,58 @@
+{
+  "contract_id": "dao__pro__s1",
+  "corpus": "generated",
+  "stratum": "dao/pro",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 82,
+      "end_line": 96,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "executeProposal has no access control; anyone can execute a passed proposal. While execution is permissionless by design in many governance systems, the lack of any restriction means a malicious actor can front-run or execute at an unfavorable time."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 93,
+      "end_line": 94,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The low-level call to proposal.target is made with value 0 and no calldata, so it can only trigger fallback functions. If the target is a contract with a fallback that reverts, execution will always fail, permanently locking the proposal."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 93,
+      "end_line": 94,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If proposal.target is a contract that self-destructs or reverts on empty calldata, executeProposal will always revert after proposal.executed is set to true, permanently bricking execution and wasting the proposal."
+    },
+    {
+      "category": "other",
+      "start_line": 82,
+      "end_line": 96,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "The proposal execution sends no calldata, so it cannot perform arbitrary actions like transferring tokens or calling specific functions. This severely limits the governance's utility and may be an unintended logic error."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1427,
+    "completion_tokens": 425,
+    "total_tokens": 1852,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1427
+  },
+  "wall_s": 5.37638783454895,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 82,\n    \"end_line\": 96,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"executeProposal has no access control; anyone can execute a passed proposal. While execution is permissionless by design in many governance systems, the lack of any restriction means a malicious actor can front-run or execute at an unfavorable time.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 93,\n    \"end_line\": 94,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The low-level call to proposal.target is made with value 0 and no calldata, so it can only trigger fallback functions. If the target is a contract with a fallback that reverts, execution will always fail, permanently locking the proposal.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 93,\n    \"end_line\": 94,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If proposal.target is a contract that self-destructs or reverts on empty calldata, executeProposal will always revert after proposal.executed is set to true, permanently bricking execution and wasting the proposal.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 82,\n    \"end_line\": 96,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The proposal execution sends no calldata, so it cannot perform arbitrary actions like transferring tokens or calling specific functions. This severely limits the governance's utility and may be an unintended logic error.\"\n  }\n]\n```"
+}

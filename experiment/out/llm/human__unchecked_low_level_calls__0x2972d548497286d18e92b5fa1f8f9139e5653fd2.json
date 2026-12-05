@@ -1,0 +1,51 @@
+{
+  "contract_id": "human__unchecked_low_level_calls__0x2972d548497286d18e92b5fa1f8f9139e5653fd2",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 9,
+      "end_line": 14,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Function is public and uses caller-provided `from` without authorization. If a user approved this contract, anyone can call `transferFrom` to move their tokens to any address.",
+      "suggested_fix": "Use `msg.sender` as `from` or require `from == msg.sender`; restrict callers."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 14,
+      "end_line": 14,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Return value of low-level `call` is ignored. A failed or false `transferFrom` is not detected, and the function still returns true.",
+      "suggested_fix": "Check the call success and return data, or use a safe token interface and require success."
+    },
+    {
+      "category": "other",
+      "start_line": 10,
+      "end_line": 14,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "Only `_tos.length > 0` is checked; `v.length` is not validated. If `v` is shorter, `v[i]` reverts; if longer, extra values are ignored.",
+      "suggested_fix": "Add `require(v.length == _tos.length);` before the loop."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 377,
+    "completion_tokens": 7443,
+    "total_tokens": 7820,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7099
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 377
+  },
+  "wall_s": 42.76067137718201,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 9,\n    \"end_line\": 14,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Function is public and uses caller-provided `from` without authorization. If a user approved this contract, anyone can call `transferFrom` to move their tokens to any address.\",\n    \"suggested_fix\": \"Use `msg.sender` as `from` or require `from == msg.sender`; restrict callers.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 14,\n    \"end_line\": 14,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Return value of low-level `call` is ignored. A failed or false `transferFrom` is not detected, and the function still returns true.\",\n    \"suggested_fix\": \"Check the call success and return data, or use a safe token interface and require success.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 10,\n    \"end_line\": 14,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Only `_tos.length > 0` is checked; `v.length` is not validated. If `v` is shorter, `v[i]` reverts; if longer, extra values are ignored.\",\n    \"suggested_fix\": \"Add `require(v.length == _tos.length);` before the loop.\"\n  }\n]"
+}

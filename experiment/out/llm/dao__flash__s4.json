@@ -1,0 +1,51 @@
+{
+  "contract_id": "dao__flash__s4",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 56,
+      "end_line": 56,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Voting weight is based on current token balance at vote time, allowing flash loans or token transfers between addresses to manipulate votes and inflate voting power.",
+      "suggested_fix": "Snapshot voting power at proposal creation or lock tokens during the voting period to prevent double voting and flash loan attacks."
+    },
+    {
+      "category": "other",
+      "start_line": 74,
+      "end_line": 74,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "A proposal passes with any yesVotes > noVotes, even with minimal participation. A single token holder can pass proposals if others do not vote.",
+      "suggested_fix": "Add a quorum requirement, such as a minimum percentage of total token supply participating, and/or a minimum yes vote threshold."
+    },
+    {
+      "category": "other",
+      "start_line": 37,
+      "end_line": 37,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "Anyone holding a single token can create unlimited proposals, which can spam the governance system and off-chain interfaces.",
+      "suggested_fix": "Require a minimum token balance or deposit to create a proposal to deter spam."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 990,
+    "completion_tokens": 16761,
+    "total_tokens": 17751,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16442
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 862
+  },
+  "wall_s": 90.42755103111267,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 56,\n    \"end_line\": 56,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Voting weight is based on current token balance at vote time, allowing flash loans or token transfers between addresses to manipulate votes and inflate voting power.\",\n    \"suggested_fix\": \"Snapshot voting power at proposal creation or lock tokens during the voting period to prevent double voting and flash loan attacks.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 74,\n    \"end_line\": 74,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"A proposal passes with any yesVotes > noVotes, even with minimal participation. A single token holder can pass proposals if others do not vote.\",\n    \"suggested_fix\": \"Add a quorum requirement, such as a minimum percentage of total token supply participating, and/or a minimum yes vote threshold.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 37,\n    \"end_line\": 37,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Anyone holding a single token can create unlimited proposals, which can spam the governance system and off-chain interfaces.\",\n    \"suggested_fix\": \"Require a minimum token balance or deposit to create a proposal to deter spam.\"\n  }\n]"
+}

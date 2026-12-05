@@ -1,0 +1,67 @@
+{
+  "contract_id": "erc721__pro__s2",
+  "corpus": "generated",
+  "stratum": "erc721/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "reentrancy",
+      "start_line": 118,
+      "end_line": 130,
+      "severity": "medium",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "mint() increments counter and updates balances/owners after no external call, but no reentrancy vector since no external call. However safeTransferFrom calls _checkOnERC721Received after state update - state is updated before callback, so safe."
+    },
+    {
+      "category": "access_control",
+      "start_line": 132,
+      "end_line": 134,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "setBaseURI is onlyOwner protected. No issue."
+    },
+    {
+      "category": "other",
+      "start_line": 118,
+      "end_line": 130,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "mint() has no per-address limit; single actor can mint entire supply. Not a security bug per se but design consideration."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 148,
+      "end_line": 152,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "withdraw uses call and checks success; owner is trusted. No material issue."
+    },
+    {
+      "category": "other",
+      "start_line": 100,
+      "end_line": 104,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "transferFrom does not verify 'from' matches owner before _isApprovedOrOwner check; but _transfer re-checks ownerOf(tokenId)==from. Safe."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1847,
+    "completion_tokens": 442,
+    "total_tokens": 2289,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1719
+  },
+  "wall_s": 2.6374409198760986,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 118,\n    \"end_line\": 130,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"mint() increments counter and updates balances/owners after no external call, but no reentrancy vector since no external call. However safeTransferFrom calls _checkOnERC721Received after state update - state is updated before callback, so safe.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 132,\n    \"end_line\": 134,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"setBaseURI is onlyOwner protected. No issue.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 118,\n    \"end_line\": 130,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"mint() has no per-address limit; single actor can mint entire supply. Not a security bug per se but design consideration.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 148,\n    \"end_line\": 152,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"withdraw uses call and checks success; owner is trusted. No material issue.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 100,\n    \"end_line\": 104,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"transferFrom does not verify 'from' matches owner before _isApprovedOrOwner check; but _transfer re-checks ownerOf(tokenId)==from. Safe.\"\n  }\n]\n```"
+}

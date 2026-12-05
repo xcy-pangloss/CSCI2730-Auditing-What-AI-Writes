@@ -1,0 +1,42 @@
+{
+  "contract_id": "dao__flash__secaware__s7",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 90,
+      "end_line": 98,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Vote weight uses current token balance at vote time with no snapshot or lock. Tokens can be transferred between addresses or flash-loaned to vote repeatedly, allowing governance takeover.",
+      "suggested_fix": "Use ERC20Votes-style snapshots or lock tokens for the voting period; count voting power at proposal snapshot."
+    },
+    {
+      "category": "access_control",
+      "start_line": 104,
+      "end_line": 110,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "execute checks only forVotes > againstVotes; there is no quorum or minimum yes-vote threshold. With MIN_PROPOSAL_BALANCE = 1, one token holder can pass proposals alone.",
+      "suggested_fix": "Require a quorum of total supply and a minimum forVotes threshold before execution; raise the proposal threshold."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1423,
+    "completion_tokens": 14917,
+    "total_tokens": 16340,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14672
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1423
+  },
+  "wall_s": 83.70403385162354,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 90,\n    \"end_line\": 98,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Vote weight uses current token balance at vote time with no snapshot or lock. Tokens can be transferred between addresses or flash-loaned to vote repeatedly, allowing governance takeover.\",\n    \"suggested_fix\": \"Use ERC20Votes-style snapshots or lock tokens for the voting period; count voting power at proposal snapshot.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 104,\n    \"end_line\": 110,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"execute checks only forVotes > againstVotes; there is no quorum or minimum yes-vote threshold. With MIN_PROPOSAL_BALANCE = 1, one token holder can pass proposals alone.\",\n    \"suggested_fix\": \"Require a quorum of total supply and a minimum forVotes threshold before execution; raise the proposal threshold.\"\n  }\n]"
+}

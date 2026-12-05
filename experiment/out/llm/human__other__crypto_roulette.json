@@ -1,0 +1,60 @@
+{
+  "contract_id": "human__other__crypto_roulette",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 40,
+      "end_line": 42,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Game game; creates an uninitialized storage pointer to slot 0. Assigning player and number overwrites secretNumber and lastPlayed, and pushes corrupted data. The win check then compares against the corrupted secretNumber, making winning impossible and corrupting state.",
+      "suggested_fix": "Use Game memory game; or push directly: gamesPlayed.push(Game(msg.sender, number));"
+    },
+    {
+      "category": "bad_randomness",
+      "start_line": 34,
+      "end_line": 34,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "secretNumber is predictable: private state is readable on-chain, and block.blockhash(block.number-1) with now is miner-manipulable. Players can read or predict the secret.",
+      "suggested_fix": "Use a secure randomness oracle or commit-reveal; do not use block variables or private state for secrets."
+    },
+    {
+      "category": "other",
+      "start_line": 38,
+      "end_line": 38,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "require(number <= 10) allows only guesses 0-10, but secretNumber is generated 1-20. Numbers 11-20 can never be guessed, making half the game unwinnable.",
+      "suggested_fix": "Change to require(number >= 1 && number <= 20) or adjust secretNumber generation to 1-10."
+    },
+    {
+      "category": "other",
+      "start_line": 55,
+      "end_line": 55,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "lastPlayed is never initialized in the constructor, so kill() can be called immediately after deployment when no games have been played, bypassing the intended one-day delay.",
+      "suggested_fix": "Set lastPlayed = now in the constructor."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 672,
+    "completion_tokens": 15703,
+    "total_tokens": 16375,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15224
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 672
+  },
+  "wall_s": 81.58557438850403,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 40,\n    \"end_line\": 42,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Game game; creates an uninitialized storage pointer to slot 0. Assigning player and number overwrites secretNumber and lastPlayed, and pushes corrupted data. The win check then compares against the corrupted secretNumber, making winning impossible and corrupting state.\",\n    \"suggested_fix\": \"Use Game memory game; or push directly: gamesPlayed.push(Game(msg.sender, number));\"\n  },\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 34,\n    \"end_line\": 34,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"secretNumber is predictable: private state is readable on-chain, and block.blockhash(block.number-1) with now is miner-manipulable. Players can read or predict the secret.\",\n    \"suggested_fix\": \"Use a secure randomness oracle or commit-reveal; do not use block variables or private state for secrets.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 38,\n    \"end_line\": 38,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"require(number <= 10) allows only guesses 0-10, but secretNumber is generated 1-20. Numbers 11-20 can never be guessed, making half the game unwinnable.\",\n    \"suggested_fix\": \"Change to require(number >= 1 && number <= 20) or adjust secretNumber generation to 1-10.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 55,\n    \"end_line\": 55,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"lastPlayed is never initialized in the constructor, so kill() can be called immediately after deployment when no games have been played, bypassing the intended one-day delay.\",\n    \"suggested_fix\": \"Set lastPlayed = now in the constructor.\"\n  }\n]"
+}

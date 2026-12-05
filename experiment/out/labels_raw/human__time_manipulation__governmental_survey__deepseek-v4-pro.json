@@ -1,0 +1,67 @@
+{
+  "contract_id": "human__time_manipulation__governmental_survey",
+  "corpus": "human",
+  "stratum": "time_manipulation",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 30,
+      "end_line": 31,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "The contract uses send() without checking return values. If the lastInvestor or owner rejects the transfer, the state is still reset, causing loss of funds."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 30,
+      "end_line": 31,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "A malicious lastInvestor can reject the send() call, preventing resetInvestment from completing and locking the jackpot permanently."
+    },
+    {
+      "category": "access_control",
+      "start_line": 27,
+      "end_line": 31,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "resetInvestment can be called by anyone after the time lock, allowing any external party to trigger fund distribution and reset the game state."
+    },
+    {
+      "category": "time_manipulation",
+      "start_line": 27,
+      "end_line": 27,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The contract relies on block.timestamp for the investment reset condition. Miners can manipulate timestamps to trigger resetInvestment earlier than intended."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 31,
+      "end_line": 31,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The expression this.balance-1 ether can underflow if the contract balance is less than 1 ether, causing the transaction to revert and locking funds."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 649,
+    "completion_tokens": 448,
+    "total_tokens": 1097,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 393
+  },
+  "wall_s": 4.46935248374939,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 30,\n    \"end_line\": 31,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"The contract uses send() without checking return values. If the lastInvestor or owner rejects the transfer, the state is still reset, causing loss of funds.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 30,\n    \"end_line\": 31,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"A malicious lastInvestor can reject the send() call, preventing resetInvestment from completing and locking the jackpot permanently.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 27,\n    \"end_line\": 31,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"resetInvestment can be called by anyone after the time lock, allowing any external party to trigger fund distribution and reset the game state.\"\n  },\n  {\n    \"category\": \"time_manipulation\",\n    \"start_line\": 27,\n    \"end_line\": 27,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The contract relies on block.timestamp for the investment reset condition. Miners can manipulate timestamps to trigger resetInvestment earlier than intended.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 31,\n    \"end_line\": 31,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The expression this.balance-1 ether can underflow if the contract balance is less than 1 ether, causing the transaction to revert and locking funds.\"\n  }\n]\n```"
+}

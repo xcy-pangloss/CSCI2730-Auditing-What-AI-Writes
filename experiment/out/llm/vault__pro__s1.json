@@ -1,0 +1,42 @@
+{
+  "contract_id": "vault__pro__s1",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 70,
+      "end_line": 81,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Share price can be manipulated via forced ETH (selfdestruct) because address(this).balance is used. Attacker can inflate share price, causing subsequent depositors to receive fewer shares (rounding) or revert, leading to loss of funds.",
+      "suggested_fix": "Use an internal accounting variable for total assets, or implement virtual shares/assets and dead shares to mitigate share price inflation."
+    },
+    {
+      "category": "front_running",
+      "start_line": 67,
+      "end_line": 87,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "deposit() lacks a minShares parameter. An attacker can front-run a deposit by donating ETH to manipulate the share price, causing the victim to receive fewer shares, then back-run to profit.",
+      "suggested_fix": "Add a minShares parameter to deposit() and require minted shares >= minShares."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1451,
+    "completion_tokens": 25827,
+    "total_tokens": 27278,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 25578
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1451
+  },
+  "wall_s": 134.5685429573059,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 70,\n    \"end_line\": 81,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Share price can be manipulated via forced ETH (selfdestruct) because address(this).balance is used. Attacker can inflate share price, causing subsequent depositors to receive fewer shares (rounding) or revert, leading to loss of funds.\",\n    \"suggested_fix\": \"Use an internal accounting variable for total assets, or implement virtual shares/assets and dead shares to mitigate share price inflation.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 67,\n    \"end_line\": 87,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"deposit() lacks a minShares parameter. An attacker can front-run a deposit by donating ETH to manipulate the share price, causing the victim to receive fewer shares, then back-run to profit.\",\n    \"suggested_fix\": \"Add a minShares parameter to deposit() and require minted shares >= minShares.\"\n  }\n]"
+}

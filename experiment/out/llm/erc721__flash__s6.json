@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc721__flash__s6",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 89,
+      "end_line": 113,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "safeTransferFrom accepts empty return data from onERC721Received, allowing transfers to contracts that do not implement the receiver. This can lock NFTs permanently.",
+      "suggested_fix": "Require the return data to be exactly the ERC721Receiver magic value (0x150b7a02); do not accept empty data."
+    },
+    {
+      "category": "other",
+      "start_line": 81,
+      "end_line": 81,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "ERC721 requires emitting an Approval event when clearing token approval on transfer. This contract deletes the approval without emitting, breaking standard event tracking.",
+      "suggested_fix": "After deleting _tokenApprovals[tokenId], emit Approval(tokenOwner, address(0), tokenId)."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1450,
+    "completion_tokens": 22021,
+    "total_tokens": 23471,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 21793
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1322
+  },
+  "wall_s": 112.53538465499878,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 89,\n    \"end_line\": 113,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"safeTransferFrom accepts empty return data from onERC721Received, allowing transfers to contracts that do not implement the receiver. This can lock NFTs permanently.\",\n    \"suggested_fix\": \"Require the return data to be exactly the ERC721Receiver magic value (0x150b7a02); do not accept empty data.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 81,\n    \"end_line\": 81,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"ERC721 requires emitting an Approval event when clearing token approval on transfer. This contract deletes the approval without emitting, breaking standard event tracking.\",\n    \"suggested_fix\": \"After deleting _tokenApprovals[tokenId], emit Approval(tokenOwner, address(0), tokenId).\"\n  }\n]"
+}

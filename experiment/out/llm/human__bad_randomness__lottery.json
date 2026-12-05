@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__bad_randomness__lottery",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "bad_randomness",
+      "start_line": 38,
+      "end_line": 42,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "block.number is predictable and miner-influenceable. The outcome parity can be anticipated, allowing users to avoid losing or miners to manipulate inclusion, breaking the lottery's randomness.",
+      "suggested_fix": "Use a secure randomness source such as Chainlink VRF or a commit-reveal scheme; do not rely on block properties like block.number."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 691,
+    "completion_tokens": 12680,
+    "total_tokens": 13371,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 12555
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 563
+  },
+  "wall_s": 77.05651664733887,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 38,\n    \"end_line\": 42,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"block.number is predictable and miner-influenceable. The outcome parity can be anticipated, allowing users to avoid losing or miners to manipulate inclusion, breaking the lottery's randomness.\",\n    \"suggested_fix\": \"Use a secure randomness source such as Chainlink VRF or a commit-reveal scheme; do not rely on block properties like block.number.\"\n  }\n]"
+}

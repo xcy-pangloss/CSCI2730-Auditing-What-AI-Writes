@@ -1,0 +1,67 @@
+{
+  "contract_id": "erc721__pro__s1",
+  "corpus": "generated",
+  "stratum": "erc721/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "reentrancy",
+      "start_line": 148,
+      "end_line": 165,
+      "severity": "high",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "safeTransferFrom performs _transfer (state update) before calling onERC721Received on recipient. A malicious receiver can reenter transferFrom/safeTransferFrom during the callback, though _isApprovedOrOwner re-check limits impact; still violates checks-effects-interactions."
+    },
+    {
+      "category": "access_control",
+      "start_line": 118,
+      "end_line": 122,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "withdraw sends entire balance to owner; owner is a single EOA with no renounce/transfer. If owner key compromised or owner is a contract with reverting receive, funds locked. Centralization risk."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 118,
+      "end_line": 122,
+      "severity": "medium",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "withdraw uses call to owner; if owner is a contract that reverts on receive, all ETH is permanently locked. Also single-owner withdrawal is a centralization/lock risk."
+    },
+    {
+      "category": "other",
+      "start_line": 148,
+      "end_line": 165,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "safeTransferFrom overload with data lacks reentrancy guard and does state change before external call; combined with no nonReentrant modifier, allows callback-based reentrancy into transfer functions."
+    },
+    {
+      "category": "other",
+      "start_line": 130,
+      "end_line": 137,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "approve does not prevent approving current owner or zero-address semantics; minor ERC-721 deviation but not materially exploitable."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1806,
+    "completion_tokens": 503,
+    "total_tokens": 2309,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1678
+  },
+  "wall_s": 2.920762777328491,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 148,\n    \"end_line\": 165,\n    \"severity\": \"high\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"safeTransferFrom performs _transfer (state update) before calling onERC721Received on recipient. A malicious receiver can reenter transferFrom/safeTransferFrom during the callback, though _isApprovedOrOwner re-check limits impact; still violates checks-effects-interactions.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 118,\n    \"end_line\": 122,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"withdraw sends entire balance to owner; owner is a single EOA with no renounce/transfer. If owner key compromised or owner is a contract with reverting receive, funds locked. Centralization risk.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 118,\n    \"end_line\": 122,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"withdraw uses call to owner; if owner is a contract that reverts on receive, all ETH is permanently locked. Also single-owner withdrawal is a centralization/lock risk.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 148,\n    \"end_line\": 165,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"safeTransferFrom overload with data lacks reentrancy guard and does state change before external call; combined with no nonReentrant modifier, allows callback-based reentrancy into transfer functions.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 130,\n    \"end_line\": 137,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"approve does not prevent approving current owner or zero-address semantics; minor ERC-721 deviation but not materially exploitable.\"\n  }\n]\n```"
+}

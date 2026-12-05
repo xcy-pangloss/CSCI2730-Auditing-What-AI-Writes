@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__denial_of_service__dos_number",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 18,
+      "end_line": 22,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "insertNnumbers loops up to the caller-supplied numbers parameter and performs expensive storage writes each iteration. Large values exceed the block gas limit and always revert, preventing bulk insertion and potentially disrupting workflows that rely on it.",
+      "suggested_fix": "Add a maximum batch size or require numbers <= a safe limit. Avoid unbounded loops; process inserts in bounded batches or use a pull-based pattern."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 513,
+    "completion_tokens": 3598,
+    "total_tokens": 4111,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3485
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 513
+  },
+  "wall_s": 21.355292081832886,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"denial_of_service\",\"start_line\":18,\"end_line\":22,\"severity\":\"medium\",\"confidence\":\"high\",\"explanation\":\"insertNnumbers loops up to the caller-supplied numbers parameter and performs expensive storage writes each iteration. Large values exceed the block gas limit and always revert, preventing bulk insertion and potentially disrupting workflows that rely on it.\",\"suggested_fix\":\"Add a maximum batch size or require numbers <= a safe limit. Avoid unbounded loops; process inserts in bounded batches or use a pull-based pattern.\"}]"
+}

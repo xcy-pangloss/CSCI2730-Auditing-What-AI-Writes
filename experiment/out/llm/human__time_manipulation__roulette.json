@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__time_manipulation__roulette",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "time_manipulation",
+      "start_line": 18,
+      "end_line": 21,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Winner is chosen by block.timestamp modulo 15. A miner can select a timestamp that satisfies the condition, play with 10 ether, and drain the contract balance.",
+      "suggested_fix": "Do not use block.timestamp for randomness or payouts. Use a secure randomness source such as Chainlink VRF or commit-reveal."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 423,
+    "completion_tokens": 1881,
+    "total_tokens": 2304,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1777
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 295
+  },
+  "wall_s": 11.180759191513062,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"time_manipulation\",\"start_line\":18,\"end_line\":21,\"severity\":\"high\",\"confidence\":\"high\",\"explanation\":\"Winner is chosen by block.timestamp modulo 15. A miner can select a timestamp that satisfies the condition, play with 10 ether, and drain the contract balance.\",\"suggested_fix\":\"Do not use block.timestamp for randomness or payouts. Use a secure randomness source such as Chainlink VRF or commit-reveal.\"}]"
+}

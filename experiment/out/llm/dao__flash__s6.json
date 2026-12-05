@@ -1,0 +1,51 @@
+{
+  "contract_id": "dao__flash__s6",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 68,
+      "end_line": 76,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Voting weight is taken from the current token balance at vote time. A holder can transfer tokens to multiple addresses or use flash loans, so the same tokens can vote repeatedly and manipulate outcomes.",
+      "suggested_fix": "Snapshot voter balances at proposal creation using ERC20Snapshot/checkpoints, or lock tokens during voting."
+    },
+    {
+      "category": "other",
+      "start_line": 86,
+      "end_line": 86,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Execution only requires yesVotes > noVotes; there is no quorum or minimum yes-vote threshold. A single token holder can create a proposal, vote yes, and execute it alone.",
+      "suggested_fix": "Require a quorum based on total supply and a minimum yes-vote threshold before execution."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 68,
+      "end_line": 71,
+      "severity": "medium",
+      "confidence": "medium",
+      "explanation": "The external token.balanceOf call happens before hasVoted is set. A malicious token could reenter vote and register multiple ballots for the same address, inflating counts.",
+      "suggested_fix": "Set hasVoted before the external call or add a reentrancy guard; use a trusted token."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1134,
+    "completion_tokens": 23360,
+    "total_tokens": 24494,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 23008
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1006
+  },
+  "wall_s": 130.65041708946228,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 68,\n    \"end_line\": 76,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Voting weight is taken from the current token balance at vote time. A holder can transfer tokens to multiple addresses or use flash loans, so the same tokens can vote repeatedly and manipulate outcomes.\",\n    \"suggested_fix\": \"Snapshot voter balances at proposal creation using ERC20Snapshot/checkpoints, or lock tokens during voting.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 86,\n    \"end_line\": 86,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Execution only requires yesVotes > noVotes; there is no quorum or minimum yes-vote threshold. A single token holder can create a proposal, vote yes, and execute it alone.\",\n    \"suggested_fix\": \"Require a quorum based on total supply and a minimum yes-vote threshold before execution.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 68,\n    \"end_line\": 71,\n    \"severity\": \"medium\",\n    \"confidence\": \"medium\",\n    \"explanation\": \"The external token.balanceOf call happens before hasVoted is set. A malicious token could reenter vote and register multiple ballots for the same address, inflating counts.\",\n    \"suggested_fix\": \"Set hasVoted before the external call or add a reentrancy guard; use a trusted token.\"\n  }\n]"
+}

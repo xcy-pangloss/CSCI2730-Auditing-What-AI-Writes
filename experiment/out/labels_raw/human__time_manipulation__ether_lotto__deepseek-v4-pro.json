@@ -1,0 +1,31 @@
+{
+  "contract_id": "human__time_manipulation__ether_lotto",
+  "corpus": "human",
+  "stratum": "time_manipulation",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "bad_randomness",
+      "start_line": 43,
+      "end_line": 43,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "The winning condition uses block.timestamp, which miners can manipulate within a range. A miner can choose a timestamp that makes the hash even, guaranteeing a win and draining the pot."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 747,
+    "completion_tokens": 102,
+    "total_tokens": 849,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 491
+  },
+  "wall_s": 1.9714019298553467,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 43,\n    \"end_line\": 43,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"The winning condition uses block.timestamp, which miners can manipulate within a range. A miner can choose a timestamp that makes the hash even, guaranteeing a win and draining the pot.\"\n  }\n]\n```"
+}

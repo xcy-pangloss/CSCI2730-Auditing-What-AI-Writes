@@ -1,0 +1,51 @@
+{
+  "contract_id": "escrow__pro__s2",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 112,
+      "end_line": 112,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "depositTime is declared immutable but assigned in deposit(); Solidity forbids writing to immutable variables outside the constructor, so the contract will not compile.",
+      "suggested_fix": "Remove immutable from depositTime so it can be set in deposit(), or set it in the constructor if the window should start at deployment."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 187,
+      "end_line": 189,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "openDispute requires deliveryConfirmed == false. Once seller calls confirmDelivery (even falsely or after 30 days), buyer cannot open a dispute; requestRefund is also blocked, so funds can be locked with no arbiter recourse.",
+      "suggested_fix": "Allow openDispute and resolveDispute after deliveryConfirmed, or add a timeout/claim mechanism for either party."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 154,
+      "end_line": 155,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "releaseFunds uses a direct call to seller and requires success. If seller is a contract that reverts on receive, release is impossible; combined with deliveryConfirmed blocking disputes, funds can be locked.",
+      "suggested_fix": "Use a pull-payment pattern (seller withdraws funds) or allow alternative withdrawal to avoid reverting-recipient DoS."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 2262,
+    "completion_tokens": 21313,
+    "total_tokens": 23575,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 20940
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2134
+  },
+  "wall_s": 113.16036224365234,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 112,\n    \"end_line\": 112,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"depositTime is declared immutable but assigned in deposit(); Solidity forbids writing to immutable variables outside the constructor, so the contract will not compile.\",\n    \"suggested_fix\": \"Remove immutable from depositTime so it can be set in deposit(), or set it in the constructor if the window should start at deployment.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 187,\n    \"end_line\": 189,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"openDispute requires deliveryConfirmed == false. Once seller calls confirmDelivery (even falsely or after 30 days), buyer cannot open a dispute; requestRefund is also blocked, so funds can be locked with no arbiter recourse.\",\n    \"suggested_fix\": \"Allow openDispute and resolveDispute after deliveryConfirmed, or add a timeout/claim mechanism for either party.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 154,\n    \"end_line\": 155,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"releaseFunds uses a direct call to seller and requires success. If seller is a contract that reverts on receive, release is impossible; combined with deliveryConfirmed blocking disputes, funds can be locked.\",\n    \"suggested_fix\": \"Use a pull-payment pattern (seller withdraws funds) or allow alternative withdrawal to avoid reverting-recipient DoS.\"\n  }\n]"
+}

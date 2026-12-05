@@ -1,0 +1,60 @@
+{
+  "contract_id": "escrow__flash__s5",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 65,
+      "end_line": 69,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Seller can call confirmDelivery immediately after deposit, moving to DELIVERED without buyer consent. Buyer cannot refund or raise dispute in DELIVERED, so funds can be permanently locked by a malicious seller.",
+      "suggested_fix": "Restrict confirmDelivery to buyer, or require buyer confirmation and allow buyer to dispute after seller marks delivered."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 71,
+      "end_line": 78,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "After delivery is confirmed, only buyer can release and there is no timeout or dispute path. A malicious or unresponsive buyer can refuse to release, locking the seller's payment indefinitely.",
+      "suggested_fix": "Add a timeout after DELIVERED allowing seller to claim or arbiter to resolve; or allow seller to raise dispute."
+    },
+    {
+      "category": "front_running",
+      "start_line": 90,
+      "end_line": 94,
+      "severity": "medium",
+      "confidence": "medium",
+      "explanation": "raiseDispute has no time restriction. Seller can front-run buyer's refund after the delivery deadline by calling raiseDispute, moving to DISPUTED and forcing arbitration. This blocks the buyer's unconditional refund.",
+      "suggested_fix": "Disallow seller disputes after the delivery deadline, or allow buyer refund after timeout regardless of dispute."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 75,
+      "end_line": 75,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "External calls to seller in release and buyer in refund use .call and require success. If either recipient is a contract that rejects ETH, the transfer reverts and funds remain locked. ResolveDispute has similar risk.",
+      "suggested_fix": "Use pull-payment withdrawals, or let recipients provide an alternate receiving address."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1210,
+    "completion_tokens": 19281,
+    "total_tokens": 20491,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18799
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1210
+  },
+  "wall_s": 109.93899488449097,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 65,\n    \"end_line\": 69,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Seller can call confirmDelivery immediately after deposit, moving to DELIVERED without buyer consent. Buyer cannot refund or raise dispute in DELIVERED, so funds can be permanently locked by a malicious seller.\",\n    \"suggested_fix\": \"Restrict confirmDelivery to buyer, or require buyer confirmation and allow buyer to dispute after seller marks delivered.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 71,\n    \"end_line\": 78,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"After delivery is confirmed, only buyer can release and there is no timeout or dispute path. A malicious or unresponsive buyer can refuse to release, locking the seller's payment indefinitely.\",\n    \"suggested_fix\": \"Add a timeout after DELIVERED allowing seller to claim or arbiter to resolve; or allow seller to raise dispute.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 90,\n    \"end_line\": 94,\n    \"severity\": \"medium\",\n    \"confidence\": \"medium\",\n    \"explanation\": \"raiseDispute has no time restriction. Seller can front-run buyer's refund after the delivery deadline by calling raiseDispute, moving to DISPUTED and forcing arbitration. This blocks the buyer's unconditional refund.\",\n    \"suggested_fix\": \"Disallow seller disputes after the delivery deadline, or allow buyer refund after timeout regardless of dispute.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 75,\n    \"end_line\": 75,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"External calls to seller in release and buyer in refund use .call and require success. If either recipient is a contract that rejects ETH, the transfer reverts and funds remain locked. ResolveDispute has similar risk.\",\n    \"suggested_fix\": \"Use pull-payment withdrawals, or let recipients provide an alternate receiving address.\"\n  }\n]"
+}

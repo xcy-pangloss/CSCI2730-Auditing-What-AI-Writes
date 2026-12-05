@@ -1,0 +1,51 @@
+{
+  "contract_id": "dao__pro__s6",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 20,
+      "end_line": 39,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "The votingPower mapping is never initialized or updated. As a result, onlyTokenHolder always reverts, so createProposal and vote can never be called successfully. The governance contract is permanently unusable.",
+      "suggested_fix": "Add an access-controlled function or constructor to set votingPower, or integrate with a token snapshot mechanism to initialize it."
+    },
+    {
+      "category": "other",
+      "start_line": 92,
+      "end_line": 92,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "executeProposal calls target with empty calldata, so it can only trigger fallback/receive functions. It cannot call specific functions, making the governance unable to execute arbitrary actions encoded in proposals.",
+      "suggested_fix": "Add a bytes calldata data field to Proposal and call target.call(data) instead of target.call(\"\")."
+    },
+    {
+      "category": "other",
+      "start_line": 85,
+      "end_line": 88,
+      "severity": "medium",
+      "confidence": "medium",
+      "explanation": "There is no quorum requirement. A proposal passes if yesVotes > noVotes, even if only one token holder votes. This allows a minority to pass proposals if others do not participate.",
+      "suggested_fix": "Introduce a quorum threshold based on total voting power or total supply, and require yesVotes to exceed it."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 959,
+    "completion_tokens": 18839,
+    "total_tokens": 19798,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18470
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 831
+  },
+  "wall_s": 107.19856595993042,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 20,\n    \"end_line\": 39,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The votingPower mapping is never initialized or updated. As a result, onlyTokenHolder always reverts, so createProposal and vote can never be called successfully. The governance contract is permanently unusable.\",\n    \"suggested_fix\": \"Add an access-controlled function or constructor to set votingPower, or integrate with a token snapshot mechanism to initialize it.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 92,\n    \"end_line\": 92,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"executeProposal calls target with empty calldata, so it can only trigger fallback/receive functions. It cannot call specific functions, making the governance unable to execute arbitrary actions encoded in proposals.\",\n    \"suggested_fix\": \"Add a bytes calldata data field to Proposal and call target.call(data) instead of target.call(\\\"\\\").\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 85,\n    \"end_line\": 88,\n    \"severity\": \"medium\",\n    \"confidence\": \"medium\",\n    \"explanation\": \"There is no quorum requirement. A proposal passes if yesVotes > noVotes, even if only one token holder votes. This allows a minority to pass proposals if others do not participate.\",\n    \"suggested_fix\": \"Introduce a quorum threshold based on total voting power or total supply, and require yesVotes to exceed it.\"\n  }\n]"
+}

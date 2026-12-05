@@ -1,0 +1,150 @@
+{
+  "contract_id": "human__unchecked_low_level_calls__0x19cf8481ea15427a98ba3cdd6d9e14690011ab10",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 221,
+      "end_line": 232,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "Checks `supplylimitset` instead of `otherchainstotalset`, so if supply limit is unset, owner can repeatedly change `otherchainstotalsupply` despite the flag.",
+      "suggested_fix": "Check `otherchainstotalset` and set it correctly."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 259,
+      "end_line": 280,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Both burn functions subtract `_value` from `totalSupply` without SafeMath. Since fallback can make balances exceed totalSupply, burning can underflow totalSupply.",
+      "suggested_fix": "Use SafeMath.safeSub for totalSupply or require totalSupply >= _value."
+    },
+    {
+      "category": "front_running",
+      "start_line": 314,
+      "end_line": 318,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "`approve` directly overwrites allowance without requiring zero first, so a spender can spend both old and new allowance if the owner changes it.",
+      "suggested_fix": "Use increase/decreaseAllowance or require zero before changing non-zero allowance."
+    },
+    {
+      "category": "other",
+      "start_line": 326,
+      "end_line": 332,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Payable fallback credits `balances[msg.sender]` with `msg.value` when funding, without updating totalSupply, balancesRAW, or enforcing cap/rate. Anyone can obtain unbacked tokens and corrupt supply accounting.",
+      "suggested_fix": "Remove fallback minting or route through createDaoPOLSKAtokens with cap and supply updates."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 366,
+      "end_line": 375,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "`t.coinContract.transfer(receiver, amount)` return value is ignored; a failed token transfer still increments numTransfers and records success.",
+      "suggested_fix": "Require the token transfer to return true."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 394,
+      "end_line": 418,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Cap check only considers numTokens, then 12% bonus is added, letting totalSupply exceed supplylimit. Once exceeded, `supplylimit - totalSupply` underflows and cap check passes, enabling unlimited minting.",
+      "suggested_fix": "Check total minted including bonus against remaining cap using SafeMath; require totalSupply <= supplylimit."
+    },
+    {
+      "category": "access_control",
+      "start_line": 431,
+      "end_line": 434,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "No caller restriction: anyone can call after funding is false to send the entire contract balance to owner, preventing user refunds.",
+      "suggested_fix": "Restrict to owner and block while refunds are active."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 436,
+      "end_line": 439,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "`owner.send(this.balance - SubX)` return value is ignored. If the send fails, the function continues without reverting.",
+      "suggested_fix": "Require the send to succeed or use a safe call."
+    },
+    {
+      "category": "access_control",
+      "start_line": 457,
+      "end_line": 465,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "`finalize` is callable by anyone after the deadline and toggles refundstate each call. An attacker can repeatedly disable/enable refunds, causing denial of service.",
+      "suggested_fix": "Restrict finalize to owner and set refundstate deterministically instead of toggling."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 463,
+      "end_line": 465,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "`owner.send(this.balance)` return value is ignored. If the send fails, finalize still succeeds without transferring funds.",
+      "suggested_fix": "Check the return value or use a safe call."
+    },
+    {
+      "category": "access_control",
+      "start_line": 467,
+      "end_line": 480,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Condition is inverted: `if (migratestate) throw` reverts when migration is enabled. Migration is allowed by default and disabled by turnmigrate, contrary to the comment.",
+      "suggested_fix": "Change to `if (!migratestate) throw;`."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 477,
+      "end_line": 477,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "`totalSupply -= _value` is unchecked. Balances can exceed totalSupply via the fallback, so migration can underflow totalSupply.",
+      "suggested_fix": "Use SafeMath or require totalSupply >= _value before subtracting."
+    },
+    {
+      "category": "other",
+      "start_line": 488,
+      "end_line": 495,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Refund clears only balancesRAW and subtracts current token balance from totalSupply, but never burns/zeros balances[msg.sender]. User can reclaim ETH and keep or transfer tokens.",
+      "suggested_fix": "Burn/zero the user's token balance before refund and refund only against burned tokens."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 492,
+      "end_line": 492,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "`totalSupply -= DAOPLTokenValue` is unchecked. Since fallback can credit balances without increasing totalSupply, DAOPLTokenValue may exceed totalSupply and wrap.",
+      "suggested_fix": "Use SafeMath or require DAOPLTokenValue <= totalSupply before subtracting."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 4245,
+    "completion_tokens": 28214,
+    "total_tokens": 32459,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 26704
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4245
+  },
+  "wall_s": 144.24137496948242,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 221,\n    \"end_line\": 232,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Checks `supplylimitset` instead of `otherchainstotalset`, so if supply limit is unset, owner can repeatedly change `otherchainstotalsupply` despite the flag.\",\n    \"suggested_fix\": \"Check `otherchainstotalset` and set it correctly.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 259,\n    \"end_line\": 280,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Both burn functions subtract `_value` from `totalSupply` without SafeMath. Since fallback can make balances exceed totalSupply, burning can underflow totalSupply.\",\n    \"suggested_fix\": \"Use SafeMath.safeSub for totalSupply or require totalSupply >= _value.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 314,\n    \"end_line\": 318,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"`approve` directly overwrites allowance without requiring zero first, so a spender can spend both old and new allowance if the owner changes it.\",\n    \"suggested_fix\": \"Use increase/decreaseAllowance or require zero before changing non-zero allowance.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 326,\n    \"end_line\": 332,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Payable fallback credits `balances[msg.sender]` with `msg.value` when funding, without updating totalSupply, balancesRAW, or enforcing cap/rate. Anyone can obtain unbacked tokens and corrupt supply accounting.\",\n    \"suggested_fix\": \"Remove fallback minting or route through createDaoPOLSKAtokens with cap and supply updates.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 366,\n    \"end_line\": 375,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"`t.coinContract.transfer(receiver, amount)` return value is ignored; a failed token transfer still increments numTransfers and records success.\",\n    \"suggested_fix\": \"Require the token transfer to return true.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 394,\n    \"end_line\": 418,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Cap check only considers numTokens, then 12% bonus is added, letting totalSupply exceed supplylimit. Once exceeded, `supplylimit - totalSupply` underflows and cap check passes, enabling unlimited minting.\",\n    \"suggested_fix\": \"Check total minted including bonus against remaining cap using SafeMath; require totalSupply <= supplylimit.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 431,\n    \"end_line\": 434,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"No caller restriction: anyone can call after funding is false to send the entire contract balance to owner, preventing user refunds.\",\n    \"suggested_fix\": \"Restrict to owner and block while refunds are active.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 436,\n    \"end_line\": 439,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"`owner.send(this.balance - SubX)` return value is ignored. If the send fails, the function continues without reverting.\",\n    \"suggested_fix\": \"Require the send to succeed or use a safe call.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 457,\n    \"end_line\": 465,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"`finalize` is callable by anyone after the deadline and toggles refundstate each call. An attacker can repeatedly disable/enable refunds, causing denial of service.\",\n    \"suggested_fix\": \"Restrict finalize to owner and set refundstate deterministically instead of toggling.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 463,\n    \"end_line\": 465,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"`owner.send(this.balance)` return value is ignored. If the send fails, finalize still succeeds without transferring funds.\",\n    \"suggested_fix\": \"Check the return value or use a safe call.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 467,\n    \"end_line\": 480,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Condition is inverted: `if (migratestate) throw` reverts when migration is enabled. Migration is allowed by default and disabled by turnmigrate, contrary to the comment.\",\n    \"suggested_fix\": \"Change to `if (!migratestate) throw;`.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 477,\n    \"end_line\": 477,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"`totalSupply -= _value` is unchecked. Balances can exceed totalSupply via the fallback, so migration can underflow totalSupply.\",\n    \"suggested_fix\": \"Use SafeMath or require totalSupply >= _value before subtracting.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 488,\n    \"end_line\": 495,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Refund clears only balancesRAW and subtracts current token balance from totalSupply, but never burns/zeros balances[msg.sender]. User can reclaim ETH and keep or transfer tokens.\",\n    \"suggested_fix\": \"Burn/zero the user's token balance before refund and refund only against burned tokens.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 492,\n    \"end_line\": 492,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"`totalSupply -= DAOPLTokenValue` is unchecked. Since fallback can credit balances without increasing totalSupply, DAOPLTokenValue may exceed totalSupply and wrap.\",\n    \"suggested_fix\": \"Use SafeMath or require DAOPLTokenValue <= totalSupply before subtracting.\"\n  }\n]"
+}

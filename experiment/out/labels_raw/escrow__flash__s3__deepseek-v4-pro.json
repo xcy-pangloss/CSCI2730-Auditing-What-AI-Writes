@@ -1,0 +1,112 @@
+{
+  "contract_id": "escrow__flash__s3",
+  "corpus": "generated",
+  "stratum": "escrow/flash",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "reentrancy",
+      "start_line": 68,
+      "end_line": 74,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "State is updated to Completed and amount zeroed before the external call to seller, so reentrancy cannot re-enter release or resolveDispute. No reentrancy vulnerability exists."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 71,
+      "end_line": 73,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Low-level call return value is checked and reverts on failure. No unchecked return value issue."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 81,
+      "end_line": 83,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Low-level call return value is checked and reverts on failure. No unchecked return value issue."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 96,
+      "end_line": 98,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Low-level call return value is checked and reverts on failure. No unchecked return value issue."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 71,
+      "end_line": 73,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If seller is a contract that rejects ETH, release() will always revert, locking funds. Buyer can still use dispute resolution if within delivery period, but after that funds may be stuck."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 81,
+      "end_line": 83,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If buyer is a contract that rejects ETH, refund() will always revert, locking funds. Arbiter can resolve dispute to seller, but buyer cannot recover funds."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 96,
+      "end_line": 98,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If arbiter resolves to a recipient contract that rejects ETH, the transaction reverts and funds remain locked in Disputed state with no alternative resolution path."
+    },
+    {
+      "category": "access_control",
+      "start_line": 88,
+      "end_line": 91,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "raiseDispute allows either buyer or seller to raise a dispute, which is intended. No unauthorized access."
+    },
+    {
+      "category": "time_manipulation",
+      "start_line": 64,
+      "end_line": 66,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Uses block.timestamp for delivery period. Miners can manipulate timestamp slightly, but 30-day window makes this impractical for meaningful attack."
+    },
+    {
+      "category": "time_manipulation",
+      "start_line": 78,
+      "end_line": 80,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "Uses block.timestamp for refund eligibility. Same as above, 30-day window makes timestamp manipulation impractical."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1261,
+    "completion_tokens": 880,
+    "total_tokens": 2141,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1005
+  },
+  "wall_s": 8.17711329460144,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 68,\n    \"end_line\": 74,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"State is updated to Completed and amount zeroed before the external call to seller, so reentrancy cannot re-enter release or resolveDispute. No reentrancy vulnerability exists.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 71,\n    \"end_line\": 73,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Low-level call return value is checked and reverts on failure. No unchecked return value issue.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 81,\n    \"end_line\": 83,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Low-level call return value is checked and reverts on failure. No unchecked return value issue.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 96,\n    \"end_line\": 98,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Low-level call return value is checked and reverts on failure. No unchecked return value issue.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 71,\n    \"end_line\": 73,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If seller is a contract that rejects ETH, release() will always revert, locking funds. Buyer can still use dispute resolution if within delivery period, but after that funds may be stuck.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 81,\n    \"end_line\": 83,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If buyer is a contract that rejects ETH, refund() will always revert, locking funds. Arbiter can resolve dispute to seller, but buyer cannot recover funds.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 96,\n    \"end_line\": 98,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If arbiter resolves to a recipient contract that rejects ETH, the transaction reverts and funds remain locked in Disputed state with no alternative resolution path.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 88,\n    \"end_line\": 91,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"raiseDispute allows either buyer or seller to raise a dispute, which is intended. No unauthorized access.\"\n  },\n  {\n    \"category\": \"time_manipulation\",\n    \"start_line\": 64,\n    \"end_line\": 66,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Uses block.timestamp for delivery period. Miners can manipulate timestamp slightly, but 30-day window makes this impractical for meaningful attack.\"\n  },\n  {\n    \"category\": \"time_manipulation\",\n    \"start_line\": 78,\n    \"end_line\": 80,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"Uses block.timestamp for refund eligibility. Same as above, 30-day window makes timestamp manipulation impractical.\"\n  }\n]\n```"
+}

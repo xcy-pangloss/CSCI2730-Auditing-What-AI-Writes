@@ -1,0 +1,60 @@
+{
+  "contract_id": "erc721__flash__s3",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 106,
+      "end_line": 112,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "safeTransferFrom merely calls transferFrom and never invokes onERC721Received for contract recipients. NFTs sent to contracts that cannot handle ERC721 can be permanently locked.",
+      "suggested_fix": "When to is a contract, call onERC721Received with the token data and require the expected selector; otherwise revert."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 130,
+      "end_line": 133,
+      "severity": "medium",
+      "confidence": "medium",
+      "explanation": "withdraw makes an external call to owner before returning. If owner is a contract, it can reenter mint and withdraw to mint tokens without net payment, up to MAX_SUPPLY.",
+      "suggested_fix": "Add a nonReentrant guard to withdraw, or use a pull-payment pattern and avoid calls that can interact with mint during withdrawal."
+    },
+    {
+      "category": "other",
+      "start_line": 114,
+      "end_line": 116,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "mint only checks msg.value >= MINT_PRICE and never refunds the excess. Users who overpay lose the extra ETH to the contract owner.",
+      "suggested_fix": "Require msg.value == MINT_PRICE, or refund msg.value - MINT_PRICE after updating state."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 130,
+      "end_line": 132,
+      "severity": "low",
+      "confidence": "medium",
+      "explanation": "withdraw sends all ETH to the fixed owner address. If owner is a contract that rejects Ether, withdrawal always reverts and mint proceeds are locked with no alternative recipient.",
+      "suggested_fix": "Allow the owner to specify a payable recipient or use a pull-payment pattern so failed transfers do not lock funds."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1391,
+    "completion_tokens": 14328,
+    "total_tokens": 15719,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 13855
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1263
+  },
+  "wall_s": 79.56744742393494,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 106,\n    \"end_line\": 112,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"safeTransferFrom merely calls transferFrom and never invokes onERC721Received for contract recipients. NFTs sent to contracts that cannot handle ERC721 can be permanently locked.\",\n    \"suggested_fix\": \"When to is a contract, call onERC721Received with the token data and require the expected selector; otherwise revert.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 130,\n    \"end_line\": 133,\n    \"severity\": \"medium\",\n    \"confidence\": \"medium\",\n    \"explanation\": \"withdraw makes an external call to owner before returning. If owner is a contract, it can reenter mint and withdraw to mint tokens without net payment, up to MAX_SUPPLY.\",\n    \"suggested_fix\": \"Add a nonReentrant guard to withdraw, or use a pull-payment pattern and avoid calls that can interact with mint during withdrawal.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 114,\n    \"end_line\": 116,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"mint only checks msg.value >= MINT_PRICE and never refunds the excess. Users who overpay lose the extra ETH to the contract owner.\",\n    \"suggested_fix\": \"Require msg.value == MINT_PRICE, or refund msg.value - MINT_PRICE after updating state.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 130,\n    \"end_line\": 132,\n    \"severity\": \"low\",\n    \"confidence\": \"medium\",\n    \"explanation\": \"withdraw sends all ETH to the fixed owner address. If owner is a contract that rejects Ether, withdrawal always reverts and mint proceeds are locked with no alternative recipient.\",\n    \"suggested_fix\": \"Allow the owner to specify a payable recipient or use a pull-payment pattern so failed transfers do not lock funds.\"\n  }\n]"
+}

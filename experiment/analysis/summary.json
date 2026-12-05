@@ -1,0 +1,470 @@
+{
+  "labeled": {
+    "generated": 30,
+    "human": 20
+  },
+  "labels_total": 170,
+  "labels_material": 136,
+  "configs": {
+    "static": {
+      "tp": 19,
+      "fp": 13,
+      "fn": 117,
+      "precision": 0.5938,
+      "recall": 0.1397,
+      "f1": 0.2262
+    },
+    "llm": {
+      "tp": 39,
+      "fp": 64,
+      "fn": 97,
+      "precision": 0.3786,
+      "recall": 0.2868,
+      "f1": 0.3264
+    },
+    "hybrid": {
+      "tp": 44,
+      "fp": 66,
+      "fn": 92,
+      "precision": 0.4,
+      "recall": 0.3235,
+      "f1": 0.3577
+    }
+  },
+  "by_corpus": {
+    "generated": {
+      "static": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 91,
+        "precision": 0.8,
+        "recall": 0.0421,
+        "f1": 0.08
+      },
+      "llm": {
+        "tp": 13,
+        "fp": 43,
+        "fn": 82,
+        "precision": 0.2321,
+        "recall": 0.1368,
+        "f1": 0.1722
+      },
+      "hybrid": {
+        "tp": 16,
+        "fp": 38,
+        "fn": 79,
+        "precision": 0.2963,
+        "recall": 0.1684,
+        "f1": 0.2148
+      }
+    },
+    "human": {
+      "static": {
+        "tp": 15,
+        "fp": 12,
+        "fn": 26,
+        "precision": 0.5556,
+        "recall": 0.3659,
+        "f1": 0.4412
+      },
+      "llm": {
+        "tp": 26,
+        "fp": 21,
+        "fn": 15,
+        "precision": 0.5532,
+        "recall": 0.6341,
+        "f1": 0.5909
+      },
+      "hybrid": {
+        "tp": 28,
+        "fp": 28,
+        "fn": 13,
+        "precision": 0.5,
+        "recall": 0.6829,
+        "f1": 0.5773
+      }
+    }
+  },
+  "categories": {
+    "static": {
+      "reentrancy": {
+        "tp": 2,
+        "fn": 12,
+        "coverage": 0.1429
+      },
+      "access_control": {
+        "tp": 2,
+        "fn": 28,
+        "coverage": 0.0667
+      },
+      "arithmetic": {
+        "tp": 5,
+        "fn": 14,
+        "coverage": 0.2632
+      },
+      "unchecked_call": {
+        "tp": 4,
+        "fn": 13,
+        "coverage": 0.2353
+      },
+      "denial_of_service": {
+        "tp": 0,
+        "fn": 25,
+        "coverage": 0.0
+      },
+      "bad_randomness": {
+        "tp": 4,
+        "fn": 2,
+        "coverage": 0.6667
+      },
+      "front_running": {
+        "tp": 0,
+        "fn": 9,
+        "coverage": 0.0
+      },
+      "time_manipulation": {
+        "tp": 0,
+        "fn": 1,
+        "coverage": 0.0
+      },
+      "delegatecall": {
+        "tp": 1,
+        "fn": 0,
+        "coverage": 1.0
+      },
+      "other": {
+        "tp": 1,
+        "fn": 13,
+        "coverage": 0.0714
+      }
+    },
+    "llm": {
+      "reentrancy": {
+        "tp": 2,
+        "fn": 12,
+        "coverage": 0.1429
+      },
+      "access_control": {
+        "tp": 7,
+        "fn": 23,
+        "coverage": 0.2333
+      },
+      "arithmetic": {
+        "tp": 5,
+        "fn": 14,
+        "coverage": 0.2632
+      },
+      "unchecked_call": {
+        "tp": 4,
+        "fn": 13,
+        "coverage": 0.2353
+      },
+      "denial_of_service": {
+        "tp": 6,
+        "fn": 19,
+        "coverage": 0.24
+      },
+      "bad_randomness": {
+        "tp": 4,
+        "fn": 2,
+        "coverage": 0.6667
+      },
+      "front_running": {
+        "tp": 3,
+        "fn": 6,
+        "coverage": 0.3333
+      },
+      "time_manipulation": {
+        "tp": 1,
+        "fn": 0,
+        "coverage": 1.0
+      },
+      "delegatecall": {
+        "tp": 1,
+        "fn": 0,
+        "coverage": 1.0
+      },
+      "other": {
+        "tp": 6,
+        "fn": 8,
+        "coverage": 0.4286
+      }
+    },
+    "hybrid": {
+      "reentrancy": {
+        "tp": 2,
+        "fn": 12,
+        "coverage": 0.1429
+      },
+      "access_control": {
+        "tp": 8,
+        "fn": 22,
+        "coverage": 0.2667
+      },
+      "arithmetic": {
+        "tp": 8,
+        "fn": 11,
+        "coverage": 0.4211
+      },
+      "unchecked_call": {
+        "tp": 4,
+        "fn": 13,
+        "coverage": 0.2353
+      },
+      "denial_of_service": {
+        "tp": 6,
+        "fn": 19,
+        "coverage": 0.24
+      },
+      "bad_randomness": {
+        "tp": 5,
+        "fn": 1,
+        "coverage": 0.8333
+      },
+      "front_running": {
+        "tp": 3,
+        "fn": 6,
+        "coverage": 0.3333
+      },
+      "time_manipulation": {
+        "tp": 1,
+        "fn": 0,
+        "coverage": 1.0
+      },
+      "delegatecall": {
+        "tp": 1,
+        "fn": 0,
+        "coverage": 1.0
+      },
+      "other": {
+        "tp": 6,
+        "fn": 8,
+        "coverage": 0.4286
+      }
+    }
+  },
+  "cost": {
+    "static": {
+      "mean_wall_s": 16.19,
+      "mean_usd": 0.0,
+      "total_usd": 0.0,
+      "usd_per_tp": 0.0
+    },
+    "llm": {
+      "mean_wall_s": 69.97,
+      "mean_usd": 0.007688,
+      "total_usd": 0.3844,
+      "usd_per_tp": 0.009856
+    },
+    "hybrid": {
+      "mean_wall_s": 86.16,
+      "mean_usd": 0.007688,
+      "total_usd": 0.3844,
+      "usd_per_tp": 0.008736
+    },
+    "marginal_hybrid": {
+      "extra_wall_s_per_tp": 2.8,
+      "extra_usd_per_tp": 0.000308,
+      "extra_true_positives": 25
+    }
+  },
+  "exploitability": {
+    "generated": {
+      "flash": {
+        "E1": 18,
+        "E2": 26,
+        "E3": 17,
+        "debt": 169.0,
+        "n": 61,
+        "exploitable_ratio": 0.7213,
+        "debt_per_contract": null
+      },
+      "pro": {
+        "E1": 16,
+        "E2": 32,
+        "E3": 16,
+        "debt": 182.0,
+        "n": 64,
+        "exploitable_ratio": 0.75,
+        "debt_per_contract": null
+      },
+      "all": {
+        "E1": 34,
+        "E2": 58,
+        "E3": 33,
+        "debt": 351.0,
+        "n": 125,
+        "exploitable_ratio": 0.736,
+        "debt_per_contract": null
+      }
+    },
+    "human": {
+      "all": {
+        "E1": 23,
+        "E2": 18,
+        "E3": 4,
+        "debt": 174.0,
+        "n": 45,
+        "exploitable_ratio": 0.9111,
+        "debt_per_contract": null
+      }
+    },
+    "by_category": {
+      "access_control": {
+        "E1": 15,
+        "E2": 5,
+        "E3": 8,
+        "debt": 113.0,
+        "n": 28,
+        "exploitable_ratio": 0.7143,
+        "debt_per_contract": null
+      },
+      "arithmetic": {
+        "E1": 8,
+        "E2": 7,
+        "E3": 1,
+        "debt": 55.0,
+        "n": 16,
+        "exploitable_ratio": 0.9375,
+        "debt_per_contract": null
+      },
+      "front_running": {
+        "E1": 2,
+        "E2": 5,
+        "E3": 0,
+        "debt": 17.0,
+        "n": 7,
+        "exploitable_ratio": 1.0,
+        "debt_per_contract": null
+      },
+      "other": {
+        "E1": 7,
+        "E2": 4,
+        "E3": 12,
+        "debt": 57.0,
+        "n": 23,
+        "exploitable_ratio": 0.4783,
+        "debt_per_contract": null
+      },
+      "denial_of_service": {
+        "E1": 0,
+        "E2": 18,
+        "E3": 6,
+        "debt": 43.0,
+        "n": 24,
+        "exploitable_ratio": 0.75,
+        "debt_per_contract": null
+      },
+      "unchecked_call": {
+        "E1": 0,
+        "E2": 9,
+        "E3": 3,
+        "debt": 21.0,
+        "n": 12,
+        "exploitable_ratio": 0.75,
+        "debt_per_contract": null
+      },
+      "reentrancy": {
+        "E1": 2,
+        "E2": 10,
+        "E3": 1,
+        "debt": 43.0,
+        "n": 13,
+        "exploitable_ratio": 0.9231,
+        "debt_per_contract": null
+      },
+      "time_manipulation": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 2,
+        "debt": 2.0,
+        "n": 2,
+        "exploitable_ratio": 0.0,
+        "debt_per_contract": null
+      }
+    },
+    "debt_by_model": {
+      "flash": {
+        "contracts": 15,
+        "mean_debt": 11.27,
+        "median_debt": 8
+      },
+      "pro": {
+        "contracts": 15,
+        "mean_debt": 12.13,
+        "median_debt": 10
+      }
+    }
+  },
+  "sensitivity": {
+    "flash/base": {
+      "contracts": 3,
+      "mean_llm_findings": 2.67,
+      "mean_static_findings": 0
+    },
+    "flash/secaware": {
+      "contracts": 3,
+      "mean_llm_findings": 2.67,
+      "mean_static_findings": 1
+    },
+    "pro/base": {
+      "contracts": 3,
+      "mean_llm_findings": 2,
+      "mean_static_findings": 0
+    },
+    "pro/secaware": {
+      "contracts": 3,
+      "mean_llm_findings": 3,
+      "mean_static_findings": 0
+    }
+  },
+  "agreement": {
+    "contracts": 24,
+    "mean_dice": 0.6933,
+    "raw_pro_flash": 0.1871,
+    "raw_contracts": 22
+  },
+  "line_only": {
+    "static": {
+      "tp": 23,
+      "fp": 9,
+      "fn": 113,
+      "precision": 0.7188,
+      "recall": 0.1691,
+      "f1": 0.2738
+    },
+    "llm": {
+      "tp": 58,
+      "fp": 45,
+      "fn": 78,
+      "precision": 0.5631,
+      "recall": 0.4265,
+      "f1": 0.4854
+    },
+    "hybrid": {
+      "tp": 62,
+      "fp": 48,
+      "fn": 74,
+      "precision": 0.5636,
+      "recall": 0.4559,
+      "f1": 0.5041
+    }
+  },
+  "human_class_recall": {
+    "static": {
+      "hit": 17,
+      "contracts": 40,
+      "class_recall": 0.425
+    },
+    "llm": {
+      "hit": 39,
+      "contracts": 40,
+      "class_recall": 0.975
+    },
+    "hybrid": {
+      "hit": 39,
+      "contracts": 40,
+      "class_recall": 0.975
+    }
+  }
+}

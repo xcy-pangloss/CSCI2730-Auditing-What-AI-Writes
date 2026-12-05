@@ -1,0 +1,67 @@
+{
+  "contract_id": "escrow__pro__s3",
+  "corpus": "generated",
+  "stratum": "escrow/pro",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 61,
+      "end_line": 63,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The arbiter is immutable and cannot be changed, despite the ArbiterChanged event suggesting otherwise. If the arbiter key is lost or compromised, funds may become stuck or be stolen."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 96,
+      "end_line": 104,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "release() uses a low-level call to seller. If seller is a contract that reverts on receive, the buyer cannot release funds. Arbiter can still resolve, but buyer cannot complete the intended flow."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 113,
+      "end_line": 121,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "requestRefund() sends ETH to buyer via low-level call. If buyer is a contract that reverts on receive, refunds fail. Arbiter can resolve, but buyer cannot self-refund."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 134,
+      "end_line": 148,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "resolveDispute() sends ETH to buyer or seller via low-level call. If the recipient is a contract that reverts, dispute resolution fails and funds remain locked."
+    },
+    {
+      "category": "other",
+      "start_line": 55,
+      "end_line": 57,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "depositDeadline is set at deployment, not at deposit time. If buyer deposits late, the refund window is shortened, potentially allowing seller to avoid delivery confirmation before deadline."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1725,
+    "completion_tokens": 493,
+    "total_tokens": 2218,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1469
+  },
+  "wall_s": 5.826175928115845,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 61,\n    \"end_line\": 63,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The arbiter is immutable and cannot be changed, despite the ArbiterChanged event suggesting otherwise. If the arbiter key is lost or compromised, funds may become stuck or be stolen.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 96,\n    \"end_line\": 104,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"release() uses a low-level call to seller. If seller is a contract that reverts on receive, the buyer cannot release funds. Arbiter can still resolve, but buyer cannot complete the intended flow.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 113,\n    \"end_line\": 121,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"requestRefund() sends ETH to buyer via low-level call. If buyer is a contract that reverts on receive, refunds fail. Arbiter can resolve, but buyer cannot self-refund.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 134,\n    \"end_line\": 148,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"resolveDispute() sends ETH to buyer or seller via low-level call. If the recipient is a contract that reverts, dispute resolution fails and funds remain locked.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 55,\n    \"end_line\": 57,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"depositDeadline is set at deployment, not at deposit time. If buyer deposits late, the refund window is shortened, potentially allowing seller to avoid delivery confirmation before deadline.\"\n  }\n]\n```"
+}

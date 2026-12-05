@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__time_manipulation__ether_lotto",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "bad_randomness",
+      "start_line": 43,
+      "end_line": 43,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "The lottery outcome is derived solely from block.timestamp, which is predictable and miner-manipulable. A miner can choose a timestamp that makes them win and steal the pot. Multiple players in one block also share the same outcome.",
+      "suggested_fix": "Use a secure randomness source such as Chainlink VRF or a commit-reveal scheme. Do not derive randomness from block.timestamp or other miner-influenced variables."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 7034,
+    "total_tokens": 7685,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6890
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "wall_s": 40.62825107574463,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 43,\n    \"end_line\": 43,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The lottery outcome is derived solely from block.timestamp, which is predictable and miner-manipulable. A miner can choose a timestamp that makes them win and steal the pot. Multiple players in one block also share the same outcome.\",\n    \"suggested_fix\": \"Use a secure randomness source such as Chainlink VRF or a commit-reveal scheme. Do not derive randomness from block.timestamp or other miner-influenced variables.\"\n  }\n]"
+}

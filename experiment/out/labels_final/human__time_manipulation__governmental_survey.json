@@ -1,0 +1,50 @@
+{
+  "contract_id": "human__time_manipulation__governmental_survey",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 30,
+      "end_line": 31,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "The contract uses send() without checking return values. If the lastInvestor or owner rejects the transfer, the state is still reset, causing loss of funds."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 30,
+      "end_line": 31,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "A malicious lastInvestor can reject the send() call, preventing resetInvestment from completing and locking the jackpot permanently."
+    },
+    {
+      "category": "access_control",
+      "start_line": 27,
+      "end_line": 31,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "resetInvestment can be called by anyone after the time lock, allowing any external party to trigger fund distribution and reset the game state."
+    },
+    {
+      "category": "time_manipulation",
+      "start_line": 27,
+      "end_line": 27,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The contract relies on block.timestamp for the investment reset condition. Miners can manipulate timestamps to trigger resetInvestment earlier than intended."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 31,
+      "end_line": 31,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The expression this.balance-1 ether can underflow if the contract balance is less than 1 ether, causing the transaction to revert and locking funds."
+    }
+  ]
+}

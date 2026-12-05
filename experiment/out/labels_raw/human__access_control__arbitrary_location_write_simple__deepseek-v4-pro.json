@@ -1,0 +1,40 @@
+{
+  "contract_id": "human__access_control__arbitrary_location_write_simple",
+  "corpus": "human",
+  "stratum": "access_control",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 27,
+      "end_line": 27,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "PopBonusCode decrements bonusCodes.length without checking if it is zero. In Solidity 0.4.x, this underflows the length, corrupting storage and allowing arbitrary writes via UpdateBonusCodeAt."
+    },
+    {
+      "category": "access_control",
+      "start_line": 26,
+      "end_line": 27,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "PopBonusCode is public and lacks access control. Any user can trigger the length underflow, leading to storage corruption and potential takeover of the contract state."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 583,
+    "completion_tokens": 199,
+    "total_tokens": 782,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 327
+  },
+  "wall_s": 2.7704312801361084,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 27,\n    \"end_line\": 27,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"PopBonusCode decrements bonusCodes.length without checking if it is zero. In Solidity 0.4.x, this underflows the length, corrupting storage and allowing arbitrary writes via UpdateBonusCodeAt.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 26,\n    \"end_line\": 27,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"PopBonusCode is public and lacks access control. Any user can trigger the length underflow, leading to storage corruption and potential takeover of the contract state.\"\n  }\n]\n```"
+}

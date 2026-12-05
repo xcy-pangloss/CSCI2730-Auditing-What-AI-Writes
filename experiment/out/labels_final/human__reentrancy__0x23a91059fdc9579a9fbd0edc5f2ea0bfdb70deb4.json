@@ -1,0 +1,14 @@
+{
+  "contract_id": "human__reentrancy__0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4",
+  "findings": [
+    {
+      "category": "reentrancy",
+      "start_line": 38,
+      "end_line": 44,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "CashOut sends ETH via call before updating balances, allowing reentrant calls to drain funds repeatedly."
+    }
+  ]
+}

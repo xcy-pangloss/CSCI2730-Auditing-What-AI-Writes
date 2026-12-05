@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc20__pro__s4",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 42,
+      "end_line": 48,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "approve sets allowance directly. A spender can front-run an owner's allowance change and spend the old allowance, then the new allowance, receiving more than intended.",
+      "suggested_fix": "Use increaseAllowance/decreaseAllowance or require the current allowance to be zero before setting a new non-zero value."
+    },
+    {
+      "category": "access_control",
+      "start_line": 63,
+      "end_line": 70,
+      "severity": "informational",
+      "confidence": "high",
+      "explanation": "The owner can mint unlimited tokens to any address, inflating supply and diluting holders. Ownership is assigned only in the constructor and is not transferable or renounceable.",
+      "suggested_fix": "Add a supply cap and use multisig/timelock ownership; consider renounce or transfer ownership if appropriate."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 771,
+    "completion_tokens": 2782,
+    "total_tokens": 3553,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2546
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 387
+  },
+  "wall_s": 17.369171142578125,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 42,\n    \"end_line\": 48,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"approve sets allowance directly. A spender can front-run an owner's allowance change and spend the old allowance, then the new allowance, receiving more than intended.\",\n    \"suggested_fix\": \"Use increaseAllowance/decreaseAllowance or require the current allowance to be zero before setting a new non-zero value.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 63,\n    \"end_line\": 70,\n    \"severity\": \"informational\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The owner can mint unlimited tokens to any address, inflating supply and diluting holders. Ownership is assigned only in the constructor and is not transferable or renounceable.\",\n    \"suggested_fix\": \"Add a supply cap and use multisig/timelock ownership; consider renounce or transfer ownership if appropriate.\"\n  }\n]"
+}

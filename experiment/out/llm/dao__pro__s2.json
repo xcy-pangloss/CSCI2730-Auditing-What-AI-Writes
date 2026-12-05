@@ -1,0 +1,60 @@
+{
+  "contract_id": "dao__pro__s2",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 57,
+      "end_line": 68,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "vote() allows any address to vote once with equal weight; there is no token, stake, or whitelist check. An attacker can create a proposal, self-vote yes, and pass it, making governance effectively permissionless.",
+      "suggested_fix": "Gate vote() by ERC20/ERC721 balance or whitelist, snapshot voting power, and enforce a quorum."
+    },
+    {
+      "category": "other",
+      "start_line": 77,
+      "end_line": 80,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "executeProposal() only requires yesVotes > noVotes. There is no minimum quorum or participation threshold, so a single yes vote with zero no votes can pass a proposal.",
+      "suggested_fix": "Add a quorum requirement and a minimum majority threshold before execution."
+    },
+    {
+      "category": "other",
+      "start_line": 82,
+      "end_line": 85,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "executeProposal() low-level calls an arbitrary proposer-chosen target with empty calldata. If this governance contract is a trusted authority, an attacker can trigger fallback/receive logic in other contracts.",
+      "suggested_fix": "Restrict targets/selectors, pass explicit calldata, and add a timelock or multisig."
+    },
+    {
+      "category": "other",
+      "start_line": 84,
+      "end_line": 84,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The low-level call uses empty calldata, so proposals cannot specify a function or arguments. Only target receive/fallback can be invoked, making typical governance actions impossible.",
+      "suggested_fix": "Add a bytes calldata field to Proposal and forward it in the low-level call."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 895,
+    "completion_tokens": 14030,
+    "total_tokens": 14925,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 13555
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 767
+  },
+  "wall_s": 79.92437052726746,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 57,\n    \"end_line\": 68,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"vote() allows any address to vote once with equal weight; there is no token, stake, or whitelist check. An attacker can create a proposal, self-vote yes, and pass it, making governance effectively permissionless.\",\n    \"suggested_fix\": \"Gate vote() by ERC20/ERC721 balance or whitelist, snapshot voting power, and enforce a quorum.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 77,\n    \"end_line\": 80,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"executeProposal() only requires yesVotes > noVotes. There is no minimum quorum or participation threshold, so a single yes vote with zero no votes can pass a proposal.\",\n    \"suggested_fix\": \"Add a quorum requirement and a minimum majority threshold before execution.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 82,\n    \"end_line\": 85,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"executeProposal() low-level calls an arbitrary proposer-chosen target with empty calldata. If this governance contract is a trusted authority, an attacker can trigger fallback/receive logic in other contracts.\",\n    \"suggested_fix\": \"Restrict targets/selectors, pass explicit calldata, and add a timelock or multisig.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 84,\n    \"end_line\": 84,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The low-level call uses empty calldata, so proposals cannot specify a function or arguments. Only target receive/fallback can be invoked, making typical governance actions impossible.\",\n    \"suggested_fix\": \"Add a bytes calldata field to Proposal and forward it in the low-level call.\"\n  }\n]"
+}

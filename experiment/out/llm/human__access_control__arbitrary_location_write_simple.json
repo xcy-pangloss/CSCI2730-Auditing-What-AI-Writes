@@ -1,0 +1,51 @@
+{
+  "contract_id": "human__access_control__arbitrary_location_write_simple",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 21,
+      "end_line": 33,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "PushBonusCode, PopBonusCode, and UpdateBonusCodeAt are public with no owner restriction. Anyone can manipulate the array; combined with the length underflow, an attacker can overwrite the owner slot and destroy the contract.",
+      "suggested_fix": "Restrict these functions to the owner using require(msg.sender == owner) or an onlyOwner modifier."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 28,
+      "end_line": 28,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "PopBonusCode decrements bonusCodes.length without checking it is greater than zero. Since the array starts empty and anyone can call it, the length underflows to 2^256-1, enabling arbitrary storage writes.",
+      "suggested_fix": "Check require(bonusCodes.length > 0) before decrementing, or use bonusCodes.pop()."
+    },
+    {
+      "category": "other",
+      "start_line": 27,
+      "end_line": 27,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "The require(0 <= bonusCodes.length) condition is always true because array length is unsigned, so it provides no protection against underflow.",
+      "suggested_fix": "Replace it with require(bonusCodes.length > 0)."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 487,
+    "completion_tokens": 5099,
+    "total_tokens": 5586,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4746
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 487
+  },
+  "wall_s": 26.696117639541626,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 21,\n    \"end_line\": 33,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"PushBonusCode, PopBonusCode, and UpdateBonusCodeAt are public with no owner restriction. Anyone can manipulate the array; combined with the length underflow, an attacker can overwrite the owner slot and destroy the contract.\",\n    \"suggested_fix\": \"Restrict these functions to the owner using require(msg.sender == owner) or an onlyOwner modifier.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 28,\n    \"end_line\": 28,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"PopBonusCode decrements bonusCodes.length without checking it is greater than zero. Since the array starts empty and anyone can call it, the length underflows to 2^256-1, enabling arbitrary storage writes.\",\n    \"suggested_fix\": \"Check require(bonusCodes.length > 0) before decrementing, or use bonusCodes.pop().\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 27,\n    \"end_line\": 27,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The require(0 <= bonusCodes.length) condition is always true because array length is unsigned, so it provides no protection against underflow.\",\n    \"suggested_fix\": \"Replace it with require(bonusCodes.length > 0).\"\n  }\n]"
+}

@@ -1,0 +1,58 @@
+{
+  "contract_id": "vault__pro__s2",
+  "corpus": "generated",
+  "stratum": "vault/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "reentrancy",
+      "start_line": 108,
+      "end_line": 122,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "State updates (shares, totalShares) occur before the external call, but the ETH transfer uses call which forwards all gas. A malicious contract can reenter withdraw; since shares are already decremented, reentrancy on withdraw is limited, but reentering deposit during the call could manipulate share"
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 60,
+      "end_line": 68,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor share-price inflation attack: attacker deposits 1 wei to get 1 share, then donates large ETH via receive() to inflate balance. Next depositor's shares round down to 0, reverting or being stolen. _calculateShares uses balanceBeforeDeposit which can be manipulated via direct ETH transf"
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 76,
+      "end_line": 81,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Rounding down in _calculateEth favors the vault, but combined with donation-based share inflation, victims can lose funds. Also shareAmount * balance() can overflow only in extreme cases; 0.8.24 reverts on overflow."
+    },
+    {
+      "category": "front_running",
+      "start_line": 60,
+      "end_line": 68,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Donation/inflation attack is a form of front-running: attacker front-runs victim's deposit by inflating share price via direct ETH transfer, causing victim to receive fewer or zero shares."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1490,
+    "completion_tokens": 481,
+    "total_tokens": 1971,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1362
+  },
+  "wall_s": 2.9421603679656982,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 108,\n    \"end_line\": 122,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"State updates (shares, totalShares) occur before the external call, but the ETH transfer uses call which forwards all gas. A malicious contract can reenter withdraw; since shares are already decremented, reentrancy on withdraw is limited, but reentering deposit during the call could manipulate share price. Classic CEI is followed for withdraw, but the external call still allows reentrancy into deposit.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 60,\n    \"end_line\": 68,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"First depositor share-price inflation attack: attacker deposits 1 wei to get 1 share, then donates large ETH via receive() to inflate balance. Next depositor's shares round down to 0, reverting or being stolen. _calculateShares uses balanceBeforeDeposit which can be manipulated via direct ETH transfer.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 76,\n    \"end_line\": 81,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Rounding down in _calculateEth favors the vault, but combined with donation-based share inflation, victims can lose funds. Also shareAmount * balance() can overflow only in extreme cases; 0.8.24 reverts on overflow.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 60,\n    \"end_line\": 68,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Donation/inflation attack is a form of front-running: attacker front-runs victim's deposit by inflating share price via direct ETH transfer, causing victim to receive fewer or zero shares.\"\n  }\n]\n```"
+}

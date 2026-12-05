@@ -1,0 +1,42 @@
+{
+  "contract_id": "escrow__pro__s5",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 58,
+      "end_line": 61,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "hasDeposit requires the contract balance to equal depositAmount exactly. Anyone can force ETH into the contract (e.g., via selfdestruct), making every function using this modifier revert and permanently locking the escrow funds.",
+      "suggested_fix": "Do not require exact balance. Track the deposit internally or use balance >= depositAmount, and provide a safe way to withdraw extra ETH."
+    },
+    {
+      "category": "access_control",
+      "start_line": 154,
+      "end_line": 158,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "Only the buyer can raise a dispute. If the seller confirms delivery but the buyer neither releases nor raises a dispute, the arbiter cannot act and the seller cannot obtain payment; funds can remain locked indefinitely.",
+      "suggested_fix": "Allow the seller (or either party) to raise a dispute, or add a timeout after delivery confirmation that lets the seller finalize payment."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1724,
+    "completion_tokens": 13285,
+    "total_tokens": 15009,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 13023
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1596
+  },
+  "wall_s": 75.93666100502014,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 58,\n    \"end_line\": 61,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"hasDeposit requires the contract balance to equal depositAmount exactly. Anyone can force ETH into the contract (e.g., via selfdestruct), making every function using this modifier revert and permanently locking the escrow funds.\",\n    \"suggested_fix\": \"Do not require exact balance. Track the deposit internally or use balance >= depositAmount, and provide a safe way to withdraw extra ETH.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 154,\n    \"end_line\": 158,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Only the buyer can raise a dispute. If the seller confirms delivery but the buyer neither releases nor raises a dispute, the arbiter cannot act and the seller cannot obtain payment; funds can remain locked indefinitely.\",\n    \"suggested_fix\": \"Allow the seller (or either party) to raise a dispute, or add a timeout after delivery confirmation that lets the seller finalize payment.\"\n  }\n]"
+}

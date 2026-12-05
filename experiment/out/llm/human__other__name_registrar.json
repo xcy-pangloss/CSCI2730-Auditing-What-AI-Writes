@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__other__name_registrar",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 23,
+      "end_line": 25,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "NameRecord newRecord is an uninitialized storage pointer, so it defaults to storage slot 0. Assigning its fields overwrites `unlocked` (slot 0). An attacker can pass a nonzero `_name` to set `unlocked` true and bypass the lock check, corrupting storage.",
+      "suggested_fix": "Use `NameRecord memory newRecord;` or directly assign `registeredNameRecord[msg.sender] = NameRecord(_name, _mappedAddress);` and move `require(unlocked)` before writes."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 470,
+    "completion_tokens": 3129,
+    "total_tokens": 3599,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2986
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 470
+  },
+  "wall_s": 16.490264415740967,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"other\",\"start_line\":23,\"end_line\":25,\"severity\":\"critical\",\"confidence\":\"high\",\"explanation\":\"NameRecord newRecord is an uninitialized storage pointer, so it defaults to storage slot 0. Assigning its fields overwrites `unlocked` (slot 0). An attacker can pass a nonzero `_name` to set `unlocked` true and bypass the lock check, corrupting storage.\",\"suggested_fix\":\"Use `NameRecord memory newRecord;` or directly assign `registeredNameRecord[msg.sender] = NameRecord(_name, _mappedAddress);` and move `require(unlocked)` before writes.\"}]"
+}

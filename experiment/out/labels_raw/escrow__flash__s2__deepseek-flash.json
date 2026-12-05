@@ -1,0 +1,40 @@
+{
+  "contract_id": "escrow__flash__s2",
+  "corpus": "generated",
+  "stratum": "escrow/flash",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 108,
+      "end_line": 116,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "Seller can raise dispute immediately after deposit, blocking buyer's refund path. Buyer must wait for arbiter to resolve; if arbiter is unavailable, funds are locked indefinitely."
+    },
+    {
+      "category": "other",
+      "start_line": 108,
+      "end_line": 116,
+      "severity": "low",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Seller can raise dispute at any time during AWAITING_DELIVERY, even before delivery period, bypassing the buyer's refund timing constraint and forcing arbiter involvement."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1321,
+    "completion_tokens": 194,
+    "total_tokens": 1515,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1065
+  },
+  "wall_s": 1.4587180614471436,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 108,\n    \"end_line\": 116,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"Seller can raise dispute immediately after deposit, blocking buyer's refund path. Buyer must wait for arbiter to resolve; if arbiter is unavailable, funds are locked indefinitely.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 108,\n    \"end_line\": 116,\n    \"severity\": \"low\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Seller can raise dispute at any time during AWAITING_DELIVERY, even before delivery period, bypassing the buyer's refund timing constraint and forcing arbiter involvement.\"\n  }\n]\n```"
+}

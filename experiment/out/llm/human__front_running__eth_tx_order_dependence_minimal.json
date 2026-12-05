@@ -1,0 +1,42 @@
+{
+  "contract_id": "human__front_running__eth_tx_order_dependence_minimal",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 23,
+      "end_line": 23,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "setReward transfers the current reward to the owner before updating state. The owner can front-run claimReward to take the reward, or a claimer can front-run setReward to claim the old reward and set claimed.",
+      "suggested_fix": "Remove the owner transfer or use a pull-payment pattern; update state before external calls and add commit-reveal to prevent transaction order dependence."
+    },
+    {
+      "category": "front_running",
+      "start_line": 31,
+      "end_line": 31,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "claimReward sends the reward to msg.sender before setting claimed. Any user can front-run a legitimate claim or call first to take the reward.",
+      "suggested_fix": "Use commit-reveal to hide the claim or restrict who can claim; update claimed before transfer and use pull payments."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 439,
+    "completion_tokens": 8372,
+    "total_tokens": 8811,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8122
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 439
+  },
+  "wall_s": 48.47785949707031,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 23,\n    \"end_line\": 23,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"setReward transfers the current reward to the owner before updating state. The owner can front-run claimReward to take the reward, or a claimer can front-run setReward to claim the old reward and set claimed.\",\n    \"suggested_fix\": \"Remove the owner transfer or use a pull-payment pattern; update state before external calls and add commit-reveal to prevent transaction order dependence.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 31,\n    \"end_line\": 31,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"claimReward sends the reward to msg.sender before setting claimed. Any user can front-run a legitimate claim or call first to take the reward.\",\n    \"suggested_fix\": \"Use commit-reveal to hide the claim or restrict who can claim; update claimed before transfer and use pull payments.\"\n  }\n]"
+}

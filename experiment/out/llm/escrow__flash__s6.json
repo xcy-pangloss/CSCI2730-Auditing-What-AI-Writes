@@ -1,0 +1,51 @@
+{
+  "contract_id": "escrow__flash__s6",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 75,
+      "end_line": 86,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "After seller confirms delivery, only buyer can release. If buyer refuses, or seller rejects ETH, there is no timeout or dispute path from DELIVERED; funds can be permanently locked.",
+      "suggested_fix": "Add timeout/dispute in DELIVERED and use pull payments for payouts."
+    },
+    {
+      "category": "front_running",
+      "start_line": 100,
+      "end_line": 112,
+      "severity": "medium",
+      "confidence": "medium",
+      "explanation": "Seller can raise a dispute at any time in AWAITING_DELIVERY. After the deadline, seller can front-run buyer's requestRefund, blocking the automatic refund and forcing arbiter discretion.",
+      "suggested_fix": "Require seller disputes to occur before the deadline or impose a bond/evidence requirement to prevent refund griefing."
+    },
+    {
+      "category": "other",
+      "start_line": 69,
+      "end_line": 73,
+      "severity": "informational",
+      "confidence": "high",
+      "explanation": "deposit() is unreachable because constructor sets state to AWAITING_DELIVERY and AWAITING_PAYMENT is never assigned. This dead code may indicate an incomplete state-machine design.",
+      "suggested_fix": "Remove deposit() or initialize state to AWAITING_PAYMENT and adjust construction flow."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1295,
+    "completion_tokens": 11595,
+    "total_tokens": 12890,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 11241
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1167
+  },
+  "wall_s": 66.36220788955688,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 75,\n    \"end_line\": 86,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"After seller confirms delivery, only buyer can release. If buyer refuses, or seller rejects ETH, there is no timeout or dispute path from DELIVERED; funds can be permanently locked.\",\n    \"suggested_fix\": \"Add timeout/dispute in DELIVERED and use pull payments for payouts.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 100,\n    \"end_line\": 112,\n    \"severity\": \"medium\",\n    \"confidence\": \"medium\",\n    \"explanation\": \"Seller can raise a dispute at any time in AWAITING_DELIVERY. After the deadline, seller can front-run buyer's requestRefund, blocking the automatic refund and forcing arbiter discretion.\",\n    \"suggested_fix\": \"Require seller disputes to occur before the deadline or impose a bond/evidence requirement to prevent refund griefing.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 69,\n    \"end_line\": 73,\n    \"severity\": \"informational\",\n    \"confidence\": \"high\",\n    \"explanation\": \"deposit() is unreachable because constructor sets state to AWAITING_DELIVERY and AWAITING_PAYMENT is never assigned. This dead code may indicate an incomplete state-machine design.\",\n    \"suggested_fix\": \"Remove deposit() or initialize state to AWAITING_PAYMENT and adjust construction flow.\"\n  }\n]"
+}

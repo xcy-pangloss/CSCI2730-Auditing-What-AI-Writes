@@ -1,0 +1,73 @@
+{
+  "contract_id": "dao__pro__s2",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 57,
+      "end_line": 69,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "executeProposal is permissionless; anyone can trigger arbitrary call to proposal.target once voting passes. No timelock, no proposer-only execution, no value restriction beyond 0."
+    },
+    {
+      "category": "access_control",
+      "start_line": 57,
+      "end_line": 69,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No quorum or minimum vote threshold; a single yes vote with zero no votes passes. Attacker can create proposal, self-vote yes, wait 7 days, execute arbitrary call on any target."
+    },
+    {
+      "category": "other",
+      "start_line": 57,
+      "end_line": 69,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Arbitrary external call to attacker-chosen target with no function selector restriction; enables calling any contract including token transfers, selfdestruct-like patterns, or privileged functions on targets trusting this governance."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 65,
+      "end_line": 66,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The low-level call to proposal.target has no gas limit and no value, but the target is arbitrary. If the target reverts, execution fails and the proposal cannot be re-executed because executed is set to true before the call."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 65,
+      "end_line": 66,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If the target contract consumes all gas or reverts, the proposal execution fails permanently because executed is set to true before the call. This can lock the proposal from ever being executed."
+    },
+    {
+      "category": "front_running",
+      "start_line": 57,
+      "end_line": 69,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Execution is permissionless and immediate after deadline; anyone can front-run the proposer's intended execution, though effect is same call. More relevant: vote buying/sniping near deadline without commit-reveal."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 3,
+  "n_b": 6,
+  "usage": {
+    "prompt_tokens": 1880,
+    "completion_tokens": 607,
+    "total_tokens": 2487,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1880
+  },
+  "wall_s": 4.917160272598267
+}

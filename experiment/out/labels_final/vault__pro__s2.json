@@ -1,0 +1,64 @@
+{
+  "contract_id": "vault__pro__s2",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 60,
+      "end_line": 68,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor share-price inflation attack: attacker deposits 1 wei to get 1 share, then donates large ETH via receive() to inflate balance. Next depositor's shares round down to 0, reverting or being stolen."
+    },
+    {
+      "category": "front_running",
+      "start_line": 70,
+      "end_line": 82,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Deposit share calculation uses currentBalance - ethAmount, which can be manipulated by front-running deposits to alter share minting. An attacker can deposit first to inflate balance, causing later depositors to receive fewer shares."
+    },
+    {
+      "category": "other",
+      "start_line": 70,
+      "end_line": 82,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "First depositor can deposit 1 wei, then donate ETH via receive() to make balanceBeforeDeposit zero for subsequent deposits, causing division by zero revert and permanently bricking deposits."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 76,
+      "end_line": 81,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Rounding down in _calculateEth favors the vault, but combined with donation-based share inflation, victims can lose funds. Also shareAmount * balance() can overflow only in extreme cases; 0.8.24 reverts on overflow."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 108,
+      "end_line": 122,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "State updates (shares, totalShares) occur before the external call, but the ETH transfer uses call which forwards all gas. A malicious contract can reenter withdraw; since shares are already decremented, reentrancy on withdraw is limited, but reentering deposit during the call could manipulate share"
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 4,
+  "n_b": 4,
+  "usage": {
+    "prompt_tokens": 2299,
+    "completion_tokens": 544,
+    "total_tokens": 2843,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2043
+  },
+  "wall_s": 5.369102239608765
+}

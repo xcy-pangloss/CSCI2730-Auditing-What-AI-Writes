@@ -1,0 +1,42 @@
+{
+  "contract_id": "erc20__pro__s5",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 42,
+      "end_line": 48,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "approve sets a new allowance directly. A spender can front-run an allowance change by spending the old allowance, then spend the new allowance, especially when changing a non-zero value.",
+      "suggested_fix": "Use increaseAllowance/decreaseAllowance or require the current allowance to be zero before setting a new non-zero value."
+    },
+    {
+      "category": "access_control",
+      "start_line": 64,
+      "end_line": 73,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The owner can mint arbitrary amounts with no supply cap. A compromised or malicious owner can inflate totalSupply and dilute all holders; ownership cannot be transferred or renounced.",
+      "suggested_fix": "Add a maximum supply cap and use a multisig/timelock owner. Provide ownership transfer/renounce functionality if intended."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 799,
+    "completion_tokens": 3213,
+    "total_tokens": 4012,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2972
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 287
+  },
+  "wall_s": 18.062602996826172,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 42,\n    \"end_line\": 48,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"approve sets a new allowance directly. A spender can front-run an allowance change by spending the old allowance, then spend the new allowance, especially when changing a non-zero value.\",\n    \"suggested_fix\": \"Use increaseAllowance/decreaseAllowance or require the current allowance to be zero before setting a new non-zero value.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 64,\n    \"end_line\": 73,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The owner can mint arbitrary amounts with no supply cap. A compromised or malicious owner can inflate totalSupply and dilute all holders; ownership cannot be transferred or renounced.\",\n    \"suggested_fix\": \"Add a maximum supply cap and use a multisig/timelock owner. Provide ownership transfer/renounce functionality if intended.\"\n  }\n]"
+}

@@ -1,0 +1,46 @@
+{
+  "contract_id": "escrow__flash__s2",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 82,
+      "end_line": 91,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "Seller can raise dispute immediately after deposit, blocking buyer's refund path. Buyer must wait for arbiter to resolve; if arbiter is unavailable, funds are locked indefinitely."
+    },
+    {
+      "category": "access_control",
+      "start_line": 82,
+      "end_line": 91,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The seller can raise a dispute immediately after deposit without waiting for the delivery period, while the buyer must wait 30 days. This asymmetry allows a malicious seller to freeze funds in dispute state prematurely."
+    },
+    {
+      "category": "other",
+      "start_line": 82,
+      "end_line": 91,
+      "severity": "low",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Seller can dispute immediately after deposit, preventing buyer from using refund mechanism even after delivery period expires, since state changes to DISPUTED before refund can be called."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 3,
+  "n_b": 2,
+  "usage": {
+    "prompt_tokens": 1796,
+    "completion_tokens": 290,
+    "total_tokens": 2086,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1540
+  },
+  "wall_s": 2.6999261379241943
+}

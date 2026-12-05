@@ -1,0 +1,42 @@
+{
+  "contract_id": "escrow__flash__s1",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 73,
+      "end_line": 101,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Seller can unilaterally move to DELIVERED via confirmDelivery. Once DELIVERED, buyer cannot requestRefund or raiseDispute, and only buyer can release; there is no timeout or arbiter fallback. Either party can grief the other and lock funds.",
+      "suggested_fix": "Require mutual confirmation for DELIVERED, or allow dispute/refund after DELIVERED with a timeout and arbiter fallback."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 82,
+      "end_line": 109,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "Payout paths use push payments and require the low-level call to succeed. If a recipient is a contract that rejects ETH or consumes all gas, release, refund, or resolveDispute reverts and funds can remain stuck.",
+      "suggested_fix": "Use a pull-payment/withdrawal pattern by crediting recipients and letting them withdraw instead of pushing ETH during state transitions."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1196,
+    "completion_tokens": 15469,
+    "total_tokens": 16665,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15193
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1196
+  },
+  "wall_s": 90.5924015045166,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 73,\n    \"end_line\": 101,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Seller can unilaterally move to DELIVERED via confirmDelivery. Once DELIVERED, buyer cannot requestRefund or raiseDispute, and only buyer can release; there is no timeout or arbiter fallback. Either party can grief the other and lock funds.\",\n    \"suggested_fix\": \"Require mutual confirmation for DELIVERED, or allow dispute/refund after DELIVERED with a timeout and arbiter fallback.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 82,\n    \"end_line\": 109,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Payout paths use push payments and require the low-level call to succeed. If a recipient is a contract that rejects ETH or consumes all gas, release, refund, or resolveDispute reverts and funds can remain stuck.\",\n    \"suggested_fix\": \"Use a pull-payment/withdrawal pattern by crediting recipients and letting them withdraw instead of pushing ETH during state transitions.\"\n  }\n]"
+}

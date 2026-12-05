@@ -1,0 +1,49 @@
+{
+  "contract_id": "human__other__crypto_roulette",
+  "corpus": "human",
+  "stratum": "other",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 40,
+      "end_line": 42,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Uninitialized storage pointer 'Game game' writes to slot 0, overwriting secretNumber. This makes the secret guessable and corrupts contract state."
+    },
+    {
+      "category": "bad_randomness",
+      "start_line": 33,
+      "end_line": 34,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "secretNumber is derived from blockhash and timestamp, both predictable or manipulable by miners, allowing the number to be known before playing."
+    },
+    {
+      "category": "access_control",
+      "start_line": 46,
+      "end_line": 50,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "kill() allows owner to self-destruct after 1 day of inactivity, potentially locking user funds if the contract holds ether and no fallback is triggered."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 768,
+    "completion_tokens": 274,
+    "total_tokens": 1042,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 512
+  },
+  "wall_s": 3.7686045169830322,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"other\",\n    \"start_line\": 40,\n    \"end_line\": 42,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Uninitialized storage pointer 'Game game' writes to slot 0, overwriting secretNumber. This makes the secret guessable and corrupts contract state.\"\n  },\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 33,\n    \"end_line\": 34,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"secretNumber is derived from blockhash and timestamp, both predictable or manipulable by miners, allowing the number to be known before playing.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 46,\n    \"end_line\": 50,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"kill() allows owner to self-destruct after 1 day of inactivity, potentially locking user funds if the contract holds ether and no fallback is triggered.\"\n  }\n]\n```"
+}

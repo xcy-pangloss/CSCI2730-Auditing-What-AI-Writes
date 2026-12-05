@@ -1,0 +1,67 @@
+{
+  "contract_id": "human__unchecked_low_level_calls__0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e",
+  "corpus": "human",
+  "stratum": "unchecked_low_level_calls",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 201,
+      "end_line": 201,
+      "severity": "high",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "whale.call.value(amount) return value is ignored. If the whale contract rejects ETH (e.g., no payable fallback), the call fails silently but totalDonated is still incremented and the game continues, causing accounting errors and locked funds."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 213,
+      "end_line": 213,
+      "severity": "high",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "whale.call.value(amount) return value is ignored in loseWager. If the whale rejects ETH, the player's loss is not actually transferred but the wager is cleared, allowing the player to keep funds while the contract state is inconsistent."
+    },
+    {
+      "category": "bad_randomness",
+      "start_line": 168,
+      "end_line": 168,
+      "severity": "medium",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Winning number is derived from blockhash and msg.sender, both predictable or manipulatable by miners. A player can compute the result before calling play() and only play when winning, making the game exploitable."
+    },
+    {
+      "category": "access_control",
+      "start_line": 18,
+      "end_line": 18,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "onlyRealPeople modifier uses tx.origin == msg.sender, which is generally discouraged but not directly exploitable here. It prevents contracts from interacting, but does not introduce a vulnerability in this specific logic."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 201,
+      "end_line": 213,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If whale address is a contract that consumes all gas or reverts, the donate and loseWager functions will always fail, preventing payouts and blocking game progression. This can lock funds in the contract."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1783,
+    "completion_tokens": 533,
+    "total_tokens": 2316,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1527
+  },
+  "wall_s": 6.547407388687134,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 201,\n    \"end_line\": 201,\n    \"severity\": \"high\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"whale.call.value(amount) return value is ignored. If the whale contract rejects ETH (e.g., no payable fallback), the call fails silently but totalDonated is still incremented and the game continues, causing accounting errors and locked funds.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 213,\n    \"end_line\": 213,\n    \"severity\": \"high\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"whale.call.value(amount) return value is ignored in loseWager. If the whale rejects ETH, the player's loss is not actually transferred but the wager is cleared, allowing the player to keep funds while the contract state is inconsistent.\"\n  },\n  {\n    \"category\": \"bad_randomness\",\n    \"start_line\": 168,\n    \"end_line\": 168,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Winning number is derived from blockhash and msg.sender, both predictable or manipulatable by miners. A player can compute the result before calling play() and only play when winning, making the game exploitable.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 18,\n    \"end_line\": 18,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"onlyRealPeople modifier uses tx.origin == msg.sender, which is generally discouraged but not directly exploitable here. It prevents contracts from interacting, but does not introduce a vulnerability in this specific logic.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 201,\n    \"end_line\": 213,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If whale address is a contract that consumes all gas or reverts, the donate and loseWager functions will always fail, preventing payouts and blocking game progression. This can lock funds in the contract.\"\n  }\n]\n```"
+}

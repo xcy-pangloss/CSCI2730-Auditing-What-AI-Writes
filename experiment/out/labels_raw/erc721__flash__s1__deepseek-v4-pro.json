@@ -1,0 +1,49 @@
+{
+  "contract_id": "erc721__flash__s1",
+  "corpus": "generated",
+  "stratum": "erc721/flash",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 119,
+      "end_line": 122,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "withdraw() uses a low-level call to send the entire contract balance to owner. If owner is a contract that reverts on receive, withdrawal is blocked. No pull-payment pattern or capped withdrawal exists."
+    },
+    {
+      "category": "access_control",
+      "start_line": 111,
+      "end_line": 116,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "mint() is public and lacks any allowlist or pause mechanism. Anyone can mint up to MAX_SUPPLY by paying MINT_PRICE. This is likely intended, but if the course NFT was meant to be gated, it is an access control gap."
+    },
+    {
+      "category": "other",
+      "start_line": 96,
+      "end_line": 99,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "safeTransferFrom does not check if the recipient is a contract implementing ERC721Receiver, so it is not actually safe. This can lead to tokens being permanently locked in non-receiver contracts."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1552,
+    "completion_tokens": 320,
+    "total_tokens": 1872,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1296
+  },
+  "wall_s": 4.590380430221558,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 119,\n    \"end_line\": 122,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"withdraw() uses a low-level call to send the entire contract balance to owner. If owner is a contract that reverts on receive, withdrawal is blocked. No pull-payment pattern or capped withdrawal exists.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 111,\n    \"end_line\": 116,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"mint() is public and lacks any allowlist or pause mechanism. Anyone can mint up to MAX_SUPPLY by paying MINT_PRICE. This is likely intended, but if the course NFT was meant to be gated, it is an access control gap.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 96,\n    \"end_line\": 99,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"safeTransferFrom does not check if the recipient is a contract implementing ERC721Receiver, so it is not actually safe. This can lead to tokens being permanently locked in non-receiver contracts.\"\n  }\n]\n```"
+}

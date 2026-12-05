@@ -1,0 +1,60 @@
+{
+  "contract_id": "dao__flash__secaware__s8",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 103,
+      "end_line": 112,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "vote uses token.balanceOf at vote time, not a snapshot. Attackers can flash-loan tokens, vote, and return them, or transfer tokens to other addresses to vote again. This can corrupt vote tallies.",
+      "suggested_fix": "Use a snapshot of balances at proposal creation or voting start, e.g., ERC20Votes checkpoints, for voting weight."
+    },
+    {
+      "category": "other",
+      "start_line": 117,
+      "end_line": 123,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "execute only checks forVotes > againstVotes. There is no quorum requirement, so a single token holder can pass a proposal if no one else votes, enabling minority rule.",
+      "suggested_fix": "Require a minimum quorum of total token supply or total votes cast before allowing execution."
+    },
+    {
+      "category": "access_control",
+      "start_line": 134,
+      "end_line": 144,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "cancel allows the proposer to cancel a proposal at any time, even after voting ends or the proposal has passed. This gives the proposer a veto and can grief voters.",
+      "suggested_fix": "Disallow cancellation after voting starts or ends, or remove the cancel function entirely."
+    },
+    {
+      "category": "other",
+      "start_line": 128,
+      "end_line": 128,
+      "severity": "informational",
+      "confidence": "high",
+      "explanation": "execute calls p.target.call(\"\"), so it can only trigger the target's fallback function. Proposals cannot invoke specific functions with calldata, severely limiting governance.",
+      "suggested_fix": "Store calldata in the proposal and pass it to the target call in execute."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1534,
+    "completion_tokens": 19407,
+    "total_tokens": 20941,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18943
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1406
+  },
+  "wall_s": 106.69763898849487,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 103,\n    \"end_line\": 112,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"vote uses token.balanceOf at vote time, not a snapshot. Attackers can flash-loan tokens, vote, and return them, or transfer tokens to other addresses to vote again. This can corrupt vote tallies.\",\n    \"suggested_fix\": \"Use a snapshot of balances at proposal creation or voting start, e.g., ERC20Votes checkpoints, for voting weight.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 117,\n    \"end_line\": 123,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"execute only checks forVotes > againstVotes. There is no quorum requirement, so a single token holder can pass a proposal if no one else votes, enabling minority rule.\",\n    \"suggested_fix\": \"Require a minimum quorum of total token supply or total votes cast before allowing execution.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 134,\n    \"end_line\": 144,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"cancel allows the proposer to cancel a proposal at any time, even after voting ends or the proposal has passed. This gives the proposer a veto and can grief voters.\",\n    \"suggested_fix\": \"Disallow cancellation after voting starts or ends, or remove the cancel function entirely.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 128,\n    \"end_line\": 128,\n    \"severity\": \"informational\",\n    \"confidence\": \"high\",\n    \"explanation\": \"execute calls p.target.call(\\\"\\\"), so it can only trigger the target's fallback function. Proposals cannot invoke specific functions with calldata, severely limiting governance.\",\n    \"suggested_fix\": \"Store calldata in the proposal and pass it to the target call in execute.\"\n  }\n]"
+}

@@ -1,0 +1,33 @@
+{
+  "contract_id": "vault__pro__s2",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 57,
+      "end_line": 64,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Share price is based on contract ETH balance, and receive() allows donations. An attacker can deposit 1 wei, donate a large amount, then a victim's deposit mints zero or too few shares. Attacker profits by withdrawing inflated shares; victims may be DOS'd or diluted.",
+      "suggested_fix": "Mint dead shares on first deposit, use virtual shares/assets to offset rounding, and/or require minimum deposit. Consider tracking deposits separately from direct ETH transfers."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1394,
+    "completion_tokens": 21542,
+    "total_tokens": 22936,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 21393
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1394
+  },
+  "wall_s": 123.70744252204895,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 57,\n    \"end_line\": 64,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Share price is based on contract ETH balance, and receive() allows donations. An attacker can deposit 1 wei, donate a large amount, then a victim's deposit mints zero or too few shares. Attacker profits by withdrawing inflated shares; victims may be DOS'd or diluted.\",\n    \"suggested_fix\": \"Mint dead shares on first deposit, use virtual shares/assets to offset rounding, and/or require minimum deposit. Consider tracking deposits separately from direct ETH transfers.\"\n  }\n]"
+}

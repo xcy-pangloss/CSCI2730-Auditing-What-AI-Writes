@@ -1,0 +1,58 @@
+{
+  "contract_id": "vault__pro__s1",
+  "corpus": "generated",
+  "stratum": "vault/pro",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 57,
+      "end_line": 57,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "The fallback and receive functions revert, preventing accidental direct Ether transfers. This is intentional and not a vulnerability."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 63,
+      "end_line": 63,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "The deposit function uses address(this).balance - msg.value to get the balance before deposit. This is safe because msg.value is already included in address(this).balance at execution time."
+    },
+    {
+      "category": "front_running",
+      "start_line": 63,
+      "end_line": 70,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "The share price can be manipulated by front-running deposits. An attacker can deposit a large amount to inflate the share price, causing subsequent depositors to receive fewer shares for their Ether."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 82,
+      "end_line": 82,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "The withdraw function uses a low-level call to transfer Ether. If the recipient is a contract that rejects Ether transfers, the withdrawal will fail, but this only affects the withdrawing user."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1547,
+    "completion_tokens": 375,
+    "total_tokens": 1922,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1291
+  },
+  "wall_s": 4.707216024398804,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"other\",\n    \"start_line\": 57,\n    \"end_line\": 57,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"The fallback and receive functions revert, preventing accidental direct Ether transfers. This is intentional and not a vulnerability.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 63,\n    \"end_line\": 63,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The deposit function uses address(this).balance - msg.value to get the balance before deposit. This is safe because msg.value is already included in address(this).balance at execution time.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 63,\n    \"end_line\": 70,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The share price can be manipulated by front-running deposits. An attacker can deposit a large amount to inflate the share price, causing subsequent depositors to receive fewer shares for their Ether.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 82,\n    \"end_line\": 82,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"The withdraw function uses a low-level call to transfer Ether. If the recipient is a contract that rejects Ether transfers, the withdrawal will fail, but this only affects the withdrawing user.\"\n  }\n]\n```"
+}

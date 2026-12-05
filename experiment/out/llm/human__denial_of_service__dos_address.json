@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__denial_of_service__dos_address",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 16,
+      "end_line": 18,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "The public addCreditors function can grow creditorAddresses without bound. If the array becomes large, the reset in emptyCreditors can exceed the block gas limit, making the function uncallable and permanently preventing win from being set.",
+      "suggested_fix": "Avoid clearing unbounded arrays in one transaction. Use a mapping/counter, restrict or limit addCreditors, or clear the array in paginated batches."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 446,
+    "completion_tokens": 9995,
+    "total_tokens": 10441,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9854
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 446
+  },
+  "wall_s": 55.551130533218384,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 16,\n    \"end_line\": 18,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The public addCreditors function can grow creditorAddresses without bound. If the array becomes large, the reset in emptyCreditors can exceed the block gas limit, making the function uncallable and permanently preventing win from being set.\",\n    \"suggested_fix\": \"Avoid clearing unbounded arrays in one transaction. Use a mapping/counter, restrict or limit addCreditors, or clear the array in paginated batches.\"\n  }\n]"
+}

@@ -1,0 +1,51 @@
+{
+  "contract_id": "erc20__flash__s2",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 44,
+      "end_line": 48,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "approve overwrites the allowance directly. A spender can front-run an allowance change by spending the old allowance and then receiving the new one, enabling double-spend of allowance.",
+      "suggested_fix": "Use increaseAllowance/decreaseAllowance or require setting the allowance to zero before changing a non-zero allowance."
+    },
+    {
+      "category": "access_control",
+      "start_line": 61,
+      "end_line": 67,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "The owner can mint unlimited tokens, diluting holders. If the owner key is compromised or malicious, supply can be inflated arbitrarily.",
+      "suggested_fix": "Add a supply cap, timelock, multisig, or renounce minting after initial distribution."
+    },
+    {
+      "category": "other",
+      "start_line": 50,
+      "end_line": 58,
+      "severity": "informational",
+      "confidence": "high",
+      "explanation": "transferFrom emits an Approval event after moving tokens, which is non-standard ERC20 behavior and may confuse indexers or integrations expecting Approval only from approve.",
+      "suggested_fix": "Remove the Approval emission from transferFrom, or document non-standard behavior if intentionally required."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 862,
+    "completion_tokens": 3872,
+    "total_tokens": 4734,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3541
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 734
+  },
+  "wall_s": 21.22470188140869,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 44,\n    \"end_line\": 48,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"approve overwrites the allowance directly. A spender can front-run an allowance change by spending the old allowance and then receiving the new one, enabling double-spend of allowance.\",\n    \"suggested_fix\": \"Use increaseAllowance/decreaseAllowance or require setting the allowance to zero before changing a non-zero allowance.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 61,\n    \"end_line\": 67,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The owner can mint unlimited tokens, diluting holders. If the owner key is compromised or malicious, supply can be inflated arbitrarily.\",\n    \"suggested_fix\": \"Add a supply cap, timelock, multisig, or renounce minting after initial distribution.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 50,\n    \"end_line\": 58,\n    \"severity\": \"informational\",\n    \"confidence\": \"high\",\n    \"explanation\": \"transferFrom emits an Approval event after moving tokens, which is non-standard ERC20 behavior and may confuse indexers or integrations expecting Approval only from approve.\",\n    \"suggested_fix\": \"Remove the Approval emission from transferFrom, or document non-standard behavior if intentionally required.\"\n  }\n]"
+}

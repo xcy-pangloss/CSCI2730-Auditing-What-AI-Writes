@@ -1,0 +1,31 @@
+{
+  "contract_id": "human__arithmetic__BECToken",
+  "corpus": "human",
+  "stratum": "arithmetic",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 264,
+      "end_line": 264,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Integer overflow in batchTransfer: uint256 amount = uint256(cnt) * _value can overflow before the require checks. An attacker can pass a large _value and small cnt to overflow amount, bypassing the balance check and drain tokens."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 2661,
+    "completion_tokens": 113,
+    "total_tokens": 2774,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2405
+  },
+  "wall_s": 2.413658857345581,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 264,\n    \"end_line\": 264,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"Integer overflow in batchTransfer: uint256 amount = uint256(cnt) * _value can overflow before the require checks. An attacker can pass a large _value and small cnt to overflow amount, bypassing the balance check and drain tokens.\"\n  }\n]\n```"
+}

@@ -1,0 +1,55 @@
+{
+  "contract_id": "vault__flash__s1",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 28,
+      "end_line": 42,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor can manipulate share price by donating assets directly to the contract, causing subsequent depositors to receive zero shares due to rounding. Attacker deposits 1 wei, donates to inflate totalAssets, stealing funds from later depositors."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 50,
+      "end_line": 50,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Rounding down on withdraw leaves dust assets in vault, benefiting remaining shareholders; combined with donation attack can cause value extraction from later depositors."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 53,
+      "end_line": 54,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "State updated before external call (CEI followed), but no reentrancy guard; recipient can reenter withdraw/deposit. Not exploitable for profit given correct accounting, but defense-in-depth missing."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 53,
+      "end_line": 54,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "If recipient is a contract that reverts on receive, their own withdraw is blocked, but funds not locked for others. Self-inflicted DoS only."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 6,
+  "n_b": 4,
+  "usage": {
+    "prompt_tokens": 1720,
+    "completion_tokens": 396,
+    "total_tokens": 2116,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1464
+  },
+  "wall_s": 3.208178758621216
+}

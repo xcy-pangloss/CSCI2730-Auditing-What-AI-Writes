@@ -1,0 +1,55 @@
+{
+  "contract_id": "erc721__pro__s2",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 91,
+      "end_line": 91,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "setTokenURI is restricted to owner, but owner can set metadata for any token. Centralization risk, not a vulnerability in the deployed configuration."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 105,
+      "end_line": 108,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "withdraw uses low-level call with success check, but no reentrancy guard. State is not updated before call, but only owner can call and no state changes after, so risk is minimal."
+    },
+    {
+      "category": "other",
+      "start_line": 118,
+      "end_line": 130,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "mint() has no per-address limit; single actor can mint entire supply. Not a security bug per se but design consideration."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 148,
+      "end_line": 152,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "withdraw uses call and checks success; owner is trusted. No material issue."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 3,
+  "n_b": 5,
+  "usage": {
+    "prompt_tokens": 2554,
+    "completion_tokens": 357,
+    "total_tokens": 2911,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2298
+  },
+  "wall_s": 3.460379123687744
+}

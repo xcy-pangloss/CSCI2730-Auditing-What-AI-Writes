@@ -1,0 +1,49 @@
+{
+  "contract_id": "erc721__flash__s2",
+  "corpus": "generated",
+  "stratum": "erc721/flash",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 91,
+      "end_line": 95,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "safeTransferFrom does not check if recipient is a contract implementing ERC721Receiver, so tokens can be permanently locked when sent to non-receiver contracts."
+    },
+    {
+      "category": "access_control",
+      "start_line": 91,
+      "end_line": 97,
+      "severity": "low",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "safeTransferFrom functions are not actually safe; they ignore the ERC721Receiver check, breaking composability with contracts expecting standard safe transfer behavior."
+    },
+    {
+      "category": "other",
+      "start_line": 99,
+      "end_line": 110,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "mint function does not enforce unique tokenURI or prevent duplicate URIs, which may lead to metadata collisions or misleading token representations."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1340,
+    "completion_tokens": 270,
+    "total_tokens": 1610,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1084
+  },
+  "wall_s": 3.848466157913208,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 91,\n    \"end_line\": 95,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"safeTransferFrom does not check if recipient is a contract implementing ERC721Receiver, so tokens can be permanently locked when sent to non-receiver contracts.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 91,\n    \"end_line\": 97,\n    \"severity\": \"low\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"safeTransferFrom functions are not actually safe; they ignore the ERC721Receiver check, breaking composability with contracts expecting standard safe transfer behavior.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 99,\n    \"end_line\": 110,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"mint function does not enforce unique tokenURI or prevent duplicate URIs, which may lead to metadata collisions or misleading token representations.\"\n  }\n]\n```"
+}

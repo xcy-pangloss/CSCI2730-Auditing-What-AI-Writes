@@ -1,0 +1,14 @@
+{
+  "contract_id": "human__other__name_registrar",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 21,
+      "end_line": 28,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "The require(unlocked) check occurs after state changes. Since unlocked is false by default and never set true, the function always reverts, but state changes are made before the revert, causing inconsistent state and wasted gas."
+    }
+  ]
+}

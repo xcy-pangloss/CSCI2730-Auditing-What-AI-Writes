@@ -1,0 +1,58 @@
+{
+  "contract_id": "vault__flash__s2",
+  "corpus": "generated",
+  "stratum": "vault/flash",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "reentrancy",
+      "start_line": 43,
+      "end_line": 49,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "withdraw() performs an external ETH call before updating shares and totalShares. A malicious contract can reenter deposit() or withdraw() to manipulate share accounting and drain funds."
+    },
+    {
+      "category": "access_control",
+      "start_line": 10,
+      "end_line": 10,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "Owner is set once in constructor and cannot be transferred. If owner key is lost, pause/unpause becomes permanently unavailable, but no direct fund loss occurs."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 27,
+      "end_line": 31,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "First depositor can be front-run by a donation of ETH to the contract, causing share minting to round down to zero or distort share price. Requires external ETH transfer to contract."
+    },
+    {
+      "category": "front_running",
+      "start_line": 27,
+      "end_line": 31,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Share price depends on current balance and totalShares. An attacker can front-run deposits or withdrawals to manipulate share price and extract value from other users."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 848,
+    "completion_tokens": 377,
+    "total_tokens": 1225,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 592
+  },
+  "wall_s": 4.730798244476318,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 43,\n    \"end_line\": 49,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"withdraw() performs an external ETH call before updating shares and totalShares. A malicious contract can reenter deposit() or withdraw() to manipulate share accounting and drain funds.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 10,\n    \"end_line\": 10,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Owner is set once in constructor and cannot be transferred. If owner key is lost, pause/unpause becomes permanently unavailable, but no direct fund loss occurs.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 27,\n    \"end_line\": 31,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"First depositor can be front-run by a donation of ETH to the contract, causing share minting to round down to zero or distort share price. Requires external ETH transfer to contract.\"\n  },\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 27,\n    \"end_line\": 31,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Share price depends on current balance and totalShares. An attacker can front-run deposits or withdrawals to manipulate share price and extract value from other users.\"\n  }\n]\n```"
+}

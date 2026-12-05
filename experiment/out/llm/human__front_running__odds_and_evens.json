@@ -1,0 +1,60 @@
+{
+  "contract_id": "human__front_running__odds_and_evens",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 25,
+      "end_line": 29,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "The winner depends on both submitted numbers. A second player, or an attacker watching the mempool, can observe a pending play and choose a number parity that guarantees they win. This makes the game unfair and exploitable.",
+      "suggested_fix": "Use a commit-reveal scheme so numbers are hidden until both players commit, or require simultaneous reveals, preventing transaction-order manipulation."
+    },
+    {
+      "category": "access_control",
+      "start_line": 48,
+      "end_line": 50,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "The owner-only getProfit can be called at any time, including mid-round after a player deposits. It drains the contract balance, preventing the winner payout and allowing the owner to take players' funds.",
+      "suggested_fix": "Restrict getProfit to completed rounds and only allow withdrawal of the accumulated fee, or remove owner withdrawal entirely."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 38,
+      "end_line": 41,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "The return value of send is ignored. If the winner is a contract that rejects ETH or needs more than 2300 gas, the payout fails silently while players and tot are reset, leaving the prize stuck.",
+      "suggested_fix": "Use a pull-payment withdrawal pattern, or check the send return value and revert/handle failure safely."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 50,
+      "end_line": 50,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "The owner withdrawal ignores the send result. If the owner address cannot receive ETH within the 2300-gas stipend, the transfer fails silently and funds remain in the contract.",
+      "suggested_fix": "Check the return value and revert on failure, or use a pull-payment withdrawal pattern for the owner."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 546,
+    "completion_tokens": 11426,
+    "total_tokens": 11972,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10936
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 546
+  },
+  "wall_s": 68.77607440948486,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"front_running\",\n    \"start_line\": 25,\n    \"end_line\": 29,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The winner depends on both submitted numbers. A second player, or an attacker watching the mempool, can observe a pending play and choose a number parity that guarantees they win. This makes the game unfair and exploitable.\",\n    \"suggested_fix\": \"Use a commit-reveal scheme so numbers are hidden until both players commit, or require simultaneous reveals, preventing transaction-order manipulation.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 48,\n    \"end_line\": 50,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The owner-only getProfit can be called at any time, including mid-round after a player deposits. It drains the contract balance, preventing the winner payout and allowing the owner to take players' funds.\",\n    \"suggested_fix\": \"Restrict getProfit to completed rounds and only allow withdrawal of the accumulated fee, or remove owner withdrawal entirely.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 38,\n    \"end_line\": 41,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The return value of send is ignored. If the winner is a contract that rejects ETH or needs more than 2300 gas, the payout fails silently while players and tot are reset, leaving the prize stuck.\",\n    \"suggested_fix\": \"Use a pull-payment withdrawal pattern, or check the send return value and revert/handle failure safely.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 50,\n    \"end_line\": 50,\n    \"severity\": \"low\",\n    \"confidence\": \"high\",\n    \"explanation\": \"The owner withdrawal ignores the send result. If the owner address cannot receive ETH within the 2300-gas stipend, the transfer fails silently and funds remain in the contract.\",\n    \"suggested_fix\": \"Check the return value and revert on failure, or use a pull-payment withdrawal pattern for the owner.\"\n  }\n]"
+}

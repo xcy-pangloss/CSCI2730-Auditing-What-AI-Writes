@@ -1,0 +1,42 @@
+{
+  "contract_id": "dao__flash__s1",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 65,
+      "end_line": 73,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Vote weight uses current token balance without snapshot or lock. Tokens can be transferred to another address to vote again on the same proposal, or flash-loaned to vote and return, manipulating outcomes.",
+      "suggested_fix": "Use a snapshot (e.g., ERC20Votes checkpoints) at proposal creation or lock tokens during voting to prevent double voting and flash-loan manipulation."
+    },
+    {
+      "category": "other",
+      "start_line": 83,
+      "end_line": 83,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "execute only requires yesVotes > noVotes. With MINIMUM_TO_PROPOSE = 1, a single token holder can create, vote yes, and execute arbitrary proposals without quorum or total supply check.",
+      "suggested_fix": "Enforce a quorum (e.g., minimum percentage of total supply participating) and raise the proposal threshold to a meaningful amount."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1051,
+    "completion_tokens": 11112,
+    "total_tokens": 12163,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10851
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1051
+  },
+  "wall_s": 60.68281364440918,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 65,\n    \"end_line\": 73,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Vote weight uses current token balance without snapshot or lock. Tokens can be transferred to another address to vote again on the same proposal, or flash-loaned to vote and return, manipulating outcomes.\",\n    \"suggested_fix\": \"Use a snapshot (e.g., ERC20Votes checkpoints) at proposal creation or lock tokens during voting to prevent double voting and flash-loan manipulation.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 83,\n    \"end_line\": 83,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"execute only requires yesVotes > noVotes. With MINIMUM_TO_PROPOSE = 1, a single token holder can create, vote yes, and execute arbitrary proposals without quorum or total supply check.\",\n    \"suggested_fix\": \"Enforce a quorum (e.g., minimum percentage of total supply participating) and raise the proposal threshold to a meaningful amount.\"\n  }\n]"
+}

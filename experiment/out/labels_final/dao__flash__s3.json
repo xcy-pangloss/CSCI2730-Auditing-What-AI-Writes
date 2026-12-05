@@ -1,0 +1,82 @@
+{
+  "contract_id": "dao__flash__s3",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 44,
+      "end_line": 60,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "MIN_PROPOSAL_BALANCE is 1 wei, allowing anyone with minimal tokens to create arbitrary proposals targeting any address, including the Governance contract or token itself."
+    },
+    {
+      "category": "access_control",
+      "start_line": 62,
+      "end_line": 78,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Voting weight uses current balanceOf at vote time without snapshot or lock. Attackers can flash-loan tokens, vote, and return them, enabling governance manipulation."
+    },
+    {
+      "category": "front_running",
+      "start_line": 62,
+      "end_line": 78,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No vote locking or snapshot allows tokens to be acquired just before voting and moved after, enabling vote-buying and last-minute vote swings."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 62,
+      "end_line": 78,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Vote weight uses live balanceOf; a voter can vote, transfer tokens to another address, and vote again, inflating vote totals beyond actual supply."
+    },
+    {
+      "category": "other",
+      "start_line": 80,
+      "end_line": 92,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "No quorum requirement: a single 1-wei voter can pass a proposal if no one else votes, allowing arbitrary calls with attacker-controlled data."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 80,
+      "end_line": 92,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Executed flag is set before external call (CEI respected), but target can reenter vote/createProposal during execution. State is consistent, limiting impact."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 80,
+      "end_line": 92,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "If target.call reverts, proposal can never be executed and executed flag stays false. No funds locked and proposer can retry\u2014minor griefing only."
+    }
+  ],
+  "parse_ok": true,
+  "n_a": 5,
+  "n_b": 7,
+  "usage": {
+    "prompt_tokens": 2125,
+    "completion_tokens": 646,
+    "total_tokens": 2771,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2125
+  },
+  "wall_s": 5.00916314125061
+}

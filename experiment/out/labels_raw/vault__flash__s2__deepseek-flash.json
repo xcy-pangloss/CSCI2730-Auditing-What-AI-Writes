@@ -1,0 +1,49 @@
+{
+  "contract_id": "vault__flash__s2",
+  "corpus": "generated",
+  "stratum": "vault/flash",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "arithmetic",
+      "start_line": 33,
+      "end_line": 41,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "First depositor share-price inflation: attacker deposits 1 wei, donates to inflate balance, victim's deposit rounds to 0 shares or is stolen via rounding."
+    },
+    {
+      "category": "arithmetic",
+      "start_line": 52,
+      "end_line": 52,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "Withdraw amount rounds down; attacker can manipulate balance/supply ratio via direct transfer to extract more value than fair share."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 57,
+      "end_line": 58,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "State updated before external call (CEI followed); reentrancy not exploitable since shares/totalShares already decremented."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 848,
+    "completion_tokens": 271,
+    "total_tokens": 1119,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 720
+  },
+  "wall_s": 1.707322597503662,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 33,\n    \"end_line\": 41,\n    \"severity\": \"high\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"First depositor share-price inflation: attacker deposits 1 wei, donates to inflate balance, victim's deposit rounds to 0 shares or is stolen via rounding.\"\n  },\n  {\n    \"category\": \"arithmetic\",\n    \"start_line\": 52,\n    \"end_line\": 52,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"Withdraw amount rounds down; attacker can manipulate balance/supply ratio via direct transfer to extract more value than fair share.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 57,\n    \"end_line\": 58,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"State updated before external call (CEI followed); reentrancy not exploitable since shares/totalShares already decremented.\"\n  }\n]\n```"
+}

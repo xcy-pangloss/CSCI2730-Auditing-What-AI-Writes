@@ -1,0 +1,49 @@
+{
+  "contract_id": "erc721__pro__s3",
+  "corpus": "generated",
+  "stratum": "erc721/pro",
+  "labeler": "deepseek-flash",
+  "findings": [
+    {
+      "category": "reentrancy",
+      "start_line": 137,
+      "end_line": 143,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "_safeTransfer calls _transfer (state update) then external onERC721Received callback. State is updated before the call, so classic reentrancy is mitigated, but the callback can reenter other functions; low practical impact given CEI ordering."
+    },
+    {
+      "category": "access_control",
+      "start_line": 168,
+      "end_line": 172,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "withdraw uses owner.call which forwards all gas; owner is a single EOA with no two-step transfer, but no material exploit path since only owner can call and receives funds."
+    },
+    {
+      "category": "other",
+      "start_line": 155,
+      "end_line": 166,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "mint accepts arbitrary uri with no length limit; could bloat storage/gas but caller pays. No material security impact."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1727,
+    "completion_tokens": 296,
+    "total_tokens": 2023,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1599
+  },
+  "wall_s": 1.8095049858093262,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 137,\n    \"end_line\": 143,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"_safeTransfer calls _transfer (state update) then external onERC721Received callback. State is updated before the call, so classic reentrancy is mitigated, but the callback can reenter other functions; low practical impact given CEI ordering.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 168,\n    \"end_line\": 172,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"withdraw uses owner.call which forwards all gas; owner is a single EOA with no two-step transfer, but no material exploit path since only owner can call and receives funds.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 155,\n    \"end_line\": 166,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"mint accepts arbitrary uri with no length limit; could bloat storage/gas but caller pays. No material security impact.\"\n  }\n]\n```"
+}

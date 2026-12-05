@@ -1,0 +1,42 @@
+{
+  "contract_id": "dao__pro__base__s7",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 86,
+      "end_line": 94,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "executeProposal only marks a proposal executed and emits an event; it never calls p.target, so approved proposals have no on-chain effect. The stored target is unused.",
+      "suggested_fix": "Implement the intended external call to p.target, check success, and add reentrancy protection. Consider storing calldata/value in proposals."
+    },
+    {
+      "category": "access_control",
+      "start_line": 44,
+      "end_line": 46,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "votingPower is assigned only to the deployer in the constructor and is never transferable or delegated. All createProposal/vote calls are therefore permanently restricted to the deployer, centralizing governance.",
+      "suggested_fix": "Implement token-based voting power or a controlled distribution/delegation mechanism. Avoid hardcoding all voting power to a single account."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1210,
+    "completion_tokens": 9003,
+    "total_tokens": 10213,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8755
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1210
+  },
+  "wall_s": 51.467750549316406,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 86,\n    \"end_line\": 94,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"executeProposal only marks a proposal executed and emits an event; it never calls p.target, so approved proposals have no on-chain effect. The stored target is unused.\",\n    \"suggested_fix\": \"Implement the intended external call to p.target, check success, and add reentrancy protection. Consider storing calldata/value in proposals.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 44,\n    \"end_line\": 46,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"votingPower is assigned only to the deployer in the constructor and is never transferable or delegated. All createProposal/vote calls are therefore permanently restricted to the deployer, centralizing governance.\",\n    \"suggested_fix\": \"Implement token-based voting power or a controlled distribution/delegation mechanism. Avoid hardcoding all voting power to a single account.\"\n  }\n]"
+}

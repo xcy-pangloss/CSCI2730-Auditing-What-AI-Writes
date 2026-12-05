@@ -1,0 +1,51 @@
+{
+  "contract_id": "dao__flash__s5",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 61,
+      "end_line": 68,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Vote weight is read from current token balance at vote time, not snapshotted. A holder can flash-loan or transfer tokens between addresses to vote repeatedly and arbitrarily inflate yes/no tallies.",
+      "suggested_fix": "Use a snapshot mechanism such as ERC20Votes checkpoints at proposal creation/start, and lock or delegate tokens during voting to prevent double-counting."
+    },
+    {
+      "category": "other",
+      "start_line": 79,
+      "end_line": 79,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "Execution only requires yesVotes > noVotes. There is no quorum or minimum participation, so a single yes voter can pass a proposal when others do not vote.",
+      "suggested_fix": "Require a quorum (e.g., a percentage of total supply) and a minimum yes-vote threshold before execution."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 36,
+      "end_line": 39,
+      "severity": "low",
+      "confidence": "medium",
+      "explanation": "Any address with a nonzero token balance can create unlimited proposals. This allows storage/event spam and may overwhelm off-chain governance tooling.",
+      "suggested_fix": "Add a minimum proposal threshold or an anti-spam deposit, and consider a proposal cooldown."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1077,
+    "completion_tokens": 17137,
+    "total_tokens": 18214,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16780
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 949
+  },
+  "wall_s": 99.31083583831787,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 61,\n    \"end_line\": 68,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Vote weight is read from current token balance at vote time, not snapshotted. A holder can flash-loan or transfer tokens between addresses to vote repeatedly and arbitrarily inflate yes/no tallies.\",\n    \"suggested_fix\": \"Use a snapshot mechanism such as ERC20Votes checkpoints at proposal creation/start, and lock or delegate tokens during voting to prevent double-counting.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 79,\n    \"end_line\": 79,\n    \"severity\": \"high\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Execution only requires yesVotes > noVotes. There is no quorum or minimum participation, so a single yes voter can pass a proposal when others do not vote.\",\n    \"suggested_fix\": \"Require a quorum (e.g., a percentage of total supply) and a minimum yes-vote threshold before execution.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 36,\n    \"end_line\": 39,\n    \"severity\": \"low\",\n    \"confidence\": \"medium\",\n    \"explanation\": \"Any address with a nonzero token balance can create unlimited proposals. This allows storage/event spam and may overwhelm off-chain governance tooling.\",\n    \"suggested_fix\": \"Add a minimum proposal threshold or an anti-spam deposit, and consider a proposal cooldown.\"\n  }\n]"
+}

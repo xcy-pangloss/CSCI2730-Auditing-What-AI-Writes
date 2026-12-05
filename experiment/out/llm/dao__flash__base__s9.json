@@ -1,0 +1,51 @@
+{
+  "contract_id": "dao__flash__base__s9",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 70,
+      "end_line": 87,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Voting weight is taken from current token balance at vote time and not locked or snapshotted. Voters can flash-loan tokens, vote, return them, or transfer tokens to other addresses to vote repeatedly. This can pass malicious proposals.",
+      "suggested_fix": "Snapshot balances at proposal start (e.g., ERC20Snapshot) or lock tokens during voting. Use snapshot voting power to prevent flash-loan and transfer double voting."
+    },
+    {
+      "category": "other",
+      "start_line": 90,
+      "end_line": 100,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Execution only checks yesVotes > noVotes. There is no quorum or minimum participation requirement. A single token holder with minimal balance can create and pass a proposal if others abstain, enabling arbitrary execution.",
+      "suggested_fix": "Require a quorum based on total token supply and a minimum proposal threshold before execution. Consider time-weighted or snapshot voting power."
+    },
+    {
+      "category": "other",
+      "start_line": 126,
+      "end_line": 134,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "getProposal declares eight return values but the return statement supplies only seven, omitting p.startTime. This causes a compilation error (or shifted incorrect data if the signature is changed), preventing deployment or correct data retrieval.",
+      "suggested_fix": "Add p.startTime as the fourth return value in getProposal to match the declared eight return parameters."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1168,
+    "completion_tokens": 19278,
+    "total_tokens": 20446,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18887
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1168
+  },
+  "wall_s": 104.70025181770325,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"other\",\n    \"start_line\": 70,\n    \"end_line\": 87,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Voting weight is taken from current token balance at vote time and not locked or snapshotted. Voters can flash-loan tokens, vote, return them, or transfer tokens to other addresses to vote repeatedly. This can pass malicious proposals.\",\n    \"suggested_fix\": \"Snapshot balances at proposal start (e.g., ERC20Snapshot) or lock tokens during voting. Use snapshot voting power to prevent flash-loan and transfer double voting.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 90,\n    \"end_line\": 100,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"Execution only checks yesVotes > noVotes. There is no quorum or minimum participation requirement. A single token holder with minimal balance can create and pass a proposal if others abstain, enabling arbitrary execution.\",\n    \"suggested_fix\": \"Require a quorum based on total token supply and a minimum proposal threshold before execution. Consider time-weighted or snapshot voting power.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 126,\n    \"end_line\": 134,\n    \"severity\": \"critical\",\n    \"confidence\": \"high\",\n    \"explanation\": \"getProposal declares eight return values but the return statement supplies only seven, omitting p.startTime. This causes a compilation error (or shifted incorrect data if the signature is changed), preventing deployment or correct data retrieval.\",\n    \"suggested_fix\": \"Add p.startTime as the fourth return value in getProposal to match the declared eight return parameters.\"\n  }\n]"
+}

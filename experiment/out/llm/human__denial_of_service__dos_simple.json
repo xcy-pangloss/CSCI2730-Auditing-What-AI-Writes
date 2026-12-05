@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__denial_of_service__dos_simple",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "denial_of_service",
+      "start_line": 17,
+      "end_line": 18,
+      "severity": "medium",
+      "confidence": "high",
+      "explanation": "ifillArray() appends 350 addresses in one transaction. This large fixed loop can consume more gas than the block or transaction limit, causing the function to revert and become uncallable. Since it is public, anyone can repeatedly trigger the costly operation.",
+      "suggested_fix": "Avoid large fixed loops in a single transaction. Allow incremental or batched insertions, cap work per call, or use a mapping instead of a growing array."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 391,
+    "completion_tokens": 1273,
+    "total_tokens": 1664,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1126
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 391
+  },
+  "wall_s": 7.990553855895996,
+  "finish_reason": "stop",
+  "raw_content": "[\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 17,\n    \"end_line\": 18,\n    \"severity\": \"medium\",\n    \"confidence\": \"high\",\n    \"explanation\": \"ifillArray() appends 350 addresses in one transaction. This large fixed loop can consume more gas than the block or transaction limit, causing the function to revert and become uncallable. Since it is public, anyone can repeatedly trigger the costly operation.\",\n    \"suggested_fix\": \"Avoid large fixed loops in a single transaction. Allow incremental or batched insertions, cap work per call, or use a mapping instead of a growing array.\"\n  }\n]"
+}

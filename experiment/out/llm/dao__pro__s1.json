@@ -1,0 +1,51 @@
+{
+  "contract_id": "dao__pro__s1",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 95,
+      "end_line": 105,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "Voting weight is the caller's current token balance. Tokens can be flash-loaned to vote and returned, or transferred after voting to another address for repeated voting, enabling governance takeover.",
+      "suggested_fix": "Use ERC20Snapshot/checkpoints to record voting power at a proposal snapshot, or lock tokens for the voting period."
+    },
+    {
+      "category": "other",
+      "start_line": 116,
+      "end_line": 118,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "No quorum requirement: a proposal passes with any positive yes majority. A single token holder can pass arbitrary proposals if no one else votes, enabling minority governance takeover.",
+      "suggested_fix": "Require totalVotes to meet a minimum quorum (e.g., a percentage of total supply) before execution."
+    },
+    {
+      "category": "other",
+      "start_line": 122,
+      "end_line": 122,
+      "severity": "low",
+      "confidence": "high",
+      "explanation": "executeProposal performs a low-level call with empty calldata and zero value. It cannot invoke specific functions or transfer value, so many governance actions will fail or be ineffective.",
+      "suggested_fix": "Add calldata and value fields to Proposal and use call{value: value}(data) to execute arbitrary actions."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1331,
+    "completion_tokens": 14425,
+    "total_tokens": 15756,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14140
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1203
+  },
+  "wall_s": 77.26935768127441,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"other\",\"start_line\":95,\"end_line\":105,\"severity\":\"critical\",\"confidence\":\"high\",\"explanation\":\"Voting weight is the caller's current token balance. Tokens can be flash-loaned to vote and returned, or transferred after voting to another address for repeated voting, enabling governance takeover.\",\"suggested_fix\":\"Use ERC20Snapshot/checkpoints to record voting power at a proposal snapshot, or lock tokens for the voting period.\"},{\"category\":\"other\",\"start_line\":116,\"end_line\":118,\"severity\":\"high\",\"confidence\":\"high\",\"explanation\":\"No quorum requirement: a proposal passes with any positive yes majority. A single token holder can pass arbitrary proposals if no one else votes, enabling minority governance takeover.\",\"suggested_fix\":\"Require totalVotes to meet a minimum quorum (e.g., a percentage of total supply) before execution.\"},{\"category\":\"other\",\"start_line\":122,\"end_line\":122,\"severity\":\"low\",\"confidence\":\"high\",\"explanation\":\"executeProposal performs a low-level call with empty calldata and zero value. It cannot invoke specific functions or transfer value, so many governance actions will fail or be ineffective.\",\"suggested_fix\":\"Add calldata and value fields to Proposal and use call{value: value}(data) to execute arbitrary actions.\"}]"
+}

@@ -1,0 +1,33 @@
+{
+  "contract_id": "human__short_addresses__short_address_example",
+  "corpus": "human",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "other",
+      "start_line": 18,
+      "end_line": 23,
+      "severity": "high",
+      "confidence": "high",
+      "explanation": "sendCoin does not validate calldata length. A short address argument can shift the amount field, causing the contract to read a multiplied amount and transfer more tokens than intended.",
+      "suggested_fix": "Add require(msg.data.length == 68) in sendCoin, or use Solidity >=0.5.0 with strict ABI decoding and validated address inputs."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 433,
+    "completion_tokens": 5282,
+    "total_tokens": 5715,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5177
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 433
+  },
+  "wall_s": 31.494189023971558,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"other\",\"start_line\":18,\"end_line\":23,\"severity\":\"high\",\"confidence\":\"high\",\"explanation\":\"sendCoin does not validate calldata length. A short address argument can shift the amount field, causing the contract to read a multiplied amount and transfer more tokens than intended.\",\"suggested_fix\":\"Add require(msg.data.length == 68) in sendCoin, or use Solidity >=0.5.0 with strict ABI decoding and validated address inputs.\"}]"
+}

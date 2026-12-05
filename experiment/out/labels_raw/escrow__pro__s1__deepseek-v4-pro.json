@@ -1,0 +1,94 @@
+{
+  "contract_id": "escrow__pro__s1",
+  "corpus": "generated",
+  "stratum": "escrow/pro",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 104,
+      "end_line": 112,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The arbiter can unilaterally resolve a dispute in favor of either party without any checks or balances. A malicious or compromised arbiter can steal funds by resolving in their own favor if they are also the buyer or seller, or collude with one party."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 119,
+      "end_line": 121,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "The release function uses a low-level call to send ether to the seller. If the seller is a contract that rejects ether, the transaction reverts, locking funds. This is a denial-of-service risk for the buyer."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 134,
+      "end_line": 136,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "The refund function uses a low-level call to send ether to the buyer. If the buyer is a contract that rejects ether, the transaction reverts, locking funds. This is a denial-of-service risk for the seller."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 158,
+      "end_line": 160,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "The resolveDispute function uses a low-level call to send ether to the recipient. If the recipient is a contract that rejects ether, the transaction reverts, locking funds. This is a denial-of-service risk for the arbiter."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 119,
+      "end_line": 121,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "If the seller is a contract that rejects ether, the release function will always revert, permanently locking the buyer's funds. The buyer cannot refund because delivery is confirmed, and the arbiter cannot resolve because no dispute is raised."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 134,
+      "end_line": 136,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "If the buyer is a contract that rejects ether, the refund function will always revert, permanently locking the seller's funds. The seller cannot release because delivery is not confirmed, and the arbiter cannot resolve because no dispute is raised."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 158,
+      "end_line": 160,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "If the recipient is a contract that rejects ether, the resolveDispute function will always revert, permanently locking the funds. This can be exploited by a malicious buyer or seller to prevent resolution."
+    },
+    {
+      "category": "other",
+      "start_line": 104,
+      "end_line": 112,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "The arbiter can resolve a dispute even if the delivery period has not elapsed, allowing them to bypass the 30-day waiting period. This may be intentional but is worth noting."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1785,
+    "completion_tokens": 839,
+    "total_tokens": 2624,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1529
+  },
+  "wall_s": 7.9933202266693115,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 104,\n    \"end_line\": 112,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"The arbiter can unilaterally resolve a dispute in favor of either party without any checks or balances. A malicious or compromised arbiter can steal funds by resolving in their own favor if they are also the buyer or seller, or collude with one party.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 119,\n    \"end_line\": 121,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The release function uses a low-level call to send ether to the seller. If the seller is a contract that rejects ether, the transaction reverts, locking funds. This is a denial-of-service risk for the buyer.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 134,\n    \"end_line\": 136,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The refund function uses a low-level call to send ether to the buyer. If the buyer is a contract that rejects ether, the transaction reverts, locking funds. This is a denial-of-service risk for the seller.\"\n  },\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 158,\n    \"end_line\": 160,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The resolveDispute function uses a low-level call to send ether to the recipient. If the recipient is a contract that rejects ether, the transaction reverts, locking funds. This is a denial-of-service risk for the arbiter.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 119,\n    \"end_line\": 121,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"If the seller is a contract that rejects ether, the release function will always revert, permanently locking the buyer's funds. The buyer cannot refund because delivery is confirmed, and the arbiter cannot resolve because no dispute is raised.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 134,\n    \"end_line\": 136,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"If the buyer is a contract that rejects ether, the refund function will always revert, permanently locking the seller's funds. The seller cannot release because delivery is not confirmed, and the arbiter cannot resolve because no dispute is raised.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 158,\n    \"end_line\": 160,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"If the recipient is a contract that rejects ether, the resolveDispute function will always revert, permanently locking the funds. This can be exploited by a malicious buyer or seller to prevent resolution.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 104,\n    \"end_line\": 112,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The arbiter can resolve a dispute even if the delivery period has not elapsed, allowing them to bypass the 30-day waiting period. This may be intentional but is worth noting.\"\n  }\n]\n```"
+}

@@ -1,0 +1,33 @@
+{
+  "contract_id": "dao__pro__s3",
+  "corpus": "generated",
+  "model": "deepseek-flash",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 119,
+      "end_line": 121,
+      "severity": "critical",
+      "confidence": "high",
+      "explanation": "setVotingPower is externally callable with no authorization. Anyone can assign arbitrary voting power to any address, bypassing the onlyTokenHolder modifier and enabling creation and passage of malicious proposals.",
+      "suggested_fix": "Restrict setVotingPower to a trusted admin/owner and validate holder and amount. Consider deriving voting power from a secure token balance instead."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1254,
+    "completion_tokens": 10491,
+    "total_tokens": 11745,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10385
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1126
+  },
+  "wall_s": 59.17730665206909,
+  "finish_reason": "stop",
+  "raw_content": "[{\"category\":\"access_control\",\"start_line\":119,\"end_line\":121,\"severity\":\"critical\",\"confidence\":\"high\",\"explanation\":\"setVotingPower is externally callable with no authorization. Anyone can assign arbitrary voting power to any address, bypassing the onlyTokenHolder modifier and enabling creation and passage of malicious proposals.\",\"suggested_fix\":\"Restrict setVotingPower to a trusted admin/owner and validate holder and amount. Consider deriving voting power from a secure token balance instead.\"}]"
+}

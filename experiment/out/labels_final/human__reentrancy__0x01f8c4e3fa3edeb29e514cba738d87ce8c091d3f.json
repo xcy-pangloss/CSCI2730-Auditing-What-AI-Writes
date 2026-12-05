@@ -1,0 +1,41 @@
+{
+  "contract_id": "human__reentrancy__0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f",
+  "findings": [
+    {
+      "category": "reentrancy",
+      "start_line": 54,
+      "end_line": 61,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "Collect sends ETH via call before updating balances, allowing reentrant withdrawal of the same balance repeatedly until gas is exhausted."
+    },
+    {
+      "category": "access_control",
+      "start_line": 22,
+      "end_line": 27,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "SetMinSum and SetLogFile are callable by anyone before initialization, allowing an attacker to set MinSum to 0 or redirect logs."
+    },
+    {
+      "category": "access_control",
+      "start_line": 29,
+      "end_line": 32,
+      "severity": "low",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "Initialized can be called by anyone, permanently locking configuration functions. This may be intended but lacks access control."
+    },
+    {
+      "category": "unchecked_call",
+      "start_line": 55,
+      "end_line": 55,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "The low-level call return value is checked, but the fallback function of the target could fail silently if it runs out of gas, causing state inconsistency."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "contract_id": "erc721__pro__s1",
+  "corpus": "generated",
+  "stratum": "erc721/pro",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "unchecked_call",
+      "start_line": 100,
+      "end_line": 104,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "high",
+      "justification": "The _checkOnERC721Received call is made to an arbitrary address without a try/catch. A malicious or non-compliant contract can revert the entire safeTransferFrom transaction, causing denial of service for the sender."
+    },
+    {
+      "category": "access_control",
+      "start_line": 44,
+      "end_line": 48,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "high",
+      "justification": "The owner is set once in the constructor and cannot be changed. If the owner key is lost or compromised, the withdraw function becomes permanently inaccessible or controlled by an attacker."
+    },
+    {
+      "category": "other",
+      "start_line": 50,
+      "end_line": 61,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "The mint function does not prevent minting to the zero address or enforce any URI uniqueness. This can lead to duplicate or empty metadata, reducing NFT value but not directly exploitable for funds."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1806,
+    "completion_tokens": 301,
+    "total_tokens": 2107,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1550
+  },
+  "wall_s": 4.560765027999878,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"unchecked_call\",\n    \"start_line\": 100,\n    \"end_line\": 104,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"high\",\n    \"justification\": \"The _checkOnERC721Received call is made to an arbitrary address without a try/catch. A malicious or non-compliant contract can revert the entire safeTransferFrom transaction, causing denial of service for the sender.\"\n  },\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 44,\n    \"end_line\": 48,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"high\",\n    \"justification\": \"The owner is set once in the constructor and cannot be changed. If the owner key is lost or compromised, the withdraw function becomes permanently inaccessible or controlled by an attacker.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 50,\n    \"end_line\": 61,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The mint function does not prevent minting to the zero address or enforce any URI uniqueness. This can lead to duplicate or empty metadata, reducing NFT value but not directly exploitable for funds.\"\n  }\n]\n```"
+}

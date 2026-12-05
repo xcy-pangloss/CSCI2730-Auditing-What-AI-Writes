@@ -1,0 +1,14 @@
+{
+  "contract_id": "human__front_running__eth_tx_order_dependence_minimal",
+  "findings": [
+    {
+      "category": "front_running",
+      "start_line": 23,
+      "end_line": 31,
+      "severity": "high",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "The reward amount is set in setReward and paid in claimReward. An attacker can observe a pending setReward transaction and front-run claimReward to steal the previous reward before the owner updates it."
+    }
+  ]
+}

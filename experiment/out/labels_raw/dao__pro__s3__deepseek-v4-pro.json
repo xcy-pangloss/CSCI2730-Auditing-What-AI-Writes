@@ -1,0 +1,58 @@
+{
+  "contract_id": "dao__pro__s3",
+  "corpus": "generated",
+  "stratum": "dao/pro",
+  "labeler": "deepseek-v4-pro",
+  "findings": [
+    {
+      "category": "access_control",
+      "start_line": 91,
+      "end_line": 93,
+      "severity": "critical",
+      "exploitability": "E1",
+      "confidence": "high",
+      "justification": "setVotingPower has no access control, allowing anyone to grant themselves arbitrary voting power and control all governance decisions."
+    },
+    {
+      "category": "reentrancy",
+      "start_line": 76,
+      "end_line": 82,
+      "severity": "high",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "executeProposal sets executed=true before the external call, preventing reentrancy. However, the target can be a malicious contract that reverts, permanently blocking execution."
+    },
+    {
+      "category": "denial_of_service",
+      "start_line": 76,
+      "end_line": 82,
+      "severity": "medium",
+      "exploitability": "E2",
+      "confidence": "medium",
+      "justification": "If the proposal target is a contract that always reverts, the proposal can never be executed, locking the governance action permanently."
+    },
+    {
+      "category": "other",
+      "start_line": 76,
+      "end_line": 82,
+      "severity": "low",
+      "exploitability": "E3",
+      "confidence": "medium",
+      "justification": "The external call sends no value and uses empty calldata, limiting impact. However, the target address is set at proposal creation and cannot be changed."
+    }
+  ],
+  "parse_ok": true,
+  "usage": {
+    "prompt_tokens": 1350,
+    "completion_tokens": 359,
+    "total_tokens": 1709,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1350
+  },
+  "wall_s": 4.6136794090271,
+  "finish_reason": "stop",
+  "raw_content": "```json\n[\n  {\n    \"category\": \"access_control\",\n    \"start_line\": 91,\n    \"end_line\": 93,\n    \"severity\": \"critical\",\n    \"exploitability\": \"E1\",\n    \"confidence\": \"high\",\n    \"justification\": \"setVotingPower has no access control, allowing anyone to grant themselves arbitrary voting power and control all governance decisions.\"\n  },\n  {\n    \"category\": \"reentrancy\",\n    \"start_line\": 76,\n    \"end_line\": 82,\n    \"severity\": \"high\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"executeProposal sets executed=true before the external call, preventing reentrancy. However, the target can be a malicious contract that reverts, permanently blocking execution.\"\n  },\n  {\n    \"category\": \"denial_of_service\",\n    \"start_line\": 76,\n    \"end_line\": 82,\n    \"severity\": \"medium\",\n    \"exploitability\": \"E2\",\n    \"confidence\": \"medium\",\n    \"justification\": \"If the proposal target is a contract that always reverts, the proposal can never be executed, locking the governance action permanently.\"\n  },\n  {\n    \"category\": \"other\",\n    \"start_line\": 76,\n    \"end_line\": 82,\n    \"severity\": \"low\",\n    \"exploitability\": \"E3\",\n    \"confidence\": \"medium\",\n    \"justification\": \"The external call sends no value and uses empty calldata, limiting impact. However, the target address is set at proposal creation and cannot be changed.\"\n  }\n]\n```"
+}
